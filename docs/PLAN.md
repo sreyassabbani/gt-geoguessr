@@ -34,12 +34,17 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
    |---|---|---|---|---|---|---|---|
    | Points | 5,000 | 4,730 | 4,116 | 3,118 | 1,355 | 338 | 21 |
 
-   **Floor is a pick, not a mode.** When a location is inside a multi-floor building, the guess panel also shows a floor picker (floor list from OSM `building:levels`, or GT Facilities `FLOORCOUNT` if we get reuse permission). The right floor adds +500 on top of the distance score. Outdoor rounds have no picker.
-4. **Stack: TanStack Start + Convex.**
-   - **App:** TanStack Start (React, Vite, file-based routes, SSR) with Tailwind + shadcn/ui, plus mapcn for the map. The map renders client-only.
+   **Floor is a pick, not a mode.** When a location is inside a multi-floor building, the guess panel also shows a floor picker. The right floor adds +500 on top of the distance score. Outdoor rounds have no picker. Floor counts can't come from OSM alone: only 74 of its 289 campus buildings are tagged with `building:levels`. GT Facilities' layer has `FLOORCOUNT` for 241 buildings, so ask for reuse permission, or enter the floor counts by hand for the buildings we actually shoot.
+4. **Stack: TanStack Start + Convex, all on Bun.**
+   - **App:** TanStack Start (React, Vite, file-based routes, SSR) with Tailwind + shadcn/ui, plus mapcn for the map. mapcn loads MapLibre only in the browser, so SSR is safe.
+   - **Bun everywhere:**
+     - Bun is the package manager (`bun.lock`), runs the dev server (`bun --bun vite dev`) and runs the tests (`bun test`).
+     - Data and ingest scripts are Bun TypeScript. They use `Bun.file`/`Bun.write` for file I/O, `Bun.Glob` to walk photo folders, `Bun.CryptoHasher` for SHA-256 duplicate checks and `Bun.$` for shelling out.
+     - Node and Python aren't needed for anything new. `scripts/export_campus_osm.py` is a one-off that has already run.
+     - The toolchain comes from the repo's devenv (`devenv shell -- bun …`).
    - **Backend:** Convex project `gt-geoguessr` under the **Shenanigans** team. Tables hold locations, daily challenges, guesses and submissions. The answer coordinates and the scoring live only in a Convex mutation (`submitGuess`), so queries never return a round's answer before it's guessed.
    - **Photos are not served from Convex storage.** The free plan includes only 1 GB of file egress per month, which 1,000 daily players would use up in about a day. Processed WebP photos ship as static assets with the web deploy. Convex file storage is only for staging player submissions.
-   - **Hosting:** Cloudflare Workers, an official TanStack Start hosting partner. Netlify is the fallback, since Convex documents it. Convex ships with `npx convex deploy --cmd 'bun run build' --cmd-url-env-var-name VITE_CONVEX_URL`.
+   - **Hosting:** Cloudflare Workers, an official TanStack Start hosting partner. Netlify is the fallback, since Convex documents it. Convex ships with `bunx convex deploy --cmd 'bun run build' --cmd-url-env-var-name VITE_CONVEX_URL`.
    - **Convex free plan:** 1M function calls/month, 0.5 GB database, 1 GB/month database I/O, 1 GB file storage. When a limit is hit, writes fail rather than bill.
    - **Players:** no account for the daily. A random device ID enforces one scored guess per round. Accounts (Convex Auth with Google) come in v1 for leaderboards.
 5. **Anti-cheat basics:** answer coordinates never reach the client before the guess. Image filenames are random and all EXIF/GPS is stripped. One scored guess per round per player.
@@ -49,7 +54,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 ### Phase 0: unblock (this week)
 - [x] Invite rebanto (sent 2026-12-08, pending acceptance).
 - [x] Mapillary client token saved in `.env.local` and campus coverage measured (above).
-- [ ] Create the Convex project under Shenanigans and scaffold TanStack Start + mapcn.
+- [x] Create the Convex project (`shenanigans/gt-geoguessr`, schema pushed) and scaffold TanStack Start + shadcn/ui + mapcn on Bun, with a map-and-scoring demo at `/`.
 - [ ] Pick a name and visual identity without GT marks (no "Georgia Tech"/"GT"/Buzz/Yellow Jacket logos in the name or logo). Email [GT Licensing](https://licensing.gatech.edu/licensed-vendors) to confirm that describing the game as being "about the Georgia Tech campus" is fine.
 - [ ] Read GT's [filming and photography policy](https://policylibrary.gatech.edu/campus-use-facilities/filming-and-photography-campus) and confirm what students may shoot and publish, especially building interiors (this decides how many floor-pick rounds we get).
 - [ ] Optional: email GT Facilities GIS for reuse terms on their ArcGIS building layer. It has building numbers and floor counts, but its license field is blank.
@@ -57,7 +62,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 ### Phase 1: content pilot (about 1 week, parallel with Phase 2)
 - [ ] Shoot 40–60 phone photos on planned walking loops (GPS on, note the spot), spread across East/West campus, Tech Square, Tech Green, the Eco-Commons, the Home Park edge, a few interiors (for floor picks) and a few hard ones.
 - [ ] Pull candidate on-foot Mapillary frames from 2022 or later, plus Commons images. Keep the best 20–30 and store full credit for each. For images that need blurring, prefer CC BY/CC0 sources, since an edited CC BY-SA image must also be released CC BY-SA.
-- [ ] Ingest script: read GPS, strip metadata, resize to WebP with a random filename, and write a Convex `locations` row (lat, lng, building, floor, source, author, license, credit_url, difficulty). Add a tiny admin route to drag-correct each pin on the mapcn map.
+- [ ] Ingest script (`bun scripts/ingest.ts`): read GPS, strip metadata, resize to WebP with a random filename, and write a Convex `locations` row (lat, lng, building, floor, source, author, license, credit_url, difficulty). Add a tiny admin route to drag-correct each pin on the mapcn map.
 - [ ] Target: 50 verified locations, enough for about 10 days of dailies plus practice. We need about 150/month in steady state.
 
 ### Phase 2: MVP game (about 2 weeks)

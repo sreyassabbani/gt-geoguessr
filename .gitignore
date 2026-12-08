@@ -4,3 +4,13 @@
 node_modules/
 .DS_Store
 data/raw/
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.cache
+.output
+.nitro
+.tanstack
+.vercel
+.wrangler
+dist/

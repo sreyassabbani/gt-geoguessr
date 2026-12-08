@@ -1,0 +1,67 @@
+import { defineSchema, defineTable } from 'convex/server'
+import { v } from 'convex/values'
+
+// First-cut schema from docs/PLAN.md. Answer coordinates live only here and are
+// read only by server functions; queries sent to players must never return them
+// before that player's guess for the round is recorded.
+export default defineSchema({
+  locations: defineTable({
+    lat: v.number(),
+    lng: v.number(),
+    heading: v.optional(v.number()),
+    kind: v.union(v.literal('still'), v.literal('pano')),
+    buildingOsmId: v.optional(v.string()),
+    floor: v.optional(v.number()),
+    floorCount: v.optional(v.number()),
+    imageKey: v.string(),
+    source: v.union(
+      v.literal('own'),
+      v.literal('mapillary'),
+      v.literal('commons'),
+      v.literal('submission'),
+    ),
+    author: v.string(),
+    license: v.string(),
+    creditUrl: v.optional(v.string()),
+    difficulty: v.optional(v.number()),
+    status: v.union(
+      v.literal('draft'),
+      v.literal('verified'),
+      v.literal('retired'),
+    ),
+  }).index('by_status', ['status']),
+
+  dailyChallenges: defineTable({
+    date: v.string(), // YYYY-MM-DD in America/New_York
+    locationIds: v.array(v.id('locations')),
+  }).index('by_date', ['date']),
+
+  guesses: defineTable({
+    playerId: v.string(),
+    date: v.string(),
+    round: v.number(),
+    lat: v.number(),
+    lng: v.number(),
+    floor: v.optional(v.number()),
+    distanceM: v.number(),
+    points: v.number(),
+    floorBonus: v.number(),
+  })
+    .index('by_player_date_round', ['playerId', 'date', 'round'])
+    .index('by_date', ['date']),
+
+  submissions: defineTable({
+    userId: v.string(),
+    storageId: v.id('_storage'),
+    lat: v.number(),
+    lng: v.number(),
+    pinSource: v.union(v.literal('exif'), v.literal('manual')),
+    licenseVersion: v.string(),
+    reviewStatus: v.union(
+      v.literal('pending'),
+      v.literal('approved'),
+      v.literal('rejected'),
+    ),
+    reviewerNote: v.optional(v.string()),
+  }).index('by_review_status', ['reviewStatus']),
+})

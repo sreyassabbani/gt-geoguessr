@@ -146,7 +146,7 @@ export function RoundStage({
         setPinnedLarge(false)
       } else if (needsFloor && /^[1-9]$/.test(e.key) && !revealed) {
         const f = Number(e.key)
-        if (f <= (floorCount ?? 0)) setFloor(f)
+        if (f <= floorCount) setFloor(f)
       }
     }
     window.addEventListener('keydown', onKey)

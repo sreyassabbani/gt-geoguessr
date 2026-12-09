@@ -26,13 +26,15 @@ import { mkdir } from 'node:fs/promises'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import sharp from 'sharp'
-import { loadCampus, metres, type LngLat } from './lib/geo'
+import {  loadCampus, metres } from './lib/geo'
 import {
+  
   loadManifest,
   randomImageKey,
-  saveManifest,
-  type ManifestEntry,
+  saveManifest
 } from './lib/manifest'
+import type {LngLat} from './lib/geo';
+import type {ManifestEntry} from './lib/manifest';
 
 const TOKEN = process.env.MAPILLARY_CLIENT_TOKEN ?? process.env.MAPILLARY_TOKEN
 if (!TOKEN) {

@@ -90,7 +90,6 @@ export default defineSchema({
     usedHint: v.optional(v.boolean()),
   })
     .index('by_player_date_round', ['playerId', 'date', 'round'])
-    .index('by_date', ['date'])
     .index('by_date_and_round', ['date', 'round']),
 
   // Practice photos dealt to a player per day: caps practice and lets a

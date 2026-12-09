@@ -1,17 +1,18 @@
 "use client";
 
 import {
-  useRef,
-  useState,
+  
+  
+  
   useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
-  useSyncExternalStore,
-  type Dispatch,
-  type RefObject,
-  type SetStateAction,
+  useRef,
+  useState,
+  useSyncExternalStore
 } from "react";
+import type {Dispatch, RefObject, SetStateAction} from "react";
 
 export interface ItemRect {
   top: number;
@@ -83,7 +84,7 @@ export interface UseFluidHoverReturn {
   setActiveIndex: Dispatch<SetStateAction<number | null>>;
   /** `activeIndex` as a stable store, for rows (see `useFluidHoverSelect`). */
   activeStore: FluidHoverActiveStore;
-  itemRects: ItemRect[];
+  itemRects: Array<ItemRect>;
   /**
    * True once every registered item has been measured and no remeasure is
    * pending, i.e. `itemRects` describes the current item set. Gate absolutely
@@ -143,7 +144,7 @@ export interface PickNearestInput {
   point: { x: number; y: number };
   /** Item rects in the container's layout space (sparse: unregistered slots
    *  are undefined). */
-  rects: readonly (ItemRect | undefined)[];
+  rects: ReadonlyArray<ItemRect | undefined>;
   /** The container's bounding rect and live scroll / border offsets, which
    *  map layout rects into the pointer's viewport space. */
   containerRect: { left: number; top: number; width: number; height: number };
@@ -344,9 +345,9 @@ export function useFluidHover<T extends HTMLElement>(
       if (activeIndex !== null) items.get(activeIndex)?.removeAttribute(ACTIVE_ATTR);
     };
   }, [activeIndex, containerRef]);
-  const [itemRects, setItemRects] = useState<ItemRect[]>([]);
+  const [itemRects, setItemRects] = useState<Array<ItemRect>>([]);
   const [isMeasured, setIsMeasured] = useState(false);
-  const itemRectsRef = useRef<ItemRect[]>([]);
+  const itemRectsRef = useRef<Array<ItemRect>>([]);
   const [session, setSession] = useState(0);
   const sessionRef = useRef(0);
   // Set when the pointer enters; the pointer's first change of highlight
@@ -364,7 +365,7 @@ export function useFluidHover<T extends HTMLElement>(
   const runMeasurement = useCallback(() => {
     const container = containerRef.current;
     if (!container) return false;
-    const rects: ItemRect[] = [];
+    const rects: Array<ItemRect> = [];
     let everyItemHasLayout = true;
     itemsRef.current.forEach((element, index) => {
       // An element inside a display:none / not-yet-laid-out popup has no

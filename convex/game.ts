@@ -1,7 +1,7 @@
 import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
-import type { MutationCtx, QueryCtx } from './_generated/server'
 import { floorBonus, pointsForDistance, targetFor } from './lib/scoring'
+import type { MutationCtx, QueryCtx } from './_generated/server'
 import type { Footprint, LngLat } from './lib/scoring'
 import type { Doc, Id } from './_generated/dataModel'
 
@@ -663,7 +663,7 @@ export const getDailyStanding = query({
   handler: async (ctx, args) => {
     const rows = await ctx.db
       .query('guesses')
-      .withIndex('by_date', (q) => q.eq('date', args.date))
+      .withIndex('by_date_and_round', (q) => q.eq('date', args.date))
       .take(10_000)
     const totals = new Map<string, { sum: number; rounds: number }>()
     for (const g of rows) {

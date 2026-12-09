@@ -119,7 +119,7 @@ function Queue({
     setPin([item.lng, item.lat])
     setName(item.buildingName ?? '')
     setDifficulty(item.difficulty ?? 2)
-  }, [item?._id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [item?._id])
 
   const act = async (next: Status) => {
     if (!item || !pin) return

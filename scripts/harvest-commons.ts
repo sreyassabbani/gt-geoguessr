@@ -22,11 +22,12 @@ import { mkdir } from 'node:fs/promises'
 import sharp from 'sharp'
 import { loadCampus, metres } from './lib/geo'
 import {
+  
   loadManifest,
   randomImageKey,
-  saveManifest,
-  type ManifestEntry,
+  saveManifest
 } from './lib/manifest'
+import type {ManifestEntry} from './lib/manifest';
 
 const DRY_RUN = process.argv.includes('--dry-run')
 const API = 'https://commons.wikimedia.org/w/api.php'
@@ -319,7 +320,7 @@ for (const c of kept) {
   // A verified name picks the building; otherwise guess the nearest one.
   const named = verified ? campus.buildingByName(verified.buildingName) : null
   const building = named
-    ? { name: verified!.buildingName, osmId: named.osmId }
+    ? { name: verified.buildingName, osmId: named.osmId }
     : campus.nearestBuilding([c.lng, c.lat])
   const entry: ManifestEntry = {
     sourceId,

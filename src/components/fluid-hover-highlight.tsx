@@ -1,14 +1,15 @@
 "use client";
 
 import {
-  motion,
   AnimatePresence,
-  useReducedMotion,
-  type Transition,
+  
+  motion,
+  useReducedMotion
 } from "motion/react";
-import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { spring } from "~/lib/springs";
+import type {Transition} from "motion/react";
+import type { ReactNode } from "react";
 import type { ItemRect, UseFluidHoverReturn } from "~/hooks/use-fluid-hover";
 
 // ---------------------------------------------------------------------------

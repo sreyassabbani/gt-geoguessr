@@ -1,14 +1,13 @@
 import { useQuery } from 'convex/react'
 import { Check, Share2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { api } from '../../../convex/_generated/api'
 import { FluidHoverHighlight } from '~/components/fluid-hover-highlight'
 import { useFluidHover, useRegisterFluidHoverItem } from '~/hooks/use-fluid-hover'
 import { puzzleNumber } from '~/game/local'
 import { sfx } from '~/game/sfx'
 import { formatAway, rankTitle, tierFor } from '~/game/tiers'
 import { buildShareText } from '~/lib/share'
-import type { Footprint } from '../../../convex/lib/scoring'
+import { api } from '../../../convex/_generated/api'
 import { GuessMap } from './GuessMap'
 import { useCountdown } from './HomeScreen'
 import { CountUp, Reveal, RoundBars } from './juice'
@@ -65,7 +64,7 @@ export function DailySummary({
               {
                 guess: [r.guess.lng, r.guess.lat] as const,
                 answer: [r.answer.lng, r.answer.lat] as const,
-                footprint: r.answer.footprint as Footprint | null,
+                footprint: r.answer.footprint,
                 color: tierFor(r.guess.points).color,
                 label: `${i + 1}`,
                 delay: 300 + i * 200,
@@ -79,7 +78,7 @@ export function DailySummary({
   const share = async () => {
     const text = buildShareText({ date, totalScore, roundPoints })
     try {
-      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      if ('share' in navigator && window.matchMedia('(pointer: coarse)').matches) {
         await navigator.share({ text })
         return
       }

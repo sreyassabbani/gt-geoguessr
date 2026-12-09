@@ -8,6 +8,7 @@ import { HomeScreen } from '~/components/game/HomeScreen'
 import { RoundStage } from '~/components/game/RoundStage'
 import { CountUp, RoundBars } from '~/components/game/juice'
 import { Wordmark } from '~/components/game/Logo'
+import { CampusBackdrop } from '~/components/game/CampusBackdrop'
 import { spring } from '~/lib/springs'
 import {
   atlantaToday,
@@ -108,7 +109,8 @@ function CampusGuessPage() {
           >
             {mode === 'home' && (
               <>
-                <header className="flex shrink-0 items-center justify-between px-5 py-4">
+                <CampusBackdrop />
+                <header className="relative flex shrink-0 items-center justify-between px-5 py-4">
                   <Wordmark />
                   <div className="flex items-center gap-1">
                     {streak > 0 && (
@@ -131,7 +133,7 @@ function CampusGuessPage() {
                   onPlayDaily={() => go('daily')}
                   onPractice={() => go('practice')}
                 />
-                <footer className="text-muted-foreground/70 shrink-0 px-5 py-4 text-center text-[11px]">
+                <footer className="text-muted-foreground/70 relative shrink-0 px-5 py-4 text-center text-[11px]">
                   Made by students · Not an official Georgia Tech site · Map © OpenStreetMap
                 </footer>
               </>

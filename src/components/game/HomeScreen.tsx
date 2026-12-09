@@ -54,10 +54,10 @@ export function HomeScreen({
           : 'See your result'
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 pb-16">
+    <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 pb-16">
       <Reveal variant="landing" className="flex w-full max-w-sm flex-col text-center">
         <div className="flex justify-center">
-          <LogoMark size={64} />
+          <LogoMark size={56} />
         </div>
 
         <div className="mt-6">

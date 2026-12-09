@@ -1,0 +1,15 @@
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+data/raw/
+node_modules/
+.git/
+.env
+.env.local
+.env.*.local
+.cache/
+.output/
+.nitro/
+.tanstack/
+.vercel/
+dist/

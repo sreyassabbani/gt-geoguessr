@@ -5,6 +5,34 @@ import { v } from 'convex/values'
 // read only by server functions; queries sent to players must never return them
 // before that player's guess for the round is recorded.
 export default defineSchema({
+  // App users, created on first sign-in (convex/users.ts). Sessions and
+  // provider accounts live in the Convex Auth components, not here.
+  users: defineTable({
+    name: v.optional(v.string()),
+    image: v.optional(v.string()),
+    email: v.optional(v.string()),
+  }),
+
+  // Every device starts as an anonymous playerId. Signing in links it to the
+  // user; the user's first linked playerId is canonical, and other devices
+  // adopt it so dailies, streaks and the leaderboard follow the account.
+  playerLinks: defineTable({
+    playerId: v.string(),
+    userId: v.id('users'),
+  })
+    .index('by_playerId', ['playerId'])
+    .index('by_userId', ['userId']),
+
+  // One row per finished daily, written with the 5th guess. Feeds streaks
+  // and leaderboards without re-reading every guess.
+  dailyResults: defineTable({
+    playerId: v.string(),
+    date: v.string(),
+    total: v.number(),
+  })
+    .index('by_date_and_total', ['date', 'total'])
+    .index('by_player_and_date', ['playerId', 'date']),
+
   locations: defineTable({
     // Stable origin key (commons:<pageid>, mapillary:<id>, own:<file>) so
     // re-running a harvest updates rows instead of duplicating them.

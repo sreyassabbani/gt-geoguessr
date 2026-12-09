@@ -9,6 +9,8 @@ import { RoundStage } from '~/components/game/RoundStage'
 import { CountUp, RoundBars } from '~/components/game/juice'
 import { Wordmark } from '~/components/game/Logo'
 import { CampusBackdrop } from '~/components/game/CampusBackdrop'
+import { AccountButton, usePlayerLink } from '~/components/game/Account'
+import { Leaderboard } from '~/components/game/Leaderboard'
 import { spring } from '~/lib/springs'
 import {
   atlantaToday,
@@ -28,11 +30,13 @@ import type { PlayerStats } from '~/game/local'
 import type { Id } from '../../convex/_generated/dataModel'
 import type { LngLat } from '../../convex/lib/scoring'
 
-type Mode = 'home' | 'daily' | 'practice'
+type Mode = 'home' | 'daily' | 'practice' | 'leaderboard'
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): { mode?: Mode } =>
-    search.mode === 'daily' || search.mode === 'practice'
+    search.mode === 'daily' ||
+    search.mode === 'practice' ||
+    search.mode === 'leaderboard'
       ? { mode: search.mode }
       : {},
   component: CampusGuessPage,
@@ -75,8 +79,24 @@ function CampusGuessPage() {
     savePrefs({ ...loadPrefs(), muted: next })
   }
 
+  usePlayerLink(playerId, setPlayerId)
   const daily = useDaily(playerId, today)
-  const streak = today ? liveStreak(stats, today) : 0
+  // Server stats follow the account across devices; local stats cover play
+  // from before results were recorded server-side. Take the better of each.
+  const serverStats = useQuery(
+    api.account.getStats,
+    playerId && today ? { playerId, today } : 'skip',
+  )
+  const localStreak = today ? liveStreak(stats, today) : 0
+  const streak = Math.max(localStreak, serverStats?.streak ?? 0)
+  const shownStats: PlayerStats = serverStats
+    ? {
+        ...stats,
+        played: Math.max(stats.played, serverStats.played),
+        maxStreak: Math.max(stats.maxStreak, serverStats.bestStreak),
+        best: Math.max(stats.best, serverStats.bestScore),
+      }
+    : stats
 
   // Lock in the streak the moment the fifth guess lands.
   useEffect(() => {
@@ -123,15 +143,17 @@ function CampusGuessPage() {
                       </span>
                     )}
                     {muteButton}
+                    <AccountButton />
                   </div>
                 </header>
                 <HomeScreen
                   date={today}
                   status={daily.status}
-                  stats={stats}
+                  stats={shownStats}
                   streak={streak}
                   onPlayDaily={() => go('daily')}
                   onPractice={() => go('practice')}
+                  onLeaderboard={() => go('leaderboard')}
                 />
                 <footer className="text-muted-foreground/70 relative shrink-0 px-5 py-4 text-center text-[11px]">
                   Made by students · Not an official Georgia Tech site · Map © OpenStreetMap
@@ -148,7 +170,12 @@ function CampusGuessPage() {
                 muteButton={muteButton}
                 onHome={() => go('home')}
                 onPractice={() => go('practice')}
+                onLeaderboard={() => go('leaderboard')}
               />
+            )}
+
+            {mode === 'leaderboard' && today && (
+              <Leaderboard date={today} playerId={playerId} onBack={() => go('home')} />
             )}
 
             {mode === 'practice' && playerId && (
@@ -218,6 +245,7 @@ function DailyMode({
   muteButton,
   onHome,
   onPractice,
+  onLeaderboard,
 }: {
   playerId: string
   date: string
@@ -226,6 +254,7 @@ function DailyMode({
   muteButton: React.ReactNode
   onHome: () => void
   onPractice: () => void
+  onLeaderboard: () => void
 }) {
   const submitGuess = useMutation(api.game.submitGuess)
   const requestHint = useMutation(api.game.requestDailyHint)
@@ -291,6 +320,7 @@ function DailyMode({
           setShowSummary(false)
         }}
         onPractice={onPractice}
+        onLeaderboard={onLeaderboard}
         onHome={onHome}
       />
     )

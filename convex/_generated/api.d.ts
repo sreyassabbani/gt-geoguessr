@@ -8,10 +8,13 @@
  * @module
  */
 
+import type * as account from "../account.js";
+import type * as auth from "../auth.js";
 import type * as game from "../game.js";
 import type * as lib_scoring from "../lib/scoring.js";
 import type * as review from "../review.js";
 import type * as seed from "../seed.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -20,10 +23,13 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  account: typeof account;
+  auth: typeof auth;
   game: typeof game;
   "lib/scoring": typeof lib_scoring;
   review: typeof review;
   seed: typeof seed;
+  users: typeof users;
 }>;
 
 /**
@@ -52,4 +58,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGoogle: import("@convex-dev/auth/components/google/_generated/component.js").ComponentApi<"authGoogle">;
+};

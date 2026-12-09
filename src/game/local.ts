@@ -39,6 +39,15 @@ export function getOrCreatePlayerId(): string {
   }
 }
 
+/** Switch this device to an account's canonical playerId after sign-in. */
+export function adoptPlayerId(id: string) {
+  try {
+    localStorage.setItem(PLAYER_KEY, id)
+  } catch {
+    // Not persisted; the next sign-in re-links.
+  }
+}
+
 export function atlantaToday(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/New_York',

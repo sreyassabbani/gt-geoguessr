@@ -33,6 +33,7 @@ export function HomeScreen({
   streak,
   onPlayDaily,
   onPractice,
+  onLeaderboard,
 }: {
   date: string | null
   status: DailyStatus
@@ -40,6 +41,7 @@ export function HomeScreen({
   streak: number
   onPlayDaily: () => void
   onPractice: () => void
+  onLeaderboard: () => void
 }) {
   const countdown = useCountdown()
   const n = date ? puzzleNumber(date) : null
@@ -80,13 +82,22 @@ export function HomeScreen({
             {cta}
             <ArrowRight className="size-4" />
           </button>
-          <button
-            type="button"
-            onClick={onPractice}
-            className="hover:bg-hover text-muted-foreground hover:text-foreground h-11 rounded-xl text-[15px] font-medium transition-colors duration-75"
-          >
-            Practice
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={onPractice}
+              className="hover:bg-hover text-muted-foreground hover:text-foreground h-11 rounded-xl text-[15px] font-medium transition-colors duration-75"
+            >
+              Practice
+            </button>
+            <button
+              type="button"
+              onClick={onLeaderboard}
+              className="hover:bg-hover text-muted-foreground hover:text-foreground h-11 rounded-xl text-[15px] font-medium transition-colors duration-75"
+            >
+              Leaderboard
+            </button>
+          </div>
         </div>
 
         <div className="text-muted-foreground mt-6 w-full space-y-3 text-[13px]">

@@ -29,6 +29,7 @@ export function DailySummary({
   streak,
   onReviewRound,
   onPractice,
+  onLeaderboard,
   onHome,
 }: {
   date: string
@@ -38,6 +39,7 @@ export function DailySummary({
   streak: number
   onReviewRound: (round: number) => void
   onPractice: () => void
+  onLeaderboard: () => void
   onHome: () => void
 }) {
   const standing = useQuery(api.game.getDailyStanding, { playerId, date })
@@ -146,7 +148,14 @@ export function DailySummary({
             {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
             {copied ? 'Copied' : 'Share result'}
           </button>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={onLeaderboard}
+              className="hover:bg-hover h-10 rounded-xl text-sm font-medium transition-colors duration-75"
+            >
+              Leaderboard
+            </button>
             <button
               type="button"
               onClick={onPractice}

@@ -1,6 +1,6 @@
 import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
-import type { QueryCtx } from './_generated/server'
+import type { MutationCtx, QueryCtx } from './_generated/server'
 import { floorBonus, pointsForDistance, targetFor } from './lib/scoring'
 import type { Footprint, LngLat } from './lib/scoring'
 import type { Doc, Id } from './_generated/dataModel'
@@ -383,6 +383,8 @@ export const submitGuess = mutation({
       floorBonus: bonus,
     })
 
+    await recordResultIfFinished(ctx, args.playerId, args.date)
+
     return {
       guess: {
         lat: args.lat,
@@ -397,6 +399,36 @@ export const submitGuess = mutation({
     }
   },
 })
+
+/**
+ * After a guess: if that was the player's last round of the day, store the
+ * day's total for streaks and the leaderboard.
+ */
+async function recordResultIfFinished(
+  ctx: MutationCtx,
+  playerId: string,
+  date: string,
+) {
+  const rows = await ctx.db
+    .query('guesses')
+    .withIndex('by_player_date_round', (q) =>
+      q.eq('playerId', playerId).eq('date', date),
+    )
+    .take(ROUNDS_PER_DAILY)
+  if (rows.length < ROUNDS_PER_DAILY) return
+  const existing = await ctx.db
+    .query('dailyResults')
+    .withIndex('by_player_and_date', (q) =>
+      q.eq('playerId', playerId).eq('date', date),
+    )
+    .unique()
+  if (existing) return
+  await ctx.db.insert('dailyResults', {
+    playerId,
+    date,
+    total: rows.reduce((s, g) => s + g.points + g.floorBonus, 0),
+  })
+}
 
 /** Practice rounds per player per (Atlanta) day. */
 export const PRACTICE_DAILY_LIMIT = 10

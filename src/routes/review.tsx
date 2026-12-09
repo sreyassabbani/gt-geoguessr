@@ -182,7 +182,9 @@ function Queue({
                 setSkipped(new Set())
               }}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium capitalize ${
-                status === s ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
+                status === s
+                  ? 'bg-primary text-primary-foreground'
+                  : 'hover:bg-muted'
               }`}
             >
               {s} <span className="opacity-60 tabular-nums">{counts[s]}</span>
@@ -190,13 +192,26 @@ function Queue({
           ))}
         </div>
         <div className="text-muted-foreground hidden items-center gap-3 text-xs md:flex">
-          <span><Kbd>A</Kbd> approve</span>
-          <span><Kbd>R</Kbd> retire</span>
-          <span><Kbd>S</Kbd> skip</span>
-          <span><Kbd>1</Kbd>–<Kbd>3</Kbd> difficulty</span>
-          <span><Kbd>Z</Kbd> undo</span>
+          <span>
+            <Kbd>A</Kbd> approve
+          </span>
+          <span>
+            <Kbd>R</Kbd> retire
+          </span>
+          <span>
+            <Kbd>S</Kbd> skip
+          </span>
+          <span>
+            <Kbd>1</Kbd>–<Kbd>3</Kbd> difficulty
+          </span>
+          <span>
+            <Kbd>Z</Kbd> undo
+          </span>
         </div>
-        <button onClick={onSignOut} className="text-muted-foreground text-xs underline">
+        <button
+          onClick={onSignOut}
+          className="text-muted-foreground text-xs underline"
+        >
           Sign out
         </button>
       </header>
@@ -208,7 +223,11 @@ function Queue({
       ) : (
         <div className="grid min-h-0 flex-1 md:grid-cols-[1.4fr_1fr]">
           <div className="bg-stage relative min-h-0">
-            <img src={item.imageUrl} alt="" className="h-full w-full object-contain" />
+            <img
+              src={item.imageUrl}
+              alt=""
+              className="h-full w-full object-contain"
+            />
           </div>
           <div className="border-border flex min-h-0 flex-col border-l">
             <div className="relative min-h-[260px] flex-1">
@@ -236,7 +255,11 @@ function Queue({
                   id="c"
                   data="/geo/boundary.json"
                   fillPaint={false}
-                  linePaint={{ 'line-color': '#e3b955', 'line-width': 1.2, 'line-opacity': 0.5 }}
+                  linePaint={{
+                    'line-color': '#e3b955',
+                    'line-width': 1.2,
+                    'line-opacity': 0.5,
+                  }}
                 />
                 {pin && (
                   <MapMarker
@@ -258,11 +281,15 @@ function Queue({
             </div>
             <div className="space-y-3 p-4">
               <div>
-                <p className="truncate text-sm font-medium" title={item.title ?? ''}>
+                <p
+                  className="truncate text-sm font-medium"
+                  title={item.title ?? ''}
+                >
                   {item.title ?? item.sourceId}
                 </p>
                 <p className="text-muted-foreground text-xs">
-                  {item.capturedYear ?? 'year?'} · {item.author} · {item.license}
+                  {item.capturedYear ?? 'year?'} · {item.author} ·{' '}
+                  {item.license}
                   {item.creditUrl && (
                     <a
                       href={item.creditUrl}
@@ -276,7 +303,9 @@ function Queue({
                 </p>
               </div>
               <label className="block">
-                <span className="text-muted-foreground text-xs">Name shown on reveal</span>
+                <span className="text-muted-foreground text-xs">
+                  Name shown on reveal
+                </span>
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -284,13 +313,17 @@ function Queue({
                 />
               </label>
               <div className="flex items-center gap-2">
-                <span className="text-muted-foreground text-xs">Difficulty</span>
+                <span className="text-muted-foreground text-xs">
+                  Difficulty
+                </span>
                 {[1, 2, 3].map((d) => (
                   <button
                     key={d}
                     onClick={() => setDifficulty(d)}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                      difficulty === d ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                      difficulty === d
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted'
                     }`}
                   >
                     {d} · {['Landmark', 'Familiar', 'Deep cut'][d - 1]}

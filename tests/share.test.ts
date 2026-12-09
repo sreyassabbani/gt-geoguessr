@@ -19,7 +19,9 @@ describe('buildShareText', () => {
       'Campus Guess · 2026-12-08 · 3,887/25,000\n🟥🟥🟧🟧🟥\nhttps://gt-geoguessr.vercel.app/',
     )
     expect(text.match(/https:\/\/gt-geoguessr\.vercel\.app\//g)).toHaveLength(1)
-    expect([...text].filter((ch) => /\p{Emoji_Presentation}/u.test(ch))).toHaveLength(5)
+    expect(
+      [...text].filter((ch) => /\p{Emoji_Presentation}/u.test(ch)),
+    ).toHaveLength(5)
   })
 
   test('does not derive the link from the page origin', () => {

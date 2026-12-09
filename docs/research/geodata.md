@@ -6,11 +6,11 @@ Research date **2026-12-08**. Start with MapLibre GL JS and a self-hosted, unlab
 
 The campus is [OSM relation 3341535](https://www.openstreetmap.org/relation/3341535). Its tags are `amenity=university`, `name=Georgia Tech`, and `official_name=Georgia Institute of Technology`. A filter on the exact long string in `name` would miss it. Assembled, its five outer member ways form two polygons, with one interior hole. The boundary extends beyond the supplied box, so the final extract used a padded box. [Full relation response](https://api.openstreetmap.org/api/0.6/relation/3341535/full) · [Padded OSM map response](https://api.openstreetmap.org/api/0.6/map?bbox=-84.409,33.768,-84.385,33.784)
 
-| Export | Count | Coverage |
-|---|---:|---|
-| [campus_boundary.geojson](../../data/osm/campus_boundary.geojson) | 1 | WGS84 extent −84.4073707, 33.7684637, −84.3858109, 33.7835452 in west/south/east/north order |
-| [buildings.geojson](../../data/osm/buildings.geojson) | 289 | 287 polygons, 2 multipolygons. 241 have a nonempty `name` (83.4%). |
-| [paths.geojson](../../data/osm/paths.geojson) | 1,669 | 1,349 footways, 279 steps, 33 paths, 8 pedestrian ways. No corridors matched. |
+| Export                                                            | Count | Coverage                                                                                     |
+| ----------------------------------------------------------------- | ----: | -------------------------------------------------------------------------------------------- |
+| [campus_boundary.geojson](../../data/osm/campus_boundary.geojson) |     1 | WGS84 extent −84.4073707, 33.7684637, −84.3858109, 33.7835452 in west/south/east/north order |
+| [buildings.geojson](../../data/osm/buildings.geojson)             |   289 | 287 polygons, 2 multipolygons. 241 have a nonempty `name` (83.4%).                           |
+| [paths.geojson](../../data/osm/paths.geojson)                     | 1,669 | 1,349 footways, 279 steps, 33 paths, 8 pedestrian ways. No corridors matched.                |
 
 These are counts from the linked OSM responses and the [export script](../../scripts/export_campus_osm.py). Buildings must be fully covered by the campus multipolygon. Pedestrian ways are clipped to it and counted once per OSM way. These are mapped features, so building complexes may have several outlines and path segments are not unique named routes. Invalid or incomplete geometries are excluded. The two Overpass attempts returned a backend error and an access denial respectively. The export used the separate public OSM read API, [osmtogeojson](https://github.com/tyrasd/osmtogeojson), and local geometry filtering. [Overpass instances and usage](https://wiki.openstreetmap.org/wiki/Overpass_API)
 
@@ -25,15 +25,15 @@ Display **© OpenStreetMap contributors** with a link to the copyright page on t
 
 ## Guess-map options
 
-| Option | Free allowance and first paid price | Label control |
-|---|---|---|
-| Self-hosted OSM GeoJSON | No map-vendor fee. Serve the exported campus layers as static files. [OSM license](https://www.openstreetmap.org/copyright) | Full control. Draw boundaries, footprints, and paths with MapLibre fill and line layers. Add road geometry or a contextual basemap if the map feels sparse. [MapLibre layers](https://maplibre.org/maplibre-style-spec/layers/) |
-| OSM standard raster | A game can make ordinary interactive requests if it follows the policy. Visible attribution, browser Referer or identifiable native User-Agent, cache compliance, and no bulk prefetch/offline use. Best effort, with no SLA. [Tile policy](https://operations.osmfoundation.org/policies/tiles/) | Labels are baked in. |
-| Protomaps PMTiles | Free OSM-derived archive. Extract just the campus and host on a static origin with HTTP Range support. Source basemap tops out at z15, so campus footprints and paths can supply close-zoom detail. [Downloads](https://docs.protomaps.com/basemaps/downloads) · [Extract CLI](https://docs.protomaps.com/pmtiles/cli) · [MapLibre integration](https://docs.protomaps.com/pmtiles/maplibre) | Omit text and POI symbol layers. |
-| MapTiler Cloud | Free noncommercial tier provides 5,000 sessions or metered API usage with 100,000 requests/month, depending on integration. Flex starts at $30/month with 25,000 sessions and 500,000 requests. [Pricing](https://www.maptiler.com/cloud/pricing/) | Custom vector styles. |
-| Stadia Maps | Free noncommercial tier has 200,000 credits/month. Starter is $20/month for 1M credits, then $0.03/1,000 credits. [Pricing and credit rates](https://stadiamaps.com/pricing/) | Custom vector styles. |
-| CARTO Basemaps | Current terms offer an issued free key for 5M noncommercial or 1M commercial tile requests/month. Commercial plan starts at $500/month or $5,000/year for 10M. [Basemap terms §§3, 12](https://carto.com/legal/basemap-terms/) | Custom vector styles. |
-| Mapbox GL JS | 50,000 web map loads/month free, then $5/1,000 for the first paid band. [Pricing](https://www.mapbox.com/pricing) | Edit symbol layers in Studio. [Style layers](https://docs.mapbox.com/style-spec/reference/layers/) |
+| Option                  | Free allowance and first paid price                                                                                                                                                                                                                                                                                                                                                          | Label control                                                                                                                                                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Self-hosted OSM GeoJSON | No map-vendor fee. Serve the exported campus layers as static files. [OSM license](https://www.openstreetmap.org/copyright)                                                                                                                                                                                                                                                                  | Full control. Draw boundaries, footprints, and paths with MapLibre fill and line layers. Add road geometry or a contextual basemap if the map feels sparse. [MapLibre layers](https://maplibre.org/maplibre-style-spec/layers/) |
+| OSM standard raster     | A game can make ordinary interactive requests if it follows the policy. Visible attribution, browser Referer or identifiable native User-Agent, cache compliance, and no bulk prefetch/offline use. Best effort, with no SLA. [Tile policy](https://operations.osmfoundation.org/policies/tiles/)                                                                                            | Labels are baked in.                                                                                                                                                                                                            |
+| Protomaps PMTiles       | Free OSM-derived archive. Extract just the campus and host on a static origin with HTTP Range support. Source basemap tops out at z15, so campus footprints and paths can supply close-zoom detail. [Downloads](https://docs.protomaps.com/basemaps/downloads) · [Extract CLI](https://docs.protomaps.com/pmtiles/cli) · [MapLibre integration](https://docs.protomaps.com/pmtiles/maplibre) | Omit text and POI symbol layers.                                                                                                                                                                                                |
+| MapTiler Cloud          | Free noncommercial tier provides 5,000 sessions or metered API usage with 100,000 requests/month, depending on integration. Flex starts at $30/month with 25,000 sessions and 500,000 requests. [Pricing](https://www.maptiler.com/cloud/pricing/)                                                                                                                                           | Custom vector styles.                                                                                                                                                                                                           |
+| Stadia Maps             | Free noncommercial tier has 200,000 credits/month. Starter is $20/month for 1M credits, then $0.03/1,000 credits. [Pricing and credit rates](https://stadiamaps.com/pricing/)                                                                                                                                                                                                                | Custom vector styles.                                                                                                                                                                                                           |
+| CARTO Basemaps          | Current terms offer an issued free key for 5M noncommercial or 1M commercial tile requests/month. Commercial plan starts at $500/month or $5,000/year for 10M. [Basemap terms §§3, 12](https://carto.com/legal/basemap-terms/)                                                                                                                                                               | Custom vector styles.                                                                                                                                                                                                           |
+| Mapbox GL JS            | 50,000 web map loads/month free, then $5/1,000 for the first paid band. [Pricing](https://www.mapbox.com/pricing)                                                                                                                                                                                                                                                                            | Edit symbol layers in Studio. [Style layers](https://docs.mapbox.com/style-spec/reference/layers/)                                                                                                                              |
 
 The verified [campus PMTiles extract](../../data/osm/campus.pmtiles) contains **18 tiles**, zooms 12–15, and is **844,358 bytes**. It uses the padded campus box and includes context from whole tiles that intersect it. Extracted with `pmtiles extract` and checked with `pmtiles verify`. [Source archive](https://build.protomaps.com/20261208.pmtiles) · [CLI documentation](https://docs.protomaps.com/pmtiles/cli)
 
@@ -46,15 +46,15 @@ Use horizontal WGS84 great-circle distance `d` in metres and compute on the serv
 `points = round(5000 × exp(−max(0, d − 15) / 180))`
 
 | Distance | Points |
-|---:|---:|
-| 0–15 m | 5,000 |
-| 25 m | 4,730 |
-| 50 m | 4,116 |
-| 100 m | 3,118 |
-| 250 m | 1,355 |
-| 500 m | 338 |
-| 1,000 m | 21 |
-| 1,500 m | 1 |
+| -------: | -----: |
+|   0–15 m |  5,000 |
+|     25 m |  4,730 |
+|     50 m |  4,116 |
+|    100 m |  3,118 |
+|    250 m |  1,355 |
+|    500 m |    338 |
+|  1,000 m |     21 |
+|  1,500 m |      1 |
 
 Use [Turf distance](https://turfjs.org/docs/api/distance) or the same Haversine calculation in the backend. For indoor rounds, use a verified horizontal capture position and optionally allocate 4,500 points to distance, 300 to the correct building, and 200 to the correct floor in that building. Store canonical floor IDs with display labels such as G, 1, or B1.
 

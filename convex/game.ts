@@ -70,7 +70,9 @@ function previousDates(date: string, days: number): Array<string> {
 async function crowdForRound(ctx: QueryCtx, date: string, round: number) {
   const rows = await ctx.db
     .query('guesses')
-    .withIndex('by_date_and_round', (q) => q.eq('date', date).eq('round', round))
+    .withIndex('by_date_and_round', (q) =>
+      q.eq('date', date).eq('round', round),
+    )
     .take(2000)
   if (rows.length === 0) return { players: 0, avgPoints: 0 }
   const total = rows.reduce((sum, g) => sum + g.points + g.floorBonus, 0)
@@ -367,7 +369,9 @@ export const submitGuess = mutation({
     const usedHint = hint !== null
     const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
     const dist = scored.distanceM
-    const pts = usedHint ? Math.round(scored.points * HINT_FACTOR) : scored.points
+    const pts = usedHint
+      ? Math.round(scored.points * HINT_FACTOR)
+      : scored.points
     const bonus = scored.floorBonus
 
     await ctx.db.insert('guesses', {
@@ -580,7 +584,9 @@ export const submitPracticeGuess = mutation({
     const usedHint = args.usedHint ?? false
     const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
     const dist = scored.distanceM
-    const pts = usedHint ? Math.round(scored.points * HINT_FACTOR) : scored.points
+    const pts = usedHint
+      ? Math.round(scored.points * HINT_FACTOR)
+      : scored.points
     const bonus = scored.floorBonus
 
     return {

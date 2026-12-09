@@ -8,12 +8,12 @@ A free daily puzzle: five photos from around the GT campus, drop a pin for each,
 
 GT has had three attempts and none is alive today:
 
-| Prior attempt | What happened |
-|---|---|
-| [GTGuessr](https://devpost.com/software/gtguessr) (2023 hackathon, [MIT code](https://github.com/ZenithO-o/gt-guessr)) | Own 360° photos, 5 random rounds. Repo untouched since March 2023, demo URL dead. |
-| [GeoTech-er](https://devpost.com/software/geotech-er) | Hackathon stills game, no confirmed deployment. |
-| Free Street View clone | Creator says it shut down when Google API credits ran out ([r/gatech](https://www.reddit.com/r/gatech/comments/1ntw6h6/)). |
-| 250-location GeoGuessr map | Exists, but needs GeoGuessr Pro ($6.99/mo); the launch thread complained about the paywall. |
+| Prior attempt                                                                                                          | What happened                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [GTGuessr](https://devpost.com/software/gtguessr) (2023 hackathon, [MIT code](https://github.com/ZenithO-o/gt-guessr)) | Own 360° photos, 5 random rounds. Repo untouched since March 2023, demo URL dead.                                          |
+| [GeoTech-er](https://devpost.com/software/geotech-er)                                                                  | Hackathon stills game, no confirmed deployment.                                                                            |
+| Free Street View clone                                                                                                 | Creator says it shut down when Google API credits ran out ([r/gatech](https://www.reddit.com/r/gatech/comments/1ntw6h6/)). |
+| 250-location GeoGuessr map                                                                                             | Exists, but needs GeoGuessr Pro ($6.99/mo); the launch thread complained about the paywall.                                |
 
 Elsewhere the daily format works when launched at term start: MacGuessr passed 3,000 plays after a Reddit post, and Guess Cornell got thousands of plays after spreading on Sidechat (Nov 2026). The audience here is about 58,300 students (21,320 undergrads, about 4,180 new first-years a year), 225,000+ living alumni, and an r/gatech with about 62k members.
 
@@ -30,11 +30,12 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 2. **Guess map uses [mapcn](https://mapcn.dev)** (MIT, shadcn-style components on MapLibre GL). Its `Map` component, used with `blank`, has no labels at all. We draw our own exported OSM layers on it with `MapGeoJSON`: the campus outline, 289 building footprints and 1,669 walkway segments in [`data/osm/`](../data/osm/). `MapMarker` shows the pins and `MapRoute` draws the guess-to-answer line on the reveal. mapcn's default CARTO basemap has labels, so it's kept out of guess mode; an optional backdrop can come later from `campus.pmtiles` via the `styles` prop. Building names appear only on the reveal. Credit: "© OpenStreetMap contributors".
 3. **Scoring:** `points = round(5000 × exp(−max(0, d − 25) / 400))`, with `d` in metres, computed on the server. For a photo of a building, `d` is the distance to that building's OSM footprint (0 anywhere on it), so clicking the right building is always full marks.
 
-   | Distance | 0–25 m | 50 m | 100 m | 250 m | 500 m | 1 km |
-   |---|---|---|---|---|---|---|
-   | Points | 5,000 | 4,697 | 4,145 | 2,849 | 1,525 | 437 |
+   | Distance | 0–25 m | 50 m  | 100 m | 250 m | 500 m | 1 km |
+   | -------- | ------ | ----- | ----- | ----- | ----- | ---- |
+   | Points   | 5,000  | 4,697 | 4,145 | 2,849 | 1,525 | 437  |
 
    **Floor is a pick, not a mode.** When a location is inside a multi-floor building, the guess panel also shows a floor picker. The right floor adds +500 on top of the distance score. Outdoor rounds have no picker. Floor counts can't come from OSM alone: only 74 of its 289 campus buildings are tagged with `building:levels`. GT Facilities' layer has `FLOORCOUNT` for 241 buildings, so ask for reuse permission, or enter the floor counts by hand for the buildings we actually shoot ([#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8)).
+
 4. **Stack: TanStack Start + Convex, all on Bun.**
    - **App:** TanStack Start (React, Vite, file-based routes, SSR) with Tailwind + shadcn/ui, plus mapcn for the map. mapcn loads MapLibre only in the browser, so SSR is safe.
    - **Bun everywhere:**
@@ -52,6 +53,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 ## Roadmap
 
 ### Built
+
 - Campus map data from OSM and the mapcn guess map, with a floor picker for indoor rounds and the guess-to-answer line on the reveal.
 - Daily: 5 rounds per Atlanta calendar day, picked on the server and the same for everyone. Difficulty ramps across rounds, and nothing used in the previous 21 days repeats.
 - Practice (10 rounds a day) and hints.
@@ -61,6 +63,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 - Commons and Mapillary harvesters, the committed photo manifest, seeding, and the `/review` triage queue.
 
 ### Launch: first week of spring classes, January 2027 ([milestone](https://github.com/sreyassabbani/gt-geoguessr/milestone/1))
+
 - [#4](https://github.com/sreyassabbani/gt-geoguessr/issues/4) Get a written answer from GT on publishing campus photos.
 - [#5](https://github.com/sreyassabbani/gt-geoguessr/issues/5) Brand check: GT Licensing, public URL, takedown contact.
 - [#6](https://github.com/sreyassabbani/gt-geoguessr/issues/6) Production setup: Google sign-in and `ADMIN_KEY` on prod Convex.
@@ -69,13 +72,16 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 - [#11](https://github.com/sreyassabbani/gt-geoguessr/issues/11) Soft launch, then r/gatech. Success bar: 500 completed dailies in week 1 and 25% next-day return.
 
 ### Content, any time
+
 - [#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8) Own photo walks: video frames and stills ingest.
 
 ### After launch, if it clears the success bar
+
 - [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3) Player photo submissions: invite-only camera capture first, then open with crowd review.
 - [#10](https://github.com/sreyassabbani/gt-geoguessr/issues/10) 360° panoramas.
 
 ### Later, only if the daily sticks
+
 - Orientation landmark pack pitched to FASET / Week of Welcome.
 - Head-to-head or party multiplayer.
 - Unlisted custom packs: anyone builds a 5-photo challenge and shares the link with a dorm floor, club or FASET group. Never listed publicly, with a Report button. Good packs can feed the main pool.
@@ -92,16 +98,16 @@ Swap halfway so both know the whole system.
 
 ## Risks
 
-| Risk | Mitigation |
-|---|---|
-| GT trademark complaint | No GT marks in name or logo. Licensing email and URL check in [#5](https://github.com/sreyassabbani/gt-geoguessr/issues/5). |
-| Photo policy / privacy | GT's policy asks for approval and has no student exemption, so get a written answer first ([#4](https://github.com/sreyassabbani/gt-geoguessr/issues/4)). Shoot public outdoor spaces first. Blur faces and plates. Takedown contact in the footer. |
+| Risk                                 | Mitigation                                                                                                                                                                                                                                               |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GT trademark complaint               | No GT marks in name or logo. Licensing email and URL check in [#5](https://github.com/sreyassabbani/gt-geoguessr/issues/5).                                                                                                                              |
+| Photo policy / privacy               | GT's policy asks for approval and has no student exemption, so get a written answer first ([#4](https://github.com/sreyassabbani/gt-geoguessr/issues/4)). Shoot public outdoor spaces first. Blur faces and plates. Takedown contact in the footer.      |
 | Content treadmill (150 locations/mo) | About 570 harvested drafts to review, repeats allowed after 21 days, practice mode, photo walks ([#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8)), submissions after launch ([#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3)). |
-| Answers shared on Reddit/Discord | Accept it for the daily; leaderboards count only each player's first submission. |
-| Pin accuracy (Commons/Mapillary) | Every location verified by hand in `/review` before `status=verified`. |
-| Bad or unsafe player photos | Invite-only first, banned places (residence halls, research labs), human approval before anything is public. See [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3). |
-| Convex free-plan caps | Writes fail at the cap instead of billing. Watch the dashboard; Starter is pay-as-you-go if we outgrow it. |
-| mapcn/MapLibre under SSR | Render the map client-only. |
+| Answers shared on Reddit/Discord     | Accept it for the daily; leaderboards count only each player's first submission.                                                                                                                                                                         |
+| Pin accuracy (Commons/Mapillary)     | Every location verified by hand in `/review` before `status=verified`.                                                                                                                                                                                   |
+| Bad or unsafe player photos          | Invite-only first, banned places (residence halls, research labs), human approval before anything is public. See [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3).                                                                           |
+| Convex free-plan caps                | Writes fail at the cap instead of billing. Watch the dashboard; Starter is pay-as-you-go if we outgrow it.                                                                                                                                               |
+| mapcn/MapLibre under SSR             | Render the map client-only.                                                                                                                                                                                                                              |
 
 ## Research index
 

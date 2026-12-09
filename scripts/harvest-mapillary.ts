@@ -26,19 +26,16 @@ import { mkdir } from 'node:fs/promises'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import sharp from 'sharp'
-import {  loadCampus, metres } from './lib/geo'
-import {
-  
-  loadManifest,
-  randomImageKey,
-  saveManifest
-} from './lib/manifest'
-import type {LngLat} from './lib/geo';
-import type {ManifestEntry} from './lib/manifest';
+import { loadCampus, metres } from './lib/geo'
+import { loadManifest, randomImageKey, saveManifest } from './lib/manifest'
+import type { LngLat } from './lib/geo'
+import type { ManifestEntry } from './lib/manifest'
 
 const TOKEN = process.env.MAPILLARY_CLIENT_TOKEN ?? process.env.MAPILLARY_TOKEN
 if (!TOKEN) {
-  console.error('Set MAPILLARY_CLIENT_TOKEN in .env.local (free client token from mapillary.com/dashboard/developers).')
+  console.error(
+    'Set MAPILLARY_CLIENT_TOKEN in .env.local (free client token from mapillary.com/dashboard/developers).',
+  )
   process.exit(1)
 }
 const DRY_RUN = process.argv.includes('--dry-run')
@@ -63,7 +60,9 @@ function tileOf(lng: number, lat: number, z: number) {
   const n = 2 ** z
   const x = Math.floor(((lng + 180) / 360) * n)
   const r = (lat * Math.PI) / 180
-  const y = Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)
+  const y = Math.floor(
+    ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n,
+  )
   return { x, y }
 }
 
@@ -86,7 +85,9 @@ async function fetchTileImages(): Promise<Array<TileImage>> {
       const url = `https://tiles.mapillary.com/maps/vtp/mly1_public/2/${Z}/${x}/${y}?access_token=${TOKEN}`
       const res = await fetch(url)
       if (!res.ok) throw new Error(`tile ${Z}/${x}/${y}: HTTP ${res.status}`)
-      const tile = new VectorTile(new Pbf(new Uint8Array(await res.arrayBuffer())))
+      const tile = new VectorTile(
+        new Pbf(new Uint8Array(await res.arrayBuffer())),
+      )
       const layer = tile.layers.image
       if (!layer) continue
       for (let i = 0; i < layer.length; i += 1) {
@@ -126,7 +127,10 @@ function walkingSequences(images: Array<TileImage>): Set<string> {
     for (let i = 1; i < list.length; i += 1) {
       const dt = (list[i].capturedAt - list[i - 1].capturedAt) / 1000
       if (dt <= 0 || dt > 120) continue
-      speeds.push(metres([list[i - 1].lng, list[i - 1].lat], [list[i].lng, list[i].lat]) / dt)
+      speeds.push(
+        metres([list[i - 1].lng, list[i - 1].lat], [list[i].lng, list[i].lat]) /
+          dt,
+      )
     }
     if (speeds.length === 0) continue
     speeds.sort((a, b) => a - b)
@@ -163,22 +167,27 @@ const manifest = await loadManifest()
 
 const candidates = tiles
   .filter((im) => {
-    if (manifest.has(`mapillary:${im.id}`)) return bump('already have'), false
-    if (im.isPano) return bump('pano'), false
-    if (new Date(im.capturedAt).getUTCFullYear() < MIN_YEAR) return bump('old'), false
-    if (!campus.onCampus([im.lng, im.lat])) return bump('off campus'), false
-    if (!walking.has(im.sequence)) return bump('not on foot'), false
+    if (manifest.has(`mapillary:${im.id}`)) return (bump('already have'), false)
+    if (im.isPano) return (bump('pano'), false)
+    if (new Date(im.capturedAt).getUTCFullYear() < MIN_YEAR)
+      return (bump('old'), false)
+    if (!campus.onCampus([im.lng, im.lat])) return (bump('off campus'), false)
+    if (!walking.has(im.sequence)) return (bump('not on foot'), false)
     return true
   })
   .map((im) => ({ im, facing: facedBuilding([im.lng, im.lat], im.compass) }))
   // Building-facing first, then newest.
   .sort(
     (a, b) =>
-      Number(!!b.facing) - Number(!!a.facing) || b.im.capturedAt - a.im.capturedAt,
+      Number(!!b.facing) - Number(!!a.facing) ||
+      b.im.capturedAt - a.im.capturedAt,
   )
 
 // Spread picks across campus: one per cell, and stay clear of existing photos.
-const existing: Array<LngLat> = [...manifest.values()].map((r) => [r.lng, r.lat])
+const existing: Array<LngLat> = [...manifest.values()].map((r) => [
+  r.lng,
+  r.lat,
+])
 const picked: typeof candidates = []
 for (const c of candidates) {
   if (picked.length >= LIMIT) break
@@ -222,7 +231,12 @@ for (const { im, facing } of picked) {
   try {
     await sharp(Buffer.from(await img.arrayBuffer()))
       .rotate()
-      .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+      .resize({
+        width: 1600,
+        height: 1600,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
       .webp({ quality: 80 })
       .toFile(`public/photos/${imageKey}`)
   } catch (err) {

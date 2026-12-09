@@ -22,7 +22,13 @@ function toPath(rings: Array<Ring>) {
     .map(
       (r) =>
         'M' +
-        r.map((p) => project(p).map((n) => n.toFixed(1)).join(',')).join('L') +
+        r
+          .map((p) =>
+            project(p)
+              .map((n) => n.toFixed(1))
+              .join(','),
+          )
+          .join('L') +
         'Z',
     )
     .join('')

@@ -52,8 +52,10 @@ export function PhotoViewer({
         const el = frameRef.current
         if (!el) return v
         const rect = el.getBoundingClientRect()
-        const px = (cx ?? rect.left + rect.width / 2) - rect.left - rect.width / 2
-        const py = (cy ?? rect.top + rect.height / 2) - rect.top - rect.height / 2
+        const px =
+          (cx ?? rect.left + rect.width / 2) - rect.left - rect.width / 2
+        const py =
+          (cy ?? rect.top + rect.height / 2) - rect.top - rect.height / 2
         const scale = Math.min(MAX_ZOOM, Math.max(1, v.scale * factor))
         const k = scale / v.scale
         return clamp({ scale, x: px - (px - v.x) * k, y: py - (py - v.y) * k })
@@ -109,7 +111,11 @@ export function PhotoViewer({
     }
     if (view.scale > 1) {
       setView((v) =>
-        clamp({ ...v, x: v.x + e.clientX - prev.x, y: v.y + e.clientY - prev.y }),
+        clamp({
+          ...v,
+          x: v.x + e.clientX - prev.x,
+          y: v.y + e.clientY - prev.y,
+        }),
       )
     }
   }

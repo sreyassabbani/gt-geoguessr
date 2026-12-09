@@ -2,7 +2,10 @@ import { useQuery } from 'convex/react'
 import { Check, Share2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FluidHoverHighlight } from '~/components/fluid-hover-highlight'
-import { useFluidHover, useRegisterFluidHoverItem } from '~/hooks/use-fluid-hover'
+import {
+  useFluidHover,
+  useRegisterFluidHoverItem,
+} from '~/hooks/use-fluid-hover'
 import { puzzleNumber } from '~/game/local'
 import { sfx } from '~/game/sfx'
 import { formatAway, rankTitle, tierFor } from '~/game/tiers'
@@ -78,7 +81,10 @@ export function DailySummary({
   const share = async () => {
     const text = buildShareText({ date, totalScore, roundPoints })
     try {
-      if ('share' in navigator && window.matchMedia('(pointer: coarse)').matches) {
+      if (
+        'share' in navigator &&
+        window.matchMedia('(pointer: coarse)').matches
+      ) {
         await navigator.share({ text })
         return
       }
@@ -116,13 +122,27 @@ export function DailySummary({
 
       <Reveal className="flex w-full flex-col gap-6 p-5 sm:p-6 lg:w-[400px] lg:overflow-y-auto lg:border-l lg:border-white/10">
         <div>
-          <p className="text-muted-foreground text-[13px]">Daily #{puzzleNumber(date)}</p>
-          <p className="mt-1 tabular-nums">
-            <CountUp value={totalScore} duration={900} className="text-[40px] leading-none font-semibold" />
-            <span className="text-muted-foreground text-[15px]"> / {max.toLocaleString()}</span>
+          <p className="text-muted-foreground text-[13px]">
+            Daily #{puzzleNumber(date)}
           </p>
-          <p className="text-muted-foreground mt-2 text-[13px]">{context.join(' · ')}</p>
-          <RoundBars className="mt-4" colors={roundPoints.map((p) => tierFor(p).color)} />
+          <p className="mt-1 tabular-nums">
+            <CountUp
+              value={totalScore}
+              duration={900}
+              className="text-[40px] leading-none font-semibold"
+            />
+            <span className="text-muted-foreground text-[15px]">
+              {' '}
+              / {max.toLocaleString()}
+            </span>
+          </p>
+          <p className="text-muted-foreground mt-2 text-[13px]">
+            {context.join(' · ')}
+          </p>
+          <RoundBars
+            className="mt-4"
+            colors={roundPoints.map((p) => tierFor(p).color)}
+          />
         </div>
 
         <ol ref={listRef} {...hover.handlers} className="relative -mx-2">
@@ -144,7 +164,11 @@ export function DailySummary({
             onClick={() => void share()}
             className="bg-primary text-primary-foreground flex h-11 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-[filter] duration-75 hover:brightness-110"
           >
-            {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
+            {copied ? (
+              <Check className="size-4" />
+            ) : (
+              <Share2 className="size-4" />
+            )}
             {copied ? 'Copied' : 'Share result'}
           </button>
           <div className="grid grid-cols-3 gap-2">
@@ -202,7 +226,11 @@ function SummaryRow({
         onClick={onClick}
         className="relative flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left"
       >
-        <img src={round.imageUrl} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+        <img
+          src={round.imageUrl}
+          alt=""
+          className="size-10 shrink-0 rounded-md object-cover"
+        />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">
             {round.answer?.buildingName ?? `Round ${index + 1}`}
@@ -212,7 +240,10 @@ function SummaryRow({
           </span>
         </span>
         <span className="flex items-center gap-2 text-sm font-medium tabular-nums">
-          <span className="size-1.5 rounded-full" style={{ background: tier.color }} />
+          <span
+            className="size-1.5 rounded-full"
+            style={{ background: tier.color }}
+          />
           {pts.toLocaleString()}
         </span>
       </button>

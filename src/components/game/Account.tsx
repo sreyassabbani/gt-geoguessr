@@ -1,5 +1,8 @@
 import { useAuthActions } from '@convex-dev/auth/react'
-import { useOauth, useSignInWithGoogle } from '@convex-dev/auth/methods/google/react'
+import {
+  useOauth,
+  useSignInWithGoogle,
+} from '@convex-dev/auth/methods/google/react'
 import { useConvexAuth, useMutation, useQuery } from 'convex/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { LogIn } from 'lucide-react'
@@ -89,7 +92,12 @@ export function AccountButton() {
         className="hover:bg-hover flex size-8 items-center justify-center rounded-lg"
       >
         {me?.image ? (
-          <img src={me.image} alt="" referrerPolicy="no-referrer" className="size-6 rounded-full" />
+          <img
+            src={me.image}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="size-6 rounded-full"
+          />
         ) : (
           <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-full text-[12px] font-semibold">
             {initial}
@@ -105,7 +113,9 @@ export function AccountButton() {
             transition={spring.fast}
             className="bg-card absolute top-10 right-0 z-50 w-48 rounded-xl border border-white/10 p-1.5 shadow-2xl shadow-black/50"
           >
-            <p className="truncate px-2 py-1.5 text-[13px] font-medium">{me?.name ?? 'Signed in'}</p>
+            <p className="truncate px-2 py-1.5 text-[13px] font-medium">
+              {me?.name ?? 'Signed in'}
+            </p>
             <p className="text-muted-foreground px-2 pb-1.5 text-[12px]">
               Streak and scores sync to this account.
             </p>

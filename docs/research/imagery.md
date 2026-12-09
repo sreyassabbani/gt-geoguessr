@@ -2,13 +2,13 @@
 
 Checked December 8, 2026. Query bounds in WGS84 are south 33.7690, west −84.4080, north 33.7830, east −84.3860. Counts include nearby blocks inside the rectangle. Raw responses are in [data/raw/imagery](../../data/raw/imagery/).
 
-| Source | Evidence inside the bounds | Cost and reuse |
-| --- | --- | --- |
-| Google Street View | At least one public roadside panorama at Tech Square. Official car versus Trekker, contributor counts, and interior paths remain unverified. | Metered APIs. Google attribution and map restrictions apply. [GT directions](https://www.scl.gatech.edu/about/visiting) · [Terms](https://cloud.google.com/maps-platform/terms) |
-| Mapillary | Count unknown. Image API and tile probes rejected unauthenticated requests. | Free service. CC BY-SA imagery and MIT viewer. [FAQ](https://help.mapillary.com/hc/en-us/articles/8348198426396-Mapillary-FAQ) · [Image license](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data) · [Viewer](https://github.com/mapillary/mapillary-js) |
-| KartaView | 191 distinct images returned, zero 360°. Shot May 2016–August 2024. | Public radius lookup succeeded. CC BY-SA 4.0, credit Grab and contributors. [API](https://kartaview.org/doc/faq) · [Terms](https://kartaview.org/terms) |
-| Panoramax | Zero images from each of three catalogs. | Public API. License varies by instance. [API](https://docs.panoramax.fr/backend/api/api/) · [Licensing](https://panoramax.gitlab.io/gitlab-profile/backend/install/settings/) |
-| Self-capture | Select paths, courtyards and campus landmarks directly. | Budget roughly $550–800 for the camera examples below plus accessories and hosting. Obtain publication rights from contributors. [X5](https://www.techradar.com/cameras/360-cameras/insta360-x5-review) · [Ricoh catalog](https://us.ricoh-imaging.com/collections/theta-cameras) |
+| Source             | Evidence inside the bounds                                                                                                                   | Cost and reuse                                                                                                                                                                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Google Street View | At least one public roadside panorama at Tech Square. Official car versus Trekker, contributor counts, and interior paths remain unverified. | Metered APIs. Google attribution and map restrictions apply. [GT directions](https://www.scl.gatech.edu/about/visiting) · [Terms](https://cloud.google.com/maps-platform/terms)                                                                                                                  |
+| Mapillary          | Count unknown. Image API and tile probes rejected unauthenticated requests.                                                                  | Free service. CC BY-SA imagery and MIT viewer. [FAQ](https://help.mapillary.com/hc/en-us/articles/8348198426396-Mapillary-FAQ) · [Image license](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data) · [Viewer](https://github.com/mapillary/mapillary-js) |
+| KartaView          | 191 distinct images returned, zero 360°. Shot May 2016–August 2024.                                                                          | Public radius lookup succeeded. CC BY-SA 4.0, credit Grab and contributors. [API](https://kartaview.org/doc/faq) · [Terms](https://kartaview.org/terms)                                                                                                                                          |
+| Panoramax          | Zero images from each of three catalogs.                                                                                                     | Public API. License varies by instance. [API](https://docs.panoramax.fr/backend/api/api/) · [Licensing](https://panoramax.gitlab.io/gitlab-profile/backend/install/settings/)                                                                                                                    |
+| Self-capture       | Select paths, courtyards and campus landmarks directly.                                                                                      | Budget roughly $550–800 for the camera examples below plus accessories and hosting. Obtain publication rights from contributors. [X5](https://www.techradar.com/cameras/360-cameras/insta360-x5-review) · [Ricoh catalog](https://us.ricoh-imaging.com/collections/theta-cameras)                |
 
 ## Google Street View
 
@@ -16,13 +16,13 @@ Georgia Tech links a public Street View panorama at [Centergy Parking Garage](ht
 
 US pay-as-you-go, USD per 1,000 events by successive volume tiers after the free cap. Per-SKU monthly caps replaced the $200 monthly credit on March 1, 2025. For standard rows, paid bands end at 100k, 500k, 1M and 5M, with the final rate above 5M. For tiles, bands end at 1M, 5M, 10M and 50M, with the final rate above 50M. [Price schedule](https://developers.google.com/maps/billing-and-pricing/pricing) · [March 2025 change](https://developers.google.com/maps/billing-and-pricing/faq)
 
-| API / SKU | Free per month | Paid rates per 1,000 |
-| --- | ---: | --- |
-| JS `StreetViewPanorama` / Dynamic Street View | 5,000 | $14 / $11.20 / $8.40 / $4.20 / $1.05 |
-| Static Street View / single image at a selected heading | 10,000 | $7 / $5.60 / $4.20 / $2.10 / $0.53 |
-| Static API metadata / availability, ID, coordinates and credits | Unlimited | $0, API key required |
-| Map Tiles API / Street View Tiles for a custom panorama renderer | 100,000 | $2 / $1.60 / $1.20 / $0.60 / $0.20 |
-| JS guess map / Dynamic Maps | 10,000 | $7 / $5.60 / $4.20 / $2.10 / $0.53 |
+| API / SKU                                                        | Free per month | Paid rates per 1,000                 |
+| ---------------------------------------------------------------- | -------------: | ------------------------------------ |
+| JS `StreetViewPanorama` / Dynamic Street View                    |          5,000 | $14 / $11.20 / $8.40 / $4.20 / $1.05 |
+| Static Street View / single image at a selected heading          |         10,000 | $7 / $5.60 / $4.20 / $2.10 / $0.53   |
+| Static API metadata / availability, ID, coordinates and credits  |      Unlimited | $0, API key required                 |
+| Map Tiles API / Street View Tiles for a custom panorama renderer |        100,000 | $2 / $1.60 / $1.20 / $0.60 / $0.20   |
+| JS guess map / Dynamic Maps                                      |         10,000 | $7 / $5.60 / $4.20 / $2.10 / $0.53   |
 
 Dynamic Street View bills per panorama object instantiation. The guess map is separately metered. Tiles are per billable request and a view can require multiple tiles. Metadata is useful for point sampling. Compare returned coordinates with the requested point to avoid counting nearby roads as path coverage. [JS billing FAQ](https://developers.google.com/maps/faq) · [Metadata](https://developers.google.com/maps/documentation/streetview/metadata) · [Tiles](https://developers.google.com/maps/documentation/tile/streetview)
 
@@ -73,11 +73,11 @@ Images can be used in a game under CC BY-SA, including commercial use. Credit th
 
 With a client token, the Graph API image search (`/images?bbox=…`) still returned zero rows. It did the same for a small downtown San Francisco box, so the search endpoint itself returns nothing; campus has imagery. The counts below come from decoding the z14 coverage tiles (`tiles.mapillary.com/maps/vtp/mly1_public/2/14/{x}/{y}`, layer `image`) and keeping only points inside the OSM campus polygon (`data/osm/campus_boundary.geojson`). Raw output: `data/raw/imagery/mapillary-campus-images.json` (gitignored).
 
-| Measure | Inside campus polygon |
-|---|---:|
-| Images | 7,692 in 272 sequences, spread over 142 cells of about 100 m |
+| Measure                        |                                                                                           Inside campus polygon |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------: |
+| Images                         |                                                    7,692 in 272 sequences, spread over 142 cells of about 100 m |
 | Captured on foot (`foot=true`) | 2,726 in 63 sequences over 71 cells. By year: 2014: 536, 2015: 431, 2018: 17, 2022: 1,204, 2023: 114, 2024: 424 |
-| 360° panoramas (`is_pano`) | 33 in 5 sequences / 5 cells (2017: 11, 2025: 22) |
-| Capture years (all images) | 2014–2026; largest batches 2014 (1,709), 2019 (1,469), 2022 (1,218) |
+| 360° panoramas (`is_pano`)     |                                                                33 in 5 sequences / 5 cells (2017: 11, 2025: 22) |
+| Capture years (all images)     |                                             2014–2026; largest batches 2014 (1,709), 2019 (1,469), 2022 (1,218) |
 
 Conclusion: Mapillary is a real secondary source of **still** rounds on walkways (CC BY-SA, credit each image), but not of panoramas. It does not change the plan to self-capture 360° imagery.

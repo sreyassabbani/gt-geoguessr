@@ -21,13 +21,8 @@
 import { mkdir } from 'node:fs/promises'
 import sharp from 'sharp'
 import { loadCampus, metres } from './lib/geo'
-import {
-  
-  loadManifest,
-  randomImageKey,
-  saveManifest
-} from './lib/manifest'
-import type {ManifestEntry} from './lib/manifest';
+import { loadManifest, randomImageKey, saveManifest } from './lib/manifest'
+import type { ManifestEntry } from './lib/manifest'
 
 const DRY_RUN = process.argv.includes('--dry-run')
 const API = 'https://commons.wikimedia.org/w/api.php'
@@ -45,9 +40,15 @@ const VERIFIED: Record<number, { buildingName: string; difficulty: number }> = {
   106948840: { buildingName: 'The Kendeda Building', difficulty: 1 },
   82901714: { buildingName: 'Howey Physics Building', difficulty: 1 },
   83847571: { buildingName: 'Ferst Center for the Arts', difficulty: 1 },
-  157906556: { buildingName: 'Krone Engineered Biosystems Building', difficulty: 2 },
+  157906556: {
+    buildingName: 'Krone Engineered Biosystems Building',
+    difficulty: 2,
+  },
   2797958: { buildingName: 'Klaus Advanced Computing Building', difficulty: 1 },
-  179663047: { buildingName: 'Clough Undergraduate Learning Commons', difficulty: 1 },
+  179663047: {
+    buildingName: 'Clough Undergraduate Learning Commons',
+    difficulty: 1,
+  },
   52900882: { buildingName: 'Kessler Campanile', difficulty: 1 },
   149208752: { buildingName: 'Tech Tower', difficulty: 1 },
   108719449: { buildingName: 'John Saylor Coon Building', difficulty: 2 },
@@ -129,7 +130,10 @@ async function geosearch(): Promise<Map<number, GeoHit>> {
 }
 
 function stripHtml(s: string | undefined): string {
-  return (s ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+  return (s ?? '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 interface Candidate {
@@ -186,11 +190,7 @@ async function describe(ids: Array<number>): Promise<Array<Candidate>> {
       const cats = (p.categories ?? []).map((c: any) =>
         String(c.title).replace(/^Category:/, ''),
       )
-      const text = [
-        p.title,
-        stripHtml(md.ImageDescription?.value),
-        ...cats,
-      ]
+      const text = [p.title, stripHtml(md.ImageDescription?.value), ...cats]
         .join(' | ')
         .toLowerCase()
       const yearMatch = /\b(19|20)\d{2}\b/.exec(
@@ -210,9 +210,10 @@ async function describe(ids: Array<number>): Promise<Array<Candidate>> {
         year: yearMatch ? Number(yearMatch[0]) : null,
         text,
         score: 0,
-        reject: ii.mime === 'image/jpeg' || ii.mime === 'image/png'
-          ? null
-          : `mime ${ii.mime}`,
+        reject:
+          ii.mime === 'image/jpeg' || ii.mime === 'image/png'
+            ? null
+            : `mime ${ii.mime}`,
       })
     }
     await Bun.sleep(200)
@@ -291,7 +292,10 @@ let added = 0
 for (const c of kept) {
   const sourceId = `commons:${c.pageid}`
   const existing = manifest.get(sourceId)
-  if (existing && (await Bun.file(`public/photos/${existing.imageKey}`).exists())) {
+  if (
+    existing &&
+    (await Bun.file(`public/photos/${existing.imageKey}`).exists())
+  ) {
     continue
   }
   let res = await fetch(c.thumbUrl, { headers: { 'User-Agent': UA } })
@@ -308,7 +312,12 @@ for (const c of kept) {
     // sharp drops EXIF/XMP/IPTC unless asked to keep it.
     await sharp(Buffer.from(await res.arrayBuffer()))
       .rotate()
-      .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+      .resize({
+        width: 1600,
+        height: 1600,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
       .webp({ quality: 80 })
       .toFile(`public/photos/${imageKey}`)
   } catch (err) {

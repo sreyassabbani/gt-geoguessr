@@ -40,7 +40,10 @@ for (const row of manifest.values()) {
     }
   }
   if (d > FAR_M) {
-    report.push([row.status, `  ${Math.round(d)} m from building  ${row.buildingName} | ${row.title}`])
+    report.push([
+      row.status,
+      `  ${Math.round(d)} m from building  ${row.buildingName} | ${row.title}`,
+    ])
   }
 }
 for (const [status, line] of report.sort()) console.log(status.padEnd(9), line)

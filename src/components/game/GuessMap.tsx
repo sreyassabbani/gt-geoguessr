@@ -136,7 +136,12 @@ export function GuessMap({
         enabled={interactive && !revealing && !!onPin}
         onGuess={(p) => onPin?.(p)}
       />
-      <FitView fitKey={fitKey} pairs={pairs} hint={hint} padding={revealPadding} />
+      <FitView
+        fitKey={fitKey}
+        pairs={pairs}
+        hint={hint}
+        padding={revealPadding}
+      />
       {showControls && <MapControls position="top-right" showZoom />}
 
       {!revealing && pin && (
@@ -161,12 +166,21 @@ export function GuessMap({
 }
 
 /** A 64-gon approximating a circle of `radiusM` metres. */
-function circleFeature({ lat, lng, radiusM }: { lat: number; lng: number; radiusM: number }) {
+function circleFeature({
+  lat,
+  lng,
+  radiusM,
+}: {
+  lat: number
+  lng: number
+  radiusM: number
+}) {
   const ring: Array<[number, number]> = []
   for (let i = 0; i <= 64; i += 1) {
     const a = (i / 64) * 2 * Math.PI
     ring.push([
-      lng + (radiusM * Math.sin(a)) / (111_320 * Math.cos((lat * Math.PI) / 180)),
+      lng +
+        (radiusM * Math.sin(a)) / (111_320 * Math.cos((lat * Math.PI) / 180)),
       lat + (radiusM * Math.cos(a)) / 111_320,
     ])
   }
@@ -235,7 +249,10 @@ function AnimatedPair({ id, pair }: { id: string; pair: RevealPair }) {
   }, [pair.delay])
 
   const [g, a] = [pair.guess, pair.answer]
-  const head: [number, number] = [g[0] + (a[0] - g[0]) * t, g[1] + (a[1] - g[1]) * t]
+  const head: [number, number] = [
+    g[0] + (a[0] - g[0]) * t,
+    g[1] + (a[1] - g[1]) * t,
+  ]
   const mid: [number, number] = [(g[0] + a[0]) / 2, (g[1] + a[1]) / 2]
 
   return (

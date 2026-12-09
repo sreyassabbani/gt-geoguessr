@@ -7,6 +7,10 @@
 **/public
 **/public
 convex/_generated/
+data/osm/*.geojson
+src/components/ui/
+src/components/fluid-hover-highlight.tsx
+src/hooks/use-fluid-hover.ts
 example/convex/_generated/
 convex/README.md
 pnpm-lock.yaml

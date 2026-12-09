@@ -69,7 +69,11 @@ export const upsertLocations = internalMutation({
         existing._id,
         existing.reviewedAt
           ? sameBuilding
-            ? { ...credit, footprint: loc.footprint, buildingOsmId: loc.buildingOsmId }
+            ? {
+                ...credit,
+                footprint: loc.footprint,
+                buildingOsmId: loc.buildingOsmId,
+              }
             : credit
           : loc,
       )

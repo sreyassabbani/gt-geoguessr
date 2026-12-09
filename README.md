@@ -17,7 +17,8 @@ bun install
 bun run dev        # Convex dev deployment + web app on http://localhost:3000
 bun run dev:web    # web app only
 bun test           # unit tests (scoring, share card)
-bun run lint       # typecheck + eslint
+bun run format     # format the project with Bun
+bun run lint       # typecheck + formatting check + eslint
 bun run build      # production build
 bun scripts/build-map-data.ts   # regenerate public/geo/*.json from data/osm/
 bun scripts/harvest-commons.ts  # pull new Commons photos into data/photos/manifest.json

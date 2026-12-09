@@ -2,7 +2,10 @@ import { useConvexAuth, useQuery } from 'convex/react'
 import { ChevronLeft } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { FluidHoverHighlight } from '~/components/fluid-hover-highlight'
-import { useFluidHover, useRegisterFluidHoverItem } from '~/hooks/use-fluid-hover'
+import {
+  useFluidHover,
+  useRegisterFluidHoverItem,
+} from '~/hooks/use-fluid-hover'
 import { puzzleNumber } from '~/game/local'
 import { api } from '../../../convex/_generated/api'
 import { GoogleSignInButton } from './Account'
@@ -31,8 +34,14 @@ export function Leaderboard({
   const [tab, setTab] = useState<Tab>('today')
   const { isAuthenticated } = useConvexAuth()
   const args = { playerId: playerId ?? undefined }
-  const today = useQuery(api.account.daily, tab === 'today' ? { date, ...args } : 'skip')
-  const week = useQuery(api.account.weekly, tab === 'week' ? { endDate: date, ...args } : 'skip')
+  const today = useQuery(
+    api.account.daily,
+    tab === 'today' ? { date, ...args } : 'skip',
+  )
+  const week = useQuery(
+    api.account.weekly,
+    tab === 'week' ? { endDate: date, ...args } : 'skip',
+  )
   const board = tab === 'today' ? today : week
   const listRef = useRef<HTMLOListElement>(null)
   const hover = useFluidHover(listRef, { axis: 'y' })
@@ -59,7 +68,9 @@ export function Leaderboard({
               type="button"
               onClick={() => setTab(t)}
               className={`h-8 rounded-md transition-colors duration-75 ${
-                tab === t ? 'bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'
+                tab === t
+                  ? 'bg-card text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {t === 'today' ? `Daily #${puzzleNumber(date)}` : 'Last 7 days'}
@@ -70,14 +81,17 @@ export function Leaderboard({
         {!isAuthenticated && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 px-3 py-2.5">
             <p className="text-muted-foreground text-[13px]">
-              Sign in to put your name on the board and keep your streak on every device.
+              Sign in to put your name on the board and keep your streak on
+              every device.
             </p>
             <GoogleSignInButton className="text-foreground shrink-0" />
           </div>
         )}
 
         {board === undefined ? (
-          <p className="text-muted-foreground mt-8 text-center text-[13px]">Loading…</p>
+          <p className="text-muted-foreground mt-8 text-center text-[13px]">
+            Loading…
+          </p>
         ) : board.rows.length === 0 ? (
           <p className="text-muted-foreground mt-8 text-center text-[13px]">
             No finished dailies yet. Be the first.
@@ -87,12 +101,18 @@ export function Leaderboard({
             <ol ref={listRef} {...hover.handlers} className="relative mt-4">
               <FluidHoverHighlight hover={hover} className="rounded-lg" />
               {board.rows.map((row, i) => (
-                <BoardRow key={row.rank} index={i} row={row} registerItem={hover.registerItem} />
+                <BoardRow
+                  key={row.rank}
+                  index={i}
+                  row={row}
+                  registerItem={hover.registerItem}
+                />
               ))}
             </ol>
             {board.mine && !board.rows.some((r) => r.me) && (
               <p className="text-muted-foreground mt-3 px-3 text-[13px] tabular-nums">
-                You're #{board.mine.rank} with {board.mine.total.toLocaleString()}
+                You're #{board.mine.rank} with{' '}
+                {board.mine.total.toLocaleString()}
               </p>
             )}
           </Reveal>
@@ -118,12 +138,18 @@ function BoardRow({
       ref={ref}
       className="relative flex h-11 items-center gap-3 rounded-lg px-3 text-[14px]"
     >
-      <span className="text-muted-foreground w-6 text-right tabular-nums">{row.rank}</span>
-      <span className={`min-w-0 flex-1 truncate ${row.me ? 'text-primary font-semibold' : ''} ${row.signedIn ? '' : 'text-muted-foreground'}`}>
+      <span className="text-muted-foreground w-6 text-right tabular-nums">
+        {row.rank}
+      </span>
+      <span
+        className={`min-w-0 flex-1 truncate ${row.me ? 'text-primary font-semibold' : ''} ${row.signedIn ? '' : 'text-muted-foreground'}`}
+      >
         {row.name}
         {row.me && ' (you)'}
       </span>
-      <span className="font-semibold tabular-nums">{row.total.toLocaleString()}</span>
+      <span className="font-semibold tabular-nums">
+        {row.total.toLocaleString()}
+      </span>
     </li>
   )
 }

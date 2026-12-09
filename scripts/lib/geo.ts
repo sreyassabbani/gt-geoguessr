@@ -77,9 +77,12 @@ export async function loadCampus() {
     .filter((f) => f.properties.name)
     .map((f) => ({
       name: f.properties.loc_name ?? f.properties.name!,
-      aliases: [f.properties.name, f.properties.loc_name, f.properties.alt_name, f.properties.short_name].filter(
-        (n): n is string => !!n,
-      ),
+      aliases: [
+        f.properties.name,
+        f.properties.loc_name,
+        f.properties.alt_name,
+        f.properties.short_name,
+      ].filter((n): n is string => !!n),
       osmId: (f as unknown as { id?: string }).id,
       levels: Number(f.properties['building:levels']) || undefined,
       polys: polygonsOf(f),
@@ -109,7 +112,16 @@ export async function loadCampus() {
     return best
   }
 
-  const STOP = new Set(['the', 'building', 'hall', 'of', 'for', 'and', 'center', 'centre'])
+  const STOP = new Set([
+    'the',
+    'building',
+    'hall',
+    'of',
+    'for',
+    'and',
+    'center',
+    'centre',
+  ])
   const tokens = (s: string) =>
     new Set(
       s
@@ -134,7 +146,10 @@ export async function loadCampus() {
     let best: { b: Building; extra: number } | null = null
     for (const b of named) {
       for (const alias of b.aliases) {
-        const variants = [alias, ...(alias.match(/\(([^)]+)\)/g) ?? []).map((m) => m.slice(1, -1))]
+        const variants = [
+          alias,
+          ...(alias.match(/\(([^)]+)\)/g) ?? []).map((m) => m.slice(1, -1)),
+        ]
         for (const v of variants) {
           const have = tokens(v)
           if (!(subset(want, have) || subset(have, want))) continue
@@ -147,7 +162,6 @@ export async function loadCampus() {
     const parts = named.filter((b) => b.name === best.b.name)
     return { ...best.b, polys: parts.flatMap((p) => p.polys) }
   }
-
 
   /** 0 inside the footprint, else metres to its outline. */
   function distanceTo(p: LngLat, b: Building): number {

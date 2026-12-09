@@ -73,7 +73,7 @@ function nearestOnRing(p: LngLat, ring: ReadonlyArray<LngLat>): LngLat {
         ? 0
         : Math.max(
             0,
-            Math.min(1, (((p[0] - a[0]) * kx) * dx + (p[1] - a[1]) * dy) / len2),
+            Math.min(1, ((p[0] - a[0]) * kx * dx + (p[1] - a[1]) * dy) / len2),
           )
     const q: LngLat = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
     const d = distanceM(p, q)

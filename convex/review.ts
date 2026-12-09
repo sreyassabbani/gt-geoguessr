@@ -80,7 +80,8 @@ export const decide = mutation({
     // A renamed building no longer matches the seeded footprint; fall back to
     // scoring against the pin until the seeder resolves the new name.
     const renamed =
-      fields.buildingName !== undefined && fields.buildingName !== loc.buildingName
+      fields.buildingName !== undefined &&
+      fields.buildingName !== loc.buildingName
     await ctx.db.patch('locations', id, {
       ...fields,
       ...(renamed ? { footprint: undefined, buildingOsmId: undefined } : {}),

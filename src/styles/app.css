@@ -1,7 +1,7 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter/opsz.css";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter/opsz.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -42,13 +42,21 @@
     @apply bg-transparent! dark:invert;
   }
   ::selection {
-    background-color: color-mix(in oklab, var(--fluid-accent, #6B97FF) 25%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--fluid-accent, #6b97ff) 25%,
+      transparent
+    );
   }
   .dark ::selection {
-    background-color: color-mix(in oklab, var(--fluid-accent, #6B97FF) 40%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--fluid-accent, #6b97ff) 40%,
+      transparent
+    );
   }
   :focus-visible {
-    outline: 1px solid var(--focus-ring, #6B97FF);
+    outline: 1px solid var(--focus-ring, #6b97ff);
     outline-offset: 2px;
     border-radius: var(--shape-input-radius, 8px);
   }
@@ -181,13 +189,23 @@
 
 /* Answer marker pulse: the one looping motion, and it only runs on reveal. */
 @keyframes ring {
-  from { opacity: 0.6; transform: scale(0.7); }
-  to { opacity: 0; transform: scale(2.4); }
+  from {
+    opacity: 0.6;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
 }
-.animate-ring { animation: ring 1.8s ease-out infinite; }
+.animate-ring {
+  animation: ring 1.8s ease-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ring { animation: none; }
+  .animate-ring {
+    animation: none;
+  }
 }
 
 body {
@@ -195,7 +213,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.maplibregl-canvas:focus { outline: none; }
+.maplibregl-canvas:focus {
+  outline: none;
+}
 
 .dark {
   --hover: rgb(255 255 255 / 0.06);

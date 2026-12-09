@@ -16,7 +16,9 @@ function previousDate(date: string, days = 1): string {
 function publicName(name: string | undefined): string {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean)
   if (parts.length === 0) return 'Player'
-  return parts.length === 1 ? parts[0] : `${parts[0]} ${parts[parts.length - 1][0]}.`
+  return parts.length === 1
+    ? parts[0]
+    : `${parts[0]} ${parts[parts.length - 1][0]}.`
 }
 
 async function displayNameFor(ctx: QueryCtx, playerId: string) {
@@ -99,7 +101,11 @@ export const getStats = query({
   },
 })
 
-async function rowsFor(ctx: QueryCtx, rows: Array<Pick<Doc<'dailyResults'>, 'playerId' | 'total'>>, me?: string) {
+async function rowsFor(
+  ctx: QueryCtx,
+  rows: Array<Pick<Doc<'dailyResults'>, 'playerId' | 'total'>>,
+  me?: string,
+) {
   return await Promise.all(
     rows.map(async (r, i) => ({
       rank: i + 1,
@@ -155,15 +161,25 @@ export const weekly = query({
         .query('dailyResults')
         .withIndex('by_date_and_total', (q) => q.eq('date', date))
         .take(5000)
-      for (const r of rows) totals.set(r.playerId, (totals.get(r.playerId) ?? 0) + r.total)
+      for (const r of rows)
+        totals.set(r.playerId, (totals.get(r.playerId) ?? 0) + r.total)
     }
     const ranked = [...totals.entries()]
       .map(([playerId, total]) => ({ playerId, total }))
       .sort((a, b) => b.total - a.total)
-    const myIndex = args.playerId ? ranked.findIndex((r) => r.playerId === args.playerId) : -1
+    const myIndex = args.playerId
+      ? ranked.findIndex((r) => r.playerId === args.playerId)
+      : -1
     return {
-      rows: await rowsFor(ctx, ranked.slice(0, LEADERBOARD_SIZE), args.playerId),
-      mine: myIndex >= 0 ? { rank: myIndex + 1, total: ranked[myIndex].total } : null,
+      rows: await rowsFor(
+        ctx,
+        ranked.slice(0, LEADERBOARD_SIZE),
+        args.playerId,
+      ),
+      mine:
+        myIndex >= 0
+          ? { rank: myIndex + 1, total: ranked[myIndex].total }
+          : null,
     }
   },
 })

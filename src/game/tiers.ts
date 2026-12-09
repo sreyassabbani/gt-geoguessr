@@ -57,11 +57,15 @@ export function tierFor(points: number): Tier {
 /** Title for a finished daily, scaled to the number of rounds played. */
 export function rankTitle(total: number, rounds: number) {
   const share = total / (rounds * MAX_POINTS)
-  if (share >= 0.9) return { title: 'Campus Legend', note: 'You could give the tour.' }
-  if (share >= 0.72) return { title: 'Tour Guide', note: 'Barely a wrong turn.' }
-  if (share >= 0.52) return { title: 'Upperclassman', note: 'You know your way around.' }
+  if (share >= 0.9)
+    return { title: 'Campus Legend', note: 'You could give the tour.' }
+  if (share >= 0.72)
+    return { title: 'Tour Guide', note: 'Barely a wrong turn.' }
+  if (share >= 0.52)
+    return { title: 'Upperclassman', note: 'You know your way around.' }
   if (share >= 0.32) return { title: 'Sophomore', note: 'Getting there.' }
-  if (share >= 0.12) return { title: 'Freshman', note: 'Still finding the dining hall.' }
+  if (share >= 0.12)
+    return { title: 'Freshman', note: 'Still finding the dining hall.' }
   return { title: 'Lost Visitor', note: 'Have you tried the campus map?' }
 }
 

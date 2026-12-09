@@ -25,7 +25,11 @@ import { setMuted } from '~/game/sfx'
 import { tierFor } from '~/game/tiers'
 import { api } from '../../convex/_generated/api'
 import type { DailyStatus } from '~/components/game/HomeScreen'
-import type { GuessResult, Hint, RevealAnswer } from '~/components/game/RoundStage'
+import type {
+  GuessResult,
+  Hint,
+  RevealAnswer,
+} from '~/components/game/RoundStage'
 import type { PlayerStats } from '~/game/local'
 import type { Id } from '../../convex/_generated/dataModel'
 import type { LngLat } from '../../convex/lib/scoring'
@@ -156,7 +160,8 @@ function CampusGuessPage() {
                   onLeaderboard={() => go('leaderboard')}
                 />
                 <footer className="text-muted-foreground/70 relative shrink-0 px-5 py-4 text-center text-[11px]">
-                  Made by students · Not an official Georgia Tech site · Map © OpenStreetMap
+                  Made by students · Not an official Georgia Tech site · Map ©
+                  OpenStreetMap
                 </footer>
               </>
             )}
@@ -175,7 +180,11 @@ function CampusGuessPage() {
             )}
 
             {mode === 'leaderboard' && today && (
-              <Leaderboard date={today} playerId={playerId} onBack={() => go('home')} />
+              <Leaderboard
+                date={today}
+                playerId={playerId}
+                onBack={() => go('home')}
+              />
             )}
 
             {mode === 'practice' && playerId && (
@@ -302,7 +311,9 @@ function DailyMode({
   if (!active) {
     return (
       <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        {daily.error ? `Couldn't load today's puzzle: ${daily.error}` : 'Loading puzzle…'}
+        {daily.error
+          ? `Couldn't load today's puzzle: ${daily.error}`
+          : 'Loading puzzle…'}
       </div>
     )
   }
@@ -362,7 +373,9 @@ function DailyMode({
             <RoundBars
               className="w-full"
               active={active.round}
-              colors={rounds.map((r) => (r.guess ? tierFor(r.guess.points).color : null))}
+              colors={rounds.map((r) =>
+                r.guess ? tierFor(r.guess.points).color : null,
+              )}
             />
           </div>
           <div className="flex items-center gap-1">
@@ -428,10 +441,18 @@ function PracticeMode({
 
   const [round, setRound] = useState<PracticeRound | null>(null)
   const [count, setCount] = useState(0)
-  const [allowance, setAllowance] = useState<{ used: number; limit: number } | null>(null)
+  const [allowance, setAllowance] = useState<{
+    used: number
+    limit: number
+  } | null>(null)
   const [capped, setCapped] = useState(false)
   const [seen, setSeen] = useState<Array<Id<'locations'>>>([])
-  const [session, setSession] = useState({ total: 0, played: 0, combo: 0, bestCombo: 0 })
+  const [session, setSession] = useState({
+    total: 0,
+    played: 0,
+    combo: 0,
+    bestCombo: 0,
+  })
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const startedRef = useRef(false)
@@ -440,7 +461,10 @@ function PracticeMode({
     async (exclude: Array<Id<'locations'>>) => {
       setError(null)
       try {
-        const next = await startPractice({ playerId, excludeLocationIds: exclude })
+        const next = await startPractice({
+          playerId,
+          excludeLocationIds: exclude,
+        })
         if (next.limitReached) {
           setCapped(true)
           return
@@ -533,7 +557,9 @@ function PracticeMode({
   if (!round) {
     return (
       <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        {error ? `Couldn't start practice: ${error}` : 'Finding a spot on campus…'}
+        {error
+          ? `Couldn't start practice: ${error}`
+          : 'Finding a spot on campus…'}
       </div>
     )
   }
@@ -572,17 +598,27 @@ function PracticeMode({
             <ChevronLeft className="size-5" />
           </HudButton>
           <p className="text-[13px] font-medium text-white/85 tabular-nums">
-            Practice · {allowance ? `${allowance.used} of ${allowance.limit}` : count}
+            Practice ·{' '}
+            {allowance ? `${allowance.used} of ${allowance.limit}` : count}
             {session.played > 0 && (
-              <span className="text-white/60"> · avg {avg.toLocaleString()}</span>
+              <span className="text-white/60">
+                {' '}
+                · avg {avg.toLocaleString()}
+              </span>
             )}
             {session.combo >= 2 && (
-              <span className="text-orange-300"> · {session.combo} in a row</span>
+              <span className="text-orange-300">
+                {' '}
+                · {session.combo} in a row
+              </span>
             )}
           </p>
           <div className="flex items-center gap-1">
             {!round.guess && !lastRound && (
-              <HudButton onClick={() => void loadNext(seen)} label="Skip photo (uses one of today's photos)">
+              <HudButton
+                onClick={() => void loadNext(seen)}
+                label="Skip photo (uses one of today's photos)"
+              >
                 <SkipForward className="size-4" />
               </HudButton>
             )}

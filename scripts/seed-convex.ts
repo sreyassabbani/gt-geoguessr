@@ -22,7 +22,8 @@ const round6 = (n: number) => Math.round(n * 1e6) / 1e6
 
 const rows = [...(await loadManifest()).values()].map((row) => {
   const b = row.buildingName ? campus.buildingByName(row.buildingName) : null
-  if (!b || campus.distanceTo([row.lng, row.lat], b) > MAX_FOOTPRINT_M) return row
+  if (!b || campus.distanceTo([row.lng, row.lat], b) > MAX_FOOTPRINT_M)
+    return row
   return {
     ...row,
     buildingOsmId: b.osmId,
@@ -46,10 +47,13 @@ for (const locations of chunks) {
   if (isProd) args.push('--prod')
   args.push('seed:upsertLocations', JSON.stringify({ locations }))
   // Node runs the CLI directly: `bun x` panics on very long arguments on Windows.
-  const proc = Bun.spawnSync(['node', 'node_modules/convex/bin/main.js', ...args], {
-    stdout: 'pipe',
-    stderr: 'inherit',
-  })
+  const proc = Bun.spawnSync(
+    ['node', 'node_modules/convex/bin/main.js', ...args],
+    {
+      stdout: 'pipe',
+      stderr: 'inherit',
+    },
+  )
   if (proc.exitCode !== 0) process.exit(proc.exitCode ?? 1)
   console.log(
     `rows ${done + 1}-${done + locations.length}: ${proc.stdout.toString().trim()}`,

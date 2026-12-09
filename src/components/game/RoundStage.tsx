@@ -136,7 +136,12 @@ export function RoundStage({
         if (revealed) onNext()
         else if (canGuess) submit()
         else if (!desktop) setSheetOpen(true)
-      } else if ((e.key === 'h' || e.key === 'H') && !revealed && !hint && onHint) {
+      } else if (
+        (e.key === 'h' || e.key === 'H') &&
+        !revealed &&
+        !hint &&
+        onHint
+      ) {
         onHint()
       } else if (e.key === 'm' || e.key === 'M') {
         if (desktop) setPinnedLarge((v) => !v)
@@ -151,7 +156,17 @@ export function RoundStage({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [revealed, canGuess, submit, onNext, desktop, needsFloor, floorCount, hint, onHint])
+  }, [
+    revealed,
+    canGuess,
+    submit,
+    onNext,
+    desktop,
+    needsFloor,
+    floorCount,
+    hint,
+    onHint,
+  ])
 
   const large = pinnedLarge || hovered
 
@@ -167,7 +182,13 @@ export function RoundStage({
           height: large ? 'min(480px, 64vh)' : 232,
           borderRadius: 14,
         }
-      : { right: 0, bottom: 0, width: '100%', height: '72%', borderRadius: '16px 16px 0 0' }
+      : {
+          right: 0,
+          bottom: 0,
+          width: '100%',
+          height: '72%',
+          borderRadius: '16px 16px 0 0',
+        }
 
   const sheetHidden = !desktop && !revealed && !sheetOpen
   // Children must share the dock's transition, or their projection runs on
@@ -202,7 +223,11 @@ export function RoundStage({
         }}
       >
         {!desktop && !revealed && (
-          <motion.div layout="position" transition={dockTransition} className="flex items-center justify-between px-4 py-2.5">
+          <motion.div
+            layout="position"
+            transition={dockTransition}
+            className="flex items-center justify-between px-4 py-2.5"
+          >
             <span className="text-muted-foreground text-[13px]">
               {pin ? 'Drag the pin to adjust' : 'Tap where the photo was taken'}
             </span>
@@ -217,7 +242,11 @@ export function RoundStage({
           </motion.div>
         )}
 
-        <motion.div layout="position" transition={dockTransition} className="relative min-h-0 flex-1">
+        <motion.div
+          layout="position"
+          transition={dockTransition}
+          className="relative min-h-0 flex-1"
+        >
           <GuessMap
             fitKey={
               revealed
@@ -257,60 +286,76 @@ export function RoundStage({
               title={pinnedLarge ? 'Shrink map (M)' : 'Keep map large (M)'}
               className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-md bg-black/50 text-white/70 hover:text-white"
             >
-              {pinnedLarge ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+              {pinnedLarge ? (
+                <Minimize2 className="size-3.5" />
+              ) : (
+                <Maximize2 className="size-3.5" />
+              )}
             </button>
           )}
         </motion.div>
 
         {!revealed && (
-          <motion.div layout="position" transition={dockTransition} className="flex flex-col gap-2 border-t border-white/10 p-2">
+          <motion.div
+            layout="position"
+            transition={dockTransition}
+            className="flex flex-col gap-2 border-t border-white/10 p-2"
+          >
             {needsFloor && (
               <div className="flex items-center gap-1 overflow-x-auto">
-                <span className="text-muted-foreground shrink-0 pr-1 text-[13px]">Floor</span>
-                {Array.from({ length: floorCount }, (_, i) => i + 1).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    onClick={() => setFloor(f)}
-                    className={`size-7 shrink-0 rounded-md text-[13px] tabular-nums transition-colors duration-75 ${
-                      floor === f
-                        ? 'bg-primary text-primary-foreground font-semibold'
-                        : 'hover:bg-hover'
-                    }`}
-                  >
-                    {f}
-                  </button>
-                ))}
+                <span className="text-muted-foreground shrink-0 pr-1 text-[13px]">
+                  Floor
+                </span>
+                {Array.from({ length: floorCount }, (_, i) => i + 1).map(
+                  (f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => setFloor(f)}
+                      className={`size-7 shrink-0 rounded-md text-[13px] tabular-nums transition-colors duration-75 ${
+                        floor === f
+                          ? 'bg-primary text-primary-foreground font-semibold'
+                          : 'hover:bg-hover'
+                      }`}
+                    >
+                      {f}
+                    </button>
+                  ),
+                )}
               </div>
             )}
             <div className="flex gap-2">
-            {onHint && (
+              {onHint && (
+                <button
+                  type="button"
+                  onClick={onHint}
+                  disabled={!!hint || submitting}
+                  title={
+                    hint
+                      ? 'Hint used: this round scores 75%'
+                      : 'Show the area (H) · round scores 75%'
+                  }
+                  className="text-muted-foreground hover:bg-hover hover:text-foreground disabled:text-primary flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors duration-75 disabled:hover:bg-transparent"
+                >
+                  <Lightbulb className="size-4" />
+                  {hint ? '75%' : 'Hint'}
+                </button>
+              )}
               <button
                 type="button"
-                onClick={onHint}
-                disabled={!!hint || submitting}
-                title={hint ? 'Hint used: this round scores 75%' : 'Show the area (H) · round scores 75%'}
-                className="text-muted-foreground hover:bg-hover hover:text-foreground disabled:text-primary flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors duration-75 disabled:hover:bg-transparent"
+                disabled={!canGuess}
+                onClick={submit}
+                className="bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground flex h-9 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-[filter,background-color] duration-75 hover:brightness-110"
               >
-                <Lightbulb className="size-4" />
-                {hint ? '75%' : 'Hint'}
+                {submitting
+                  ? 'Scoring…'
+                  : !pin
+                    ? 'Place a pin'
+                    : needsFloor && floor === undefined
+                      ? 'Pick a floor'
+                      : 'Guess'}
+                {canGuess && desktop && <Kbd>Space</Kbd>}
               </button>
-            )}
-            <button
-              type="button"
-              disabled={!canGuess}
-              onClick={submit}
-              className="bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground flex h-9 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-[filter,background-color] duration-75 hover:brightness-110"
-            >
-              {submitting
-                ? 'Scoring…'
-                : !pin
-                  ? 'Place a pin'
-                  : needsFloor && floor === undefined
-                    ? 'Pick a floor'
-                    : 'Guess'}
-              {canGuess && desktop && <Kbd>Space</Kbd>}
-            </button>
             </div>
           </motion.div>
         )}
@@ -356,7 +401,11 @@ export function RoundStage({
                   className="size-12 shrink-0 overflow-hidden rounded-lg"
                   title="View photo"
                 >
-                  <img src={imageUrl} alt="This round's photo" className="h-full w-full object-cover" />
+                  <img
+                    src={imageUrl}
+                    alt="This round's photo"
+                    className="h-full w-full object-cover"
+                  />
                 </button>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-semibold">
@@ -366,7 +415,9 @@ export function RoundStage({
                     {formatAway(guess.distanceM)}
                     {guess.floorBonus > 0 && ' · right floor +500'}
                     {guess.usedHint && ' · hint −25%'}
-                    {crowd && crowd.players > 1 && ` · avg ${crowd.avgPoints.toLocaleString()}`}
+                    {crowd &&
+                      crowd.players > 1 &&
+                      ` · avg ${crowd.avgPoints.toLocaleString()}`}
                   </p>
                 </div>
                 <div className="text-right">
@@ -376,7 +427,10 @@ export function RoundStage({
                     ticks
                     className="block text-[22px] leading-none font-semibold tabular-nums"
                   />
-                  <span className="text-[12px] font-medium" style={{ color: tier!.color }}>
+                  <span
+                    className="text-[12px] font-medium"
+                    style={{ color: tier!.color }}
+                  >
                     {tier!.label}
                   </span>
                 </div>
@@ -385,7 +439,12 @@ export function RoundStage({
               <div className="mt-3 flex items-center justify-between gap-3">
                 <p className="text-muted-foreground/80 min-w-0 truncate text-[11px]">
                   {answer.creditUrl ? (
-                    <a href={answer.creditUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
+                    <a
+                      href={answer.creditUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-foreground"
+                    >
                       Photo: {answer.author}, {answer.license}
                     </a>
                   ) : (

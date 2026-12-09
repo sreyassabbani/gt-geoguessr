@@ -72,7 +72,8 @@ export function msUntilNextPuzzle(now = new Date()): number {
     second: 'numeric',
   }).formatToParts(now)
   const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0)
-  const elapsed = ((get('hour') % 24) * 3600 + get('minute') * 60 + get('second')) * 1000
+  const elapsed =
+    ((get('hour') % 24) * 3600 + get('minute') * 60 + get('second')) * 1000
   return 86_400_000 - elapsed
 }
 

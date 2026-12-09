@@ -10,6 +10,7 @@
 
 import type * as game from "../game.js";
 import type * as lib_scoring from "../lib/scoring.js";
+import type * as review from "../review.js";
 import type * as seed from "../seed.js";
 
 import type {
@@ -21,6 +22,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   game: typeof game;
   "lib/scoring": typeof lib_scoring;
+  review: typeof review;
   seed: typeof seed;
 }>;
 

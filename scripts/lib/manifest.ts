@@ -36,7 +36,13 @@ export async function loadManifest(): Promise<Map<string, ManifestEntry>> {
   return new Map(rows.map((r) => [r.sourceId, r]))
 }
 
+/**
+ * Writes the manifest, keeping rows another harvester saved since this one
+ * loaded (the in-memory row wins when both have the same sourceId).
+ */
 export async function saveManifest(m: Map<string, ManifestEntry>) {
+  const onDisk = await loadManifest()
+  for (const [id, row] of onDisk) if (!m.has(id)) m.set(id, row)
   const rows = [...m.values()].sort((a, b) =>
     a.sourceId.localeCompare(b.sourceId),
   )

@@ -3,6 +3,7 @@
  * data/photos/manifest.json as `draft` rows for the /review queue.
  *
  *   MAPILLARY_CLIENT_TOKEN=MLY|... bun scripts/harvest-mapillary.ts [--limit 400] [--dry-run]
+ *     [--since 2019] [--max-speed 3] [--spacing 30]
  *
  * A client token is free: mapillary.com/dashboard/developers -> Register app.
  *
@@ -43,9 +44,13 @@ const limitArg = process.argv.indexOf('--limit')
 const LIMIT = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 400
 const BOX = { s: 33.7655, w: -84.4125, n: 33.7865, e: -84.3805 }
 const Z = 14
-const MIN_YEAR = 2019
-const MAX_WALK_MPS = 3
-const CELL_M = 30
+function numArg(flag: string, fallback: number) {
+  const i = process.argv.indexOf(flag)
+  return i > 0 ? Number(process.argv[i + 1]) : fallback
+}
+const MIN_YEAR = numArg('--since', 2019)
+const MAX_WALK_MPS = numArg('--max-speed', 3)
+const CELL_M = numArg('--spacing', 30)
 const FACING_RANGE_M = 60
 
 const campus = await loadCampus()

@@ -2,7 +2,7 @@
  * Harvest on-foot Mapillary photos of campus into public/photos/ and
  * data/photos/manifest.json as `draft` rows for the /review queue.
  *
- *   MAPILLARY_TOKEN=MLY|... bun scripts/harvest-mapillary.ts [--limit 400] [--dry-run]
+ *   MAPILLARY_CLIENT_TOKEN=MLY|... bun scripts/harvest-mapillary.ts [--limit 400] [--dry-run]
  *
  * A client token is free: mapillary.com/dashboard/developers -> Register app.
  *
@@ -33,9 +33,9 @@ import {
   type ManifestEntry,
 } from './lib/manifest'
 
-const TOKEN = process.env.MAPILLARY_TOKEN
+const TOKEN = process.env.MAPILLARY_CLIENT_TOKEN ?? process.env.MAPILLARY_TOKEN
 if (!TOKEN) {
-  console.error('Set MAPILLARY_TOKEN (free client token from mapillary.com/dashboard/developers).')
+  console.error('Set MAPILLARY_CLIENT_TOKEN in .env.local (free client token from mapillary.com/dashboard/developers).')
   process.exit(1)
 }
 const DRY_RUN = process.argv.includes('--dry-run')

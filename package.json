@@ -4,8 +4,8 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "dev": "convex dev --start 'bun --bun vite dev'",
-    "dev:web": "bun --bun vite dev",
+    "dev": "convex dev --start 'vite dev'",
+    "dev:web": "vite dev",
     "typecheck": "tsc --noEmit",
     "build": "bun run typecheck && bun --bun vite build",
     "test": "bun test",

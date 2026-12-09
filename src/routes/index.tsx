@@ -132,7 +132,7 @@ function CampusGuessPage() {
                   onPractice={() => go('practice')}
                 />
                 <footer className="text-muted-foreground/70 shrink-0 px-5 py-4 text-center text-[11px]">
-                  Fan-made, not affiliated with Georgia Tech · Map © OpenStreetMap contributors
+                  Made by students · Not an official Georgia Tech site · Map © OpenStreetMap
                 </footer>
               </>
             )}

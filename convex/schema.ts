@@ -11,6 +11,7 @@ export default defineSchema({
     heading: v.optional(v.number()),
     kind: v.union(v.literal('still'), v.literal('pano')),
     buildingOsmId: v.optional(v.string()),
+    buildingName: v.optional(v.string()),
     floor: v.optional(v.number()),
     floorCount: v.optional(v.number()),
     imageKey: v.string(),

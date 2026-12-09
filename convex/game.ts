@@ -1,5 +1,6 @@
 import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
+import type { QueryCtx } from './_generated/server'
 import { distanceM, floorBonus, pointsForDistance } from './lib/scoring'
 import type { Doc, Id } from './_generated/dataModel'
 
@@ -20,18 +21,50 @@ function hashSeed(input: string): number {
   return h >>> 0
 }
 
+const DEFAULT_DIFFICULTY = 2
+const NO_REPEAT_DAYS = 21
+
 function pickDailyIds(
   candidates: Array<Doc<'locations'>>,
   date: string,
   count: number,
+  recentlyUsed: Set<Id<'locations'>>,
 ): Array<Id<'locations'>> {
+  // Prefer locations not used in recent dailies, but never come up short.
+  const fresh = candidates.filter((c) => !recentlyUsed.has(c._id))
+  const pool = fresh.length >= count ? fresh : candidates
   // Deterministic per calendar date using FNV-1a mix so concurrent ensure calls agree.
-  const scored = candidates.map((loc) => ({
-    id: loc._id,
-    rank: hashSeed(`${date}:${loc._id}`),
-  }))
-  scored.sort((a, b) => a.rank - b.rank)
-  return scored.slice(0, count).map((s) => s.id)
+  const picked = pool
+    .map((loc) => ({ loc, rank: hashSeed(`${date}:${loc._id}`) }))
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, count)
+    .map((p) => p.loc)
+  // Ramp difficulty across the five rounds: open easy, finish hard.
+  picked.sort(
+    (a, b) =>
+      (a.difficulty ?? DEFAULT_DIFFICULTY) -
+        (b.difficulty ?? DEFAULT_DIFFICULTY) ||
+      hashSeed(`${date}:${a._id}`) - hashSeed(`${date}:${b._id}`),
+  )
+  return picked.map((p) => p._id)
+}
+
+function previousDates(date: string, days: number): Array<string> {
+  const base = Date.parse(`${date}T12:00:00Z`)
+  return Array.from({ length: days }, (_, i) =>
+    new Date(base - (i + 1) * 86_400_000).toISOString().slice(0, 10),
+  )
+}
+
+/** How everyone else did on one daily round. */
+async function crowdForRound(ctx: QueryCtx, date: string, round: number) {
+  const rows = await ctx.db
+    .query('guesses')
+    .withIndex('by_date_and_round', (q) => q.eq('date', date).eq('round', round))
+    .take(2000)
+  if (rows.length === 0) return { players: 0, avgPoints: 0 }
+  const total = rows.reduce((sum, g) => sum + g.points + g.floorBonus, 0)
+  return { players: rows.length, avgPoints: Math.round(total / rows.length) }
 }
 
 function publicAnswer(loc: Doc<'locations'>) {
@@ -85,21 +118,19 @@ export const getDailyState = query({
         const loc = await ctx.db.get('locations', locId)
         if (!loc) return null
         const guess = guessByRound.get(round)
-        if (!guess) {
-          return {
-            round,
-            imageUrl: photoUrl(loc.imageKey),
-            kind: loc.kind,
-            floorCount: loc.floorCount ?? null,
-            guess: null,
-            answer: null,
-          }
-        }
-        return {
+        const base = {
           round,
           imageUrl: photoUrl(loc.imageKey),
           kind: loc.kind,
           floorCount: loc.floorCount ?? null,
+          difficulty: loc.difficulty ?? DEFAULT_DIFFICULTY,
+        }
+        if (!guess) {
+          return { ...base, guess: null, answer: null, crowd: null }
+        }
+        return {
+          ...base,
+          crowd: await crowdForRound(ctx, args.date, round),
           guess: {
             lat: guess.lat,
             lng: guess.lng,
@@ -143,14 +174,23 @@ export const ensureDailyChallenge = mutation({
     const verified = await ctx.db
       .query('locations')
       .withIndex('by_status', (q) => q.eq('status', 'verified'))
-      .take(200)
+      .take(2000)
 
     if (verified.length === 0) {
       throw new Error('No verified locations are seeded yet.')
     }
 
+    const recentlyUsed = new Set<Id<'locations'>>()
+    for (const d of previousDates(date, NO_REPEAT_DAYS)) {
+      const past = await ctx.db
+        .query('dailyChallenges')
+        .withIndex('by_date', (q) => q.eq('date', d))
+        .unique()
+      past?.locationIds.forEach((id) => recentlyUsed.add(id))
+    }
+
     const count = Math.min(ROUNDS_PER_DAILY, verified.length)
-    const locationIds = pickDailyIds(verified, date, count)
+    const locationIds = pickDailyIds(verified, date, count, recentlyUsed)
     await ctx.db.insert('dailyChallenges', { date, locationIds })
     return { date, count }
   },
@@ -270,7 +310,7 @@ export const startPracticeRound = mutation({
     const verified = await ctx.db
       .query('locations')
       .withIndex('by_status', (q) => q.eq('status', 'verified'))
-      .take(200)
+      .take(2000)
 
     if (verified.length === 0) {
       throw new Error('No verified locations are seeded yet.')
@@ -286,6 +326,8 @@ export const startPracticeRound = mutation({
       imageUrl: photoUrl(picked.imageKey),
       kind: picked.kind,
       floorCount: picked.floorCount ?? null,
+      difficulty: picked.difficulty ?? DEFAULT_DIFFICULTY,
+      poolSize: verified.length,
     }
   },
 })
@@ -329,6 +371,49 @@ export const submitPracticeGuess = mutation({
         floorBonus: bonus,
       },
       answer: publicAnswer(loc),
+    }
+  },
+})
+
+/**
+ * Where this player's finished daily ranks among everyone who finished it.
+ * Bounded read; fine until a single day passes ~10k guesses.
+ */
+export const getDailyStanding = query({
+  args: { playerId: v.string(), date: v.string() },
+  handler: async (ctx, args) => {
+    const rows = await ctx.db
+      .query('guesses')
+      .withIndex('by_date', (q) => q.eq('date', args.date))
+      .take(10_000)
+    const totals = new Map<string, { sum: number; rounds: number }>()
+    for (const g of rows) {
+      const t = totals.get(g.playerId) ?? { sum: 0, rounds: 0 }
+      t.sum += g.points + g.floorBonus
+      t.rounds += 1
+      totals.set(g.playerId, t)
+    }
+    const finished = [...totals.entries()].filter(
+      ([, t]) => t.rounds >= ROUNDS_PER_DAILY,
+    )
+    const mine = totals.get(args.playerId)
+    if (!mine || mine.rounds < ROUNDS_PER_DAILY) {
+      return { players: finished.length, rank: null, beat: null, average: null }
+    }
+    const below = finished.filter(([, t]) => t.sum < mine.sum).length
+    const above = finished.filter(([, t]) => t.sum > mine.sum).length
+    const average = Math.round(
+      finished.reduce((s, [, t]) => s + t.sum, 0) / finished.length,
+    )
+    return {
+      players: finished.length,
+      rank: above + 1,
+      // Share of other finishers this player outscored.
+      beat:
+        finished.length > 1
+          ? Math.round((below / (finished.length - 1)) * 100)
+          : null,
+      average,
     }
   },
 })

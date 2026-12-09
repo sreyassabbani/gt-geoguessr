@@ -6,6 +6,12 @@ import { v } from 'convex/values'
 // before that player's guess for the round is recorded.
 export default defineSchema({
   locations: defineTable({
+    // Stable origin key (commons:<pageid>, mapillary:<id>, own:<file>) so
+    // re-running a harvest updates rows instead of duplicating them.
+    sourceId: v.optional(v.string()),
+    title: v.optional(v.string()),
+    capturedYear: v.optional(v.number()),
+    reviewedAt: v.optional(v.number()),
     lat: v.number(),
     lng: v.number(),
     heading: v.optional(v.number()),
@@ -30,7 +36,9 @@ export default defineSchema({
       v.literal('verified'),
       v.literal('retired'),
     ),
-  }).index('by_status', ['status']),
+  })
+    .index('by_status', ['status'])
+    .index('by_sourceId', ['sourceId']),
 
   dailyChallenges: defineTable({
     date: v.string(), // YYYY-MM-DD in America/New_York
@@ -49,7 +57,8 @@ export default defineSchema({
     floorBonus: v.number(),
   })
     .index('by_player_date_round', ['playerId', 'date', 'round'])
-    .index('by_date', ['date']),
+    .index('by_date', ['date'])
+    .index('by_date_and_round', ['date', 'round']),
 
   submissions: defineTable({
     userId: v.string(),

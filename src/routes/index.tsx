@@ -12,6 +12,7 @@ import {
   MarkerContent,
   useMap,
 } from '~/components/ui/map'
+import { buildShareText, scoreSquares } from '~/lib/share'
 import { api } from '../../convex/_generated/api'
 import type { Id } from '../../convex/_generated/dataModel'
 import type { LngLat } from '../../convex/lib/scoring'
@@ -30,6 +31,7 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [
   [-84.4125, 33.7655],
   [-84.3805, 33.7865],
 ]
+
 
 type GameMode = 'daily' | 'practice'
 
@@ -720,19 +722,16 @@ function DailySummary({
 }) {
   const [copied, setCopied] = useState(false)
 
-  const squares = rounds
-    .map((r) => {
-      const pts = r.guess ? r.guess.points : 0
-      if (pts >= 4000) return '🟩'
-      if (pts >= 2500) return '🟨'
-      if (pts >= 1000) return '🟧'
-      return '🟥'
-    })
-    .join('')
-
-  const shareText = `Campus Guess · ${date} · ${totalScore.toLocaleString()}/${(rounds.length * 5000).toLocaleString()}\n${squares}`
+  const squares = scoreSquares(
+    rounds.map((r) => (r.guess ? r.guess.points : 0)),
+  )
 
   const handleCopy = () => {
+    const shareText = buildShareText({
+      date,
+      totalScore,
+      roundPoints: rounds.map((r) => (r.guess ? r.guess.points : 0)),
+    })
     void navigator.clipboard.writeText(shareText).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)

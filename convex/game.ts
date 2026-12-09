@@ -25,6 +25,10 @@ function hashSeed(input: string): number {
 const DEFAULT_DIFFICULTY = 2
 const NO_REPEAT_DAYS = 21
 
+// Round-by-round difficulty for a daily: two landmarks to warm up, two
+// familiar spots, one deep cut to finish.
+const DAILY_DIFFICULTY_MIX = [1, 1, 2, 2, 3]
+
 function pickDailyIds(
   candidates: Array<Doc<'locations'>>,
   date: string,
@@ -34,19 +38,24 @@ function pickDailyIds(
   // Prefer locations not used in recent dailies, but never come up short.
   const fresh = candidates.filter((c) => !recentlyUsed.has(c._id))
   const pool = fresh.length >= count ? fresh : candidates
-  // Deterministic per calendar date using FNV-1a mix so concurrent ensure calls agree.
-  const picked = pool
-    .map((loc) => ({ loc, rank: hashSeed(`${date}:${loc._id}`) }))
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, count)
-    .map((p) => p.loc)
-  // Ramp difficulty across the five rounds: open easy, finish hard.
-  picked.sort(
-    (a, b) =>
-      (a.difficulty ?? DEFAULT_DIFFICULTY) -
-        (b.difficulty ?? DEFAULT_DIFFICULTY) ||
-      hashSeed(`${date}:${a._id}`) - hashSeed(`${date}:${b._id}`),
-  )
+  // Deterministic per calendar date (FNV-1a) so concurrent ensure calls agree.
+  const rank = (loc: Doc<'locations'>) => hashSeed(`${date}:${loc._id}`)
+  const ordered = [...pool].sort((a, b) => rank(a) - rank(b))
+  const diff = (l: Doc<'locations'>) => l.difficulty ?? DEFAULT_DIFFICULTY
+
+  const picked: Array<Doc<'locations'>> = []
+  const taken = new Set<Id<'locations'>>()
+  for (const want of DAILY_DIFFICULTY_MIX.slice(0, count)) {
+    // Exact difficulty first, then the easier neighbour, then anything.
+    const choice =
+      ordered.find((l) => !taken.has(l._id) && diff(l) === want) ??
+      ordered.find((l) => !taken.has(l._id) && diff(l) === want - 1) ??
+      ordered.find((l) => !taken.has(l._id))
+    if (!choice) break
+    picked.push(choice)
+    taken.add(choice._id)
+  }
+  picked.sort((a, b) => diff(a) - diff(b) || rank(a) - rank(b))
   return picked.map((p) => p._id)
 }
 
@@ -89,6 +98,35 @@ function scoreGuess(
     points: pointsForDistance(target.distanceM),
     floorBonus: floorBonus(loc.floor, guessedFloor),
   }
+}
+
+export const HINT_RADIUS_M = 200
+/** Points kept after taking the area hint. */
+export const HINT_FACTOR = 0.75
+
+/** Where the photo is "about": the building's middle, or the camera spot. */
+function centreOf(loc: Doc<'locations'>): LngLat {
+  const ring = footprintOf(loc)?.[0]
+  if (!ring || ring.length < 2) return [loc.lng, loc.lat]
+  const pts = ring.slice(0, -1)
+  return [
+    pts.reduce((s, p) => s + p[0], 0) / pts.length,
+    pts.reduce((s, p) => s + p[1], 0) / pts.length,
+  ]
+}
+
+/**
+ * A circle that contains the answer but isn't centred on it. Offset is
+ * deterministic per seed so a reload shows the same circle.
+ */
+function hintCircle(loc: Doc<'locations'>, seed: string) {
+  const [lng, lat] = centreOf(loc)
+  const angle = ((hashSeed(`${seed}:a`) % 3600) / 3600) * 2 * Math.PI
+  const dist = ((hashSeed(`${seed}:d`) % 1000) / 1000) * 0.5 * HINT_RADIUS_M
+  const dLat = (dist * Math.cos(angle)) / 111_320
+  const dLng =
+    (dist * Math.sin(angle)) / (111_320 * Math.cos((lat * Math.PI) / 180))
+  return { lat: lat + dLat, lng: lng + dLng, radiusM: HINT_RADIUS_M }
 }
 
 /**
@@ -142,6 +180,13 @@ export const getDailyState = query({
       .take(ROUNDS_PER_DAILY)
 
     const guessByRound = new Map(playerGuesses.map((g) => [g.round, g]))
+    const hintRows = await ctx.db
+      .query('hints')
+      .withIndex('by_player_date_round', (q) =>
+        q.eq('playerId', args.playerId).eq('date', args.date),
+      )
+      .take(ROUNDS_PER_DAILY)
+    const hinted = new Set(hintRows.map((h) => h.round))
 
     const rounds = await Promise.all(
       challenge.locationIds.map(async (locId, round) => {
@@ -154,6 +199,9 @@ export const getDailyState = query({
           kind: loc.kind,
           floorCount: loc.floorCount ?? null,
           difficulty: loc.difficulty ?? DEFAULT_DIFFICULTY,
+          hint: hinted.has(round)
+            ? hintCircle(loc, `${args.date}:${round}`)
+            : null,
         }
         if (!guess) {
           return { ...base, guess: null, answer: null, crowd: null }
@@ -172,6 +220,7 @@ export const getDailyState = query({
             distanceM: guess.distanceM,
             points: guess.points,
             floorBonus: guess.floorBonus,
+            usedHint: guess.usedHint ?? false,
           },
         }
       }),
@@ -297,6 +346,7 @@ export const submitGuess = mutation({
           distanceM: existing.distanceM,
           points: existing.points,
           floorBonus: existing.floorBonus,
+          usedHint: existing.usedHint ?? false,
         },
         answer: publicAnswer(
           loc,
@@ -305,12 +355,23 @@ export const submitGuess = mutation({
       }
     }
 
+    const hint = await ctx.db
+      .query('hints')
+      .withIndex('by_player_date_round', (q) =>
+        q
+          .eq('playerId', args.playerId)
+          .eq('date', args.date)
+          .eq('round', args.round),
+      )
+      .unique()
+    const usedHint = hint !== null
     const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
     const dist = scored.distanceM
-    const pts = scored.points
+    const pts = usedHint ? Math.round(scored.points * HINT_FACTOR) : scored.points
     const bonus = scored.floorBonus
 
     await ctx.db.insert('guesses', {
+      usedHint,
       playerId: args.playerId,
       date: args.date,
       round: args.round,
@@ -330,6 +391,7 @@ export const submitGuess = mutation({
         distanceM: dist,
         points: pts,
         floorBonus: bonus,
+        usedHint,
       },
       answer: publicAnswer(loc, scored.target),
     }
@@ -378,6 +440,7 @@ export const submitPracticeGuess = mutation({
     lat: v.number(),
     lng: v.number(),
     floor: v.optional(v.number()),
+    usedHint: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     if (
@@ -394,9 +457,10 @@ export const submitPracticeGuess = mutation({
       throw new Error('Location not found.')
     }
 
+    const usedHint = args.usedHint ?? false
     const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
     const dist = scored.distanceM
-    const pts = scored.points
+    const pts = usedHint ? Math.round(scored.points * HINT_FACTOR) : scored.points
     const bonus = scored.floorBonus
 
     return {
@@ -407,9 +471,65 @@ export const submitPracticeGuess = mutation({
         distanceM: dist,
         points: pts,
         floorBonus: bonus,
+        usedHint,
       },
       answer: publicAnswer(loc, scored.target),
     }
+  },
+})
+
+/**
+ * Reveal a 200 m circle around a daily round's answer. Recorded server-side,
+ * so the round is scored at HINT_FACTOR whatever the client does next.
+ */
+export const requestDailyHint = mutation({
+  args: { playerId: v.string(), date: v.string(), round: v.number() },
+  handler: async (ctx, args) => {
+    const challenge = await ctx.db
+      .query('dailyChallenges')
+      .withIndex('by_date', (q) => q.eq('date', args.date))
+      .unique()
+    const locId = challenge?.locationIds[args.round]
+    if (!locId) throw new Error('Round not found in daily challenge.')
+    const loc = await ctx.db.get('locations', locId)
+    if (!loc) throw new Error('Location not found.')
+    const guessed = await ctx.db
+      .query('guesses')
+      .withIndex('by_player_date_round', (q) =>
+        q
+          .eq('playerId', args.playerId)
+          .eq('date', args.date)
+          .eq('round', args.round),
+      )
+      .unique()
+    if (guessed) throw new Error('This round is already scored.')
+    const existing = await ctx.db
+      .query('hints')
+      .withIndex('by_player_date_round', (q) =>
+        q
+          .eq('playerId', args.playerId)
+          .eq('date', args.date)
+          .eq('round', args.round),
+      )
+      .unique()
+    if (!existing) {
+      await ctx.db.insert('hints', {
+        playerId: args.playerId,
+        date: args.date,
+        round: args.round,
+      })
+    }
+    return hintCircle(loc, `${args.date}:${args.round}`)
+  },
+})
+
+/** Practice hint: same circle, unranked, so the client reports its use. */
+export const requestPracticeHint = mutation({
+  args: { locationId: v.id('locations') },
+  handler: async (ctx, args) => {
+    const loc = await ctx.db.get('locations', args.locationId)
+    if (!loc) throw new Error('Location not found.')
+    return hintCircle(loc, `practice:${loc._id}`)
   },
 })
 

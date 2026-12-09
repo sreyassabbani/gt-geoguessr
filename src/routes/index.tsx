@@ -23,7 +23,7 @@ import { setMuted } from '~/game/sfx'
 import { tierFor } from '~/game/tiers'
 import { api } from '../../convex/_generated/api'
 import type { DailyStatus } from '~/components/game/HomeScreen'
-import type { GuessResult, RevealAnswer } from '~/components/game/RoundStage'
+import type { GuessResult, Hint, RevealAnswer } from '~/components/game/RoundStage'
 import type { PlayerStats } from '~/game/local'
 import type { Id } from '../../convex/_generated/dataModel'
 import type { LngLat } from '../../convex/lib/scoring'
@@ -224,6 +224,7 @@ function DailyMode({
   onPractice: () => void
 }) {
   const submitGuess = useMutation(api.game.submitGuess)
+  const requestHint = useMutation(api.game.requestDailyHint)
   const { rounds, complete, total } = daily
   const [selected, setSelected] = useState<number | null>(null)
   const [showSummary, setShowSummary] = useState(complete)
@@ -307,6 +308,14 @@ function DailyMode({
       onSubmit={(pin, floor) => void handleSubmit(pin, floor)}
       nextLabel={remaining === 0 ? 'See results' : 'Next photo'}
       onNext={handleNext}
+      hint={active.hint}
+      onHint={() => {
+        setError(null)
+        requestHint({ playerId, date, round: active.round }).catch(
+          (err: unknown) =>
+            setError(err instanceof Error ? err.message : String(err)),
+        )
+      }}
       hud={
         <div className="flex items-center justify-between gap-3">
           <HudButton onClick={onHome} label="Home">
@@ -367,6 +376,7 @@ interface PracticeRound {
   difficulty: number
   guess: GuessResult | null
   answer: RevealAnswer | null
+  hint: Hint | null
 }
 
 function PracticeMode({
@@ -378,6 +388,7 @@ function PracticeMode({
 }) {
   const startPractice = useMutation(api.game.startPracticeRound)
   const submitPractice = useMutation(api.game.submitPracticeGuess)
+  const requestPracticeHint = useMutation(api.game.requestPracticeHint)
 
   const [round, setRound] = useState<PracticeRound | null>(null)
   const [count, setCount] = useState(0)
@@ -402,6 +413,7 @@ function PracticeMode({
           difficulty: next.difficulty,
           guess: null,
           answer: null,
+          hint: null,
         })
         setCount((c) => c + 1)
       } catch (err: unknown) {
@@ -427,6 +439,7 @@ function PracticeMode({
           lng: pin[0],
           lat: pin[1],
           floor,
+          usedHint: round.hint !== null,
         })
         setRound((prev) =>
           prev ? { ...prev, guess: result.guess, answer: result.answer } : prev,
@@ -473,6 +486,19 @@ function PracticeMode({
       onSubmit={(pin, floor) => void handleSubmit(pin, floor)}
       nextLabel="Next photo"
       onNext={() => void loadNext(seen)}
+      hint={round.hint}
+      onHint={() => {
+        const id = round.locationId
+        requestPracticeHint({ locationId: id })
+          .then((h) =>
+            setRound((prev) =>
+              prev && prev.locationId === id ? { ...prev, hint: h } : prev,
+            ),
+          )
+          .catch((err: unknown) =>
+            setError(err instanceof Error ? err.message : String(err)),
+          )
+      }}
       hud={
         <div className="flex items-center justify-between gap-3">
           <HudButton onClick={onHome} label="Home">

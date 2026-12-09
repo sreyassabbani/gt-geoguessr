@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { spring } from '~/lib/springs'
 import {
   Map,
@@ -48,7 +48,10 @@ export function GuessMap({
   interactive = true,
   showControls = true,
   revealPadding = { top: 90, bottom: 260, left: 60, right: 60 },
+  hint = null,
 }: {
+  /** Area hint circle; the map frames it and shades everything else. */
+  hint?: { lat: number; lng: number; radiusM: number } | null
   /** Room to leave around reveal lines for overlays (px). */
   revealPadding?: { top: number; bottom: number; left: number; right: number }
   /** Changing this re-frames the map (new round, or reveal). */
@@ -60,6 +63,16 @@ export function GuessMap({
   showControls?: boolean
 }) {
   const revealing = !!pairs && pairs.length > 0
+  const hintLat = hint?.lat
+  const hintLng = hint?.lng
+  const hintR = hint?.radiusM
+  const hintData = useMemo(
+    () =>
+      hintLat !== undefined && hintLng !== undefined && hintR !== undefined
+        ? circleFeature({ lat: hintLat, lng: hintLng, radiusM: hintR })
+        : null,
+    [hintLat, hintLng, hintR],
+  )
   return (
     <Map
       blank
@@ -106,12 +119,24 @@ export function GuessMap({
         linePaint={{ 'line-color': '#55627c', 'line-width': 0.8 }}
       />
 
+      {hintData && (
+        <MapGeoJSON
+          id="hint-area"
+          data={hintData}
+          fillPaint={{ 'fill-color': '#c9b67a', 'fill-opacity': 0.12 }}
+          linePaint={{
+            'line-color': '#c9b67a',
+            'line-width': 2,
+            'line-dasharray': [2, 1.5],
+          }}
+        />
+      )}
       <AutoResize />
       <ClickToGuess
         enabled={interactive && !revealing && !!onPin}
         onGuess={(p) => onPin?.(p)}
       />
-      <FitView fitKey={fitKey} pairs={pairs} padding={revealPadding} />
+      <FitView fitKey={fitKey} pairs={pairs} hint={hint} padding={revealPadding} />
       {showControls && <MapControls position="top-right" showZoom />}
 
       {!revealing && pin && (
@@ -133,6 +158,23 @@ export function GuessMap({
       ))}
     </Map>
   )
+}
+
+/** A 64-gon approximating a circle of `radiusM` metres. */
+function circleFeature({ lat, lng, radiusM }: { lat: number; lng: number; radiusM: number }) {
+  const ring: Array<[number, number]> = []
+  for (let i = 0; i <= 64; i += 1) {
+    const a = (i / 64) * 2 * Math.PI
+    ring.push([
+      lng + (radiusM * Math.sin(a)) / (111_320 * Math.cos((lat * Math.PI) / 180)),
+      lat + (radiusM * Math.cos(a)) / 111_320,
+    ])
+  }
+  return {
+    type: 'Feature' as const,
+    properties: {},
+    geometry: { type: 'Polygon' as const, coordinates: [ring] },
+  }
 }
 
 export function GuessPin({ small = false }: { small?: boolean }) {
@@ -303,23 +345,37 @@ function ClickToGuess({
 function FitView({
   fitKey,
   pairs,
+  hint,
   padding,
 }: {
   fitKey: string
   pairs?: Array<RevealPair>
+  hint?: { lat: number; lng: number; radiusM: number } | null
   padding: { top: number; bottom: number; left: number; right: number }
 }) {
   const { map, isLoaded } = useMap()
   const lastRef = useRef('')
-  const latest = useRef({ pairs, padding })
-  latest.current = { pairs, padding }
+  const latest = useRef({ pairs, padding, hint })
+  latest.current = { pairs, padding, hint }
 
   useEffect(() => {
     if (!map || !isLoaded) return
     const frame = (duration: number) => {
-      const { pairs: ps, padding: pad } = latest.current
+      const { pairs: ps, padding: pad, hint: h } = latest.current
       // The container already has its final size; sync the canvas, then frame.
       map.resize()
+      if ((!ps || ps.length === 0) && h) {
+        const dLat = (h.radiusM * 1.15) / 111_320
+        const dLng = dLat / Math.cos((h.lat * Math.PI) / 180)
+        map.fitBounds(
+          [
+            [h.lng - dLng, h.lat - dLat],
+            [h.lng + dLng, h.lat + dLat],
+          ],
+          { padding: 16, duration },
+        )
+        return
+      }
       if (!ps || ps.length === 0) {
         map.fitBounds(CAMPUS_BOUNDS, { padding: 16, duration: 0 })
         return

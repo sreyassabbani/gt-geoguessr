@@ -58,10 +58,20 @@ export default defineSchema({
     distanceM: v.number(),
     points: v.number(),
     floorBonus: v.number(),
+    // Took the area hint first; points already include the penalty.
+    usedHint: v.optional(v.boolean()),
   })
     .index('by_player_date_round', ['playerId', 'date', 'round'])
     .index('by_date', ['date'])
     .index('by_date_and_round', ['date', 'round']),
+
+  // One row per daily round a player asked for a hint on, so the penalty
+  // can't be dodged by reloading.
+  hints: defineTable({
+    playerId: v.string(),
+    date: v.string(),
+    round: v.number(),
+  }).index('by_player_date_round', ['playerId', 'date', 'round']),
 
   submissions: defineTable({
     userId: v.string(),

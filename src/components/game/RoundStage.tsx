@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Maximize2, Minimize2, X } from 'lucide-react'
+import { ArrowRight, Lightbulb, Maximize2, Minimize2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { spring } from '~/lib/springs'
 import { formatAway, formatDistance, tierFor } from '~/game/tiers'
@@ -30,6 +30,14 @@ export interface GuessResult {
   distanceM: number
   points: number
   floorBonus: number
+  usedHint?: boolean
+}
+
+/** Area hint: the answer is somewhere inside this circle. */
+export interface Hint {
+  lat: number
+  lng: number
+  radiusM: number
 }
 
 export interface Crowd {
@@ -66,7 +74,12 @@ export function RoundStage({
   onSubmit,
   nextLabel,
   onNext,
+  hint = null,
+  onHint,
 }: {
+  hint?: Hint | null
+  /** Ask for the area hint; omit to hide the button. */
+  onHint?: () => void
   roundKey: string
   imageUrl: string
   hud: React.ReactNode
@@ -123,6 +136,8 @@ export function RoundStage({
         if (revealed) onNext()
         else if (canGuess) submit()
         else if (!desktop) setSheetOpen(true)
+      } else if ((e.key === 'h' || e.key === 'H') && !revealed && !hint && onHint) {
+        onHint()
       } else if (e.key === 'm' || e.key === 'M') {
         if (desktop) setPinnedLarge((v) => !v)
         else setSheetOpen((v) => !v)
@@ -136,7 +151,7 @@ export function RoundStage({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [revealed, canGuess, submit, onNext, desktop, needsFloor, floorCount])
+  }, [revealed, canGuess, submit, onNext, desktop, needsFloor, floorCount, hint, onHint])
 
   const large = pinnedLarge || hovered
 
@@ -204,7 +219,14 @@ export function RoundStage({
 
         <motion.div layout="position" transition={dockTransition} className="relative min-h-0 flex-1">
           <GuessMap
-            fitKey={revealed ? `${roundKey}:reveal` : `${roundKey}:guess`}
+            fitKey={
+              revealed
+                ? `${roundKey}:reveal`
+                : hint
+                  ? `${roundKey}:hint`
+                  : `${roundKey}:guess`
+            }
+            hint={revealed ? null : hint}
             pin={pin}
             onPin={placePin}
             interactive={!revealed && !submitting}
@@ -261,11 +283,24 @@ export function RoundStage({
                 ))}
               </div>
             )}
+            <div className="flex gap-2">
+            {onHint && (
+              <button
+                type="button"
+                onClick={onHint}
+                disabled={!!hint || submitting}
+                title={hint ? 'Hint used: this round scores 75%' : 'Show the area (H) · round scores 75%'}
+                className="text-muted-foreground hover:bg-hover hover:text-foreground disabled:text-primary flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors duration-75 disabled:hover:bg-transparent"
+              >
+                <Lightbulb className="size-4" />
+                {hint ? '75%' : 'Hint'}
+              </button>
+            )}
             <button
               type="button"
               disabled={!canGuess}
               onClick={submit}
-              className="bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-[filter,background-color] duration-75 hover:brightness-110"
+              className="bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground flex h-9 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-[filter,background-color] duration-75 hover:brightness-110"
             >
               {submitting
                 ? 'Scoring…'
@@ -276,6 +311,7 @@ export function RoundStage({
                     : 'Guess'}
               {canGuess && desktop && <Kbd>Space</Kbd>}
             </button>
+            </div>
           </motion.div>
         )}
       </motion.div>
@@ -329,6 +365,7 @@ export function RoundStage({
                   <p className="text-muted-foreground truncate text-[13px] tabular-nums">
                     {formatAway(guess.distanceM)}
                     {guess.floorBonus > 0 && ' · right floor +500'}
+                    {guess.usedHint && ' · hint −25%'}
                     {crowd && crowd.players > 1 && ` · avg ${crowd.avgPoints.toLocaleString()}`}
                   </p>
                 </div>

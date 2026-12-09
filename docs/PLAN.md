@@ -28,11 +28,11 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
    - **Player submissions** after launch (CC BY 4.0 grant, moderation queue).
    - **Not worth it:** KartaView (174 of its 191 campus images are dashcam frames along the Connector / Williams St), Panoramax (0 images), Flickr (API now needs paid Pro).
 2. **Guess map uses [mapcn](https://mapcn.dev)** (MIT, shadcn-style components on MapLibre GL). Its `Map` component, used with `blank`, has no labels at all. We draw our own exported OSM layers on it with `MapGeoJSON`: the campus outline, 289 building footprints and 1,669 walkway segments in [`data/osm/`](../data/osm/). `MapMarker` shows the pins and `MapRoute` draws the guess-to-answer line on the reveal. mapcn's default CARTO basemap has labels, so it's kept out of guess mode; an optional backdrop can come later from `campus.pmtiles` via the `styles` prop. Building names appear only on the reveal. Credit: "© OpenStreetMap contributors".
-3. **Scoring:** `points = round(5000 × exp(−max(0, d − 15) / 180))`, with `d` in metres, computed on the server.
+3. **Scoring:** `points = round(5000 × exp(−max(0, d − 25) / 400))`, with `d` in metres, computed on the server. For a photo of a building, `d` is the distance to that building's OSM footprint (0 anywhere on it), so clicking the right building is always full marks.
 
-   | Distance | 0–15 m | 25 m | 50 m | 100 m | 250 m | 500 m | 1 km |
-   |---|---|---|---|---|---|---|---|
-   | Points | 5,000 | 4,730 | 4,116 | 3,118 | 1,355 | 338 | 21 |
+   | Distance | 0–25 m | 50 m | 100 m | 250 m | 500 m | 1 km |
+   |---|---|---|---|---|---|---|
+   | Points | 5,000 | 4,697 | 4,145 | 2,849 | 1,525 | 437 |
 
    **Floor is a pick, not a mode.** When a location is inside a multi-floor building, the guess panel also shows a floor picker. The right floor adds +500 on top of the distance score. Outdoor rounds have no picker. Floor counts can't come from OSM alone: only 74 of its 289 campus buildings are tagged with `building:levels`. GT Facilities' layer has `FLOORCOUNT` for 241 buildings, so ask for reuse permission, or enter the floor counts by hand for the buildings we actually shoot.
 4. **Stack: TanStack Start + Convex, all on Bun.**

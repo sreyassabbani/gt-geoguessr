@@ -6,7 +6,7 @@ import { FluidHoverHighlight } from '~/components/fluid-hover-highlight'
 import { useFluidHover, useRegisterFluidHoverItem } from '~/hooks/use-fluid-hover'
 import { puzzleNumber } from '~/game/local'
 import { sfx } from '~/game/sfx'
-import { formatDistance, rankTitle, tierFor } from '~/game/tiers'
+import { formatAway, rankTitle, tierFor } from '~/game/tiers'
 import { buildShareText } from '~/lib/share'
 import type { Footprint } from '../../../convex/lib/scoring'
 import { GuessMap } from './GuessMap'
@@ -200,7 +200,7 @@ function SummaryRow({
             {round.answer?.buildingName ?? `Round ${index + 1}`}
           </span>
           <span className="text-muted-foreground text-[13px] tabular-nums">
-            {round.guess ? `${formatDistance(round.guess.distanceM)} away` : ''}
+            {round.guess ? formatAway(round.guess.distanceM) : ''}
           </span>
         </span>
         <span className="flex items-center gap-2 text-sm font-medium tabular-nums">

@@ -4,8 +4,8 @@
 export type LngLat = readonly [lng: number, lat: number]
 
 export const MAX_POINTS = 5000
-export const TOLERANCE_M = 15
-export const DECAY_M = 180
+export const TOLERANCE_M = 25
+export const DECAY_M = 400
 export const FLOOR_BONUS = 500
 
 const EARTH_RADIUS_M = 6_371_008.8
@@ -21,7 +21,11 @@ export function distanceM([lng1, lat1]: LngLat, [lng2, lat2]: LngLat): number {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(a)))
 }
 
-/** 5,000 within 15 m, then exponential decay with a 180 m length scale. */
+/**
+ * 5,000 within 25 m, then exponential decay with a 400 m length scale.
+ * Campus is ~2 km across, so "right area, wrong building" still earns a
+ * solid score (250 m ≈ 2,850) while the top tier stays reserved for near-misses.
+ */
 export function pointsForDistance(d: number): number {
   return Math.round(
     MAX_POINTS * Math.exp(-Math.max(0, d - TOLERANCE_M) / DECAY_M),

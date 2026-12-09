@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Maximize2, Minimize2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { spring } from '~/lib/springs'
-import { formatDistance, tierFor } from '~/game/tiers'
+import { formatAway, formatDistance, tierFor } from '~/game/tiers'
 import { sfx } from '~/game/sfx'
 import { GuessMap } from './GuessMap'
 import { PhotoViewer } from './PhotoViewer'
@@ -327,7 +327,7 @@ export function RoundStage({
                     {answer.buildingName ?? 'Somewhere on campus'}
                   </p>
                   <p className="text-muted-foreground truncate text-[13px] tabular-nums">
-                    {formatDistance(guess.distanceM)} away
+                    {formatAway(guess.distanceM)}
                     {guess.floorBonus > 0 && ' · right floor +500'}
                     {crowd && crowd.players > 1 && ` · avg ${crowd.avgPoints.toLocaleString()}`}
                   </p>

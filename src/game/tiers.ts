@@ -71,6 +71,11 @@ export const DIFFICULTY_LABEL: Record<number, string> = {
   3: 'Deep cut',
 }
 
+/** "42 m away", or "On the building" when the guess landed on it. */
+export function formatAway(m: number) {
+  return m === 0 ? 'On the building' : `${formatDistance(m)} away`
+}
+
 export function formatDistance(m: number) {
   if (m < 10) return `${m.toFixed(1)} m`
   return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(2)} km`

@@ -151,8 +151,12 @@ function CampusGuessPage() {
               />
             )}
 
-            {mode === 'practice' && (
-              <PracticeMode muteButton={muteButton} onHome={() => go('home')} />
+            {mode === 'practice' && playerId && (
+              <PracticeMode
+                playerId={playerId}
+                muteButton={muteButton}
+                onHome={() => go('home')}
+              />
             )}
           </motion.div>
         </AnimatePresence>
@@ -380,9 +384,11 @@ interface PracticeRound {
 }
 
 function PracticeMode({
+  playerId,
   muteButton,
   onHome,
 }: {
+  playerId: string
   muteButton: React.ReactNode
   onHome: () => void
 }) {
@@ -392,6 +398,8 @@ function PracticeMode({
 
   const [round, setRound] = useState<PracticeRound | null>(null)
   const [count, setCount] = useState(0)
+  const [allowance, setAllowance] = useState<{ used: number; limit: number } | null>(null)
+  const [capped, setCapped] = useState(false)
   const [seen, setSeen] = useState<Array<Id<'locations'>>>([])
   const [session, setSession] = useState({ total: 0, played: 0, combo: 0, bestCombo: 0 })
   const [submitting, setSubmitting] = useState(false)
@@ -402,7 +410,12 @@ function PracticeMode({
     async (exclude: Array<Id<'locations'>>) => {
       setError(null)
       try {
-        const next = await startPractice({ excludeLocationIds: exclude })
+        const next = await startPractice({ playerId, excludeLocationIds: exclude })
+        if (next.limitReached) {
+          setCapped(true)
+          return
+        }
+        setAllowance({ used: next.used, limit: next.limit })
         // Keep the "don't repeat" window just under the pool size.
         const window = Math.max(1, Math.min(60, next.poolSize - 3))
         setSeen((prev) => [...prev, next.locationId].slice(-window))
@@ -420,7 +433,7 @@ function PracticeMode({
         setError(err instanceof Error ? err.message : String(err))
       }
     },
-    [startPractice],
+    [startPractice, playerId],
   )
 
   useEffect(() => {
@@ -435,6 +448,7 @@ function PracticeMode({
       setSubmitting(true)
       try {
         const result = await submitPractice({
+          playerId,
           locationId: round.locationId,
           lng: pin[0],
           lat: pin[1],
@@ -460,8 +474,31 @@ function PracticeMode({
         setSubmitting(false)
       }
     },
-    [round, submitting, submitPractice],
+    [round, submitting, submitPractice, playerId],
   )
+
+  const lastRound = allowance !== null && allowance.used >= allowance.limit
+
+  if (capped) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-[20px] font-semibold">That's today's practice</p>
+        <p className="text-muted-foreground max-w-xs text-[15px] text-balance">
+          {session.played > 0
+            ? `${session.played} photos, avg ${Math.round(session.total / session.played).toLocaleString()}. `
+            : ''}
+          New practice photos unlock tomorrow with the next daily.
+        </p>
+        <button
+          type="button"
+          onClick={onHome}
+          className="bg-primary text-primary-foreground h-11 rounded-xl px-6 text-[15px] font-semibold"
+        >
+          Back home
+        </button>
+      </div>
+    )
+  }
 
   if (!round) {
     return (
@@ -484,12 +521,12 @@ function PracticeMode({
       submitting={submitting}
       error={error}
       onSubmit={(pin, floor) => void handleSubmit(pin, floor)}
-      nextLabel="Next photo"
-      onNext={() => void loadNext(seen)}
+      nextLabel={lastRound ? 'Finish' : 'Next photo'}
+      onNext={() => (lastRound ? setCapped(true) : void loadNext(seen))}
       hint={round.hint}
       onHint={() => {
         const id = round.locationId
-        requestPracticeHint({ locationId: id })
+        requestPracticeHint({ playerId, locationId: id })
           .then((h) =>
             setRound((prev) =>
               prev && prev.locationId === id ? { ...prev, hint: h } : prev,
@@ -505,7 +542,7 @@ function PracticeMode({
             <ChevronLeft className="size-5" />
           </HudButton>
           <p className="text-[13px] font-medium text-white/85 tabular-nums">
-            Practice · {count}
+            Practice · {allowance ? `${allowance.used} of ${allowance.limit}` : count}
             {session.played > 0 && (
               <span className="text-white/60"> · avg {avg.toLocaleString()}</span>
             )}
@@ -514,8 +551,8 @@ function PracticeMode({
             )}
           </p>
           <div className="flex items-center gap-1">
-            {!round.guess && (
-              <HudButton onClick={() => void loadNext(seen)} label="Skip photo">
+            {!round.guess && !lastRound && (
+              <HudButton onClick={() => void loadNext(seen)} label="Skip photo (uses one of today's photos)">
                 <SkipForward className="size-4" />
               </HudButton>
             )}

@@ -65,6 +65,14 @@ export default defineSchema({
     .index('by_date', ['date'])
     .index('by_date_and_round', ['date', 'round']),
 
+  // Practice photos dealt to a player per day: caps practice and lets a
+  // practice guess be checked against what was actually dealt.
+  practiceRounds: defineTable({
+    playerId: v.string(),
+    date: v.string(),
+    locationId: v.id('locations'),
+  }).index('by_player_date_location', ['playerId', 'date', 'locationId']),
+
   // One row per daily round a player asked for a hint on, so the penalty
   // can't be dodged by reloading.
   hints: defineTable({

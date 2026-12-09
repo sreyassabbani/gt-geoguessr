@@ -398,44 +398,131 @@ export const submitGuess = mutation({
   },
 })
 
+/** Practice rounds per player per (Atlanta) day. */
+export const PRACTICE_DAILY_LIMIT = 10
+// Practice replays photos from past dailies so new photos debut in a daily.
+// Until the archive is this big, unused verified photos top it up.
+const PRACTICE_MIN_POOL = 30
+const PRACTICE_ARCHIVE_DAYS = 90
+
+async function practiceDealt(ctx: QueryCtx, playerId: string, date: string) {
+  return await ctx.db
+    .query('practiceRounds')
+    .withIndex('by_player_date_location', (q) =>
+      q.eq('playerId', playerId).eq('date', date),
+    )
+    .take(PRACTICE_DAILY_LIMIT + 1)
+}
+
+/** How much practice this player has left today. */
+export const getPracticeAllowance = query({
+  args: { playerId: v.string(), date: v.string() },
+  handler: async (ctx, args) => {
+    const dealt = await practiceDealt(ctx, args.playerId, args.date)
+    return {
+      used: dealt.length,
+      limit: PRACTICE_DAILY_LIMIT,
+      remaining: Math.max(0, PRACTICE_DAILY_LIMIT - dealt.length),
+    }
+  },
+})
+
 /**
- * Picks a random verified location for Practice mode without returning coordinates.
+ * Deals the next Practice photo (no coordinates). Capped per day, never one
+ * of today's daily photos, and drawn from past dailies first.
  */
 export const startPracticeRound = mutation({
   args: {
+    playerId: v.string(),
     excludeLocationIds: v.optional(v.array(v.id('locations'))),
   },
   handler: async (ctx, args) => {
+    const date = atlantaDateString()
+    const dealt = await practiceDealt(ctx, args.playerId, date)
+    if (dealt.length >= PRACTICE_DAILY_LIMIT) {
+      return { limitReached: true as const, limit: PRACTICE_DAILY_LIMIT }
+    }
+
     const verified = await ctx.db
       .query('locations')
       .withIndex('by_status', (q) => q.eq('status', 'verified'))
       .take(2000)
-
     if (verified.length === 0) {
       throw new Error('No verified locations are seeded yet.')
     }
 
-    const excluded = new Set(args.excludeLocationIds ?? [])
-    const pool = verified.filter((l) => !excluded.has(l._id))
-    const activePool = pool.length > 0 ? pool : verified
+    const today = await ctx.db
+      .query('dailyChallenges')
+      .withIndex('by_date', (q) => q.eq('date', date))
+      .unique()
+    const todays = new Set(today?.locationIds ?? [])
+    const archive = new Set<Id<'locations'>>()
+    for (const d of previousDates(date, PRACTICE_ARCHIVE_DAYS)) {
+      const past = await ctx.db
+        .query('dailyChallenges')
+        .withIndex('by_date', (q) => q.eq('date', d))
+        .unique()
+      past?.locationIds.forEach((id) => archive.add(id))
+    }
+
+    const playable = verified.filter((l) => !todays.has(l._id))
+    let pool = playable.filter((l) => archive.has(l._id))
+    if (pool.length < PRACTICE_MIN_POOL) pool = playable
+    const excluded = new Set([
+      ...(args.excludeLocationIds ?? []),
+      ...dealt.map((d) => d.locationId),
+    ])
+    const fresh = pool.filter((l) => !excluded.has(l._id))
+    const activePool = fresh.length > 0 ? fresh : pool
+    if (activePool.length === 0) {
+      throw new Error('No practice photos available yet.')
+    }
     const picked = activePool[Math.floor(Math.random() * activePool.length)]
 
+    await ctx.db.insert('practiceRounds', {
+      playerId: args.playerId,
+      date,
+      locationId: picked._id,
+    })
+
     return {
+      limitReached: false as const,
       locationId: picked._id,
       imageUrl: photoUrl(picked.imageKey),
       kind: picked.kind,
       floorCount: picked.floorCount ?? null,
       difficulty: picked.difficulty ?? DEFAULT_DIFFICULTY,
-      poolSize: verified.length,
+      poolSize: activePool.length,
+      used: dealt.length + 1,
+      limit: PRACTICE_DAILY_LIMIT,
     }
   },
 })
+
+/** Throws unless this location was dealt to this player for practice today. */
+async function assertDealt(
+  ctx: QueryCtx,
+  playerId: string,
+  locationId: Id<'locations'>,
+) {
+  const row = await ctx.db
+    .query('practiceRounds')
+    .withIndex('by_player_date_location', (q) =>
+      q
+        .eq('playerId', playerId)
+        .eq('date', atlantaDateString())
+        .eq('locationId', locationId),
+    )
+    .first()
+  if (!row) throw new Error('That photo was not dealt to you for practice.')
+}
 
 /**
  * Scores a Practice mode guess server-side and reveals the answer + credits.
  */
 export const submitPracticeGuess = mutation({
   args: {
+    playerId: v.string(),
     locationId: v.id('locations'),
     lat: v.number(),
     lng: v.number(),
@@ -443,6 +530,7 @@ export const submitPracticeGuess = mutation({
     usedHint: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
+    await assertDealt(ctx, args.playerId, args.locationId)
     if (
       !Number.isFinite(args.lat) ||
       !Number.isFinite(args.lng) ||
@@ -525,8 +613,9 @@ export const requestDailyHint = mutation({
 
 /** Practice hint: same circle, unranked, so the client reports its use. */
 export const requestPracticeHint = mutation({
-  args: { locationId: v.id('locations') },
+  args: { playerId: v.string(), locationId: v.id('locations') },
   handler: async (ctx, args) => {
+    await assertDealt(ctx, args.playerId, args.locationId)
     const loc = await ctx.db.get('locations', args.locationId)
     if (!loc) throw new Error('Location not found.')
     return hintCircle(loc, `practice:${loc._id}`)

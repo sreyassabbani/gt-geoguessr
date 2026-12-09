@@ -1,7 +1,8 @@
 import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
 import type { QueryCtx } from './_generated/server'
-import { distanceM, floorBonus, pointsForDistance } from './lib/scoring'
+import { floorBonus, pointsForDistance, targetFor } from './lib/scoring'
+import type { Footprint, LngLat } from './lib/scoring'
 import type { Doc, Id } from './_generated/dataModel'
 
 const ROUNDS_PER_DAILY = 5
@@ -67,10 +68,39 @@ async function crowdForRound(ctx: QueryCtx, date: string, round: number) {
   return { players: rows.length, avgPoints: Math.round(total / rows.length) }
 }
 
-function publicAnswer(loc: Doc<'locations'>) {
-  return {
+function footprintOf(loc: Doc<'locations'>): Footprint | null {
+  return (loc.footprint as Footprint | undefined) ?? null
+}
+
+/** Score a guess against a location: distance to its building, or its point. */
+function scoreGuess(
+  loc: Doc<'locations'>,
+  guess: LngLat,
+  guessedFloor: number | undefined,
+) {
+  const target = targetFor(guess, {
     lat: loc.lat,
     lng: loc.lng,
+    footprint: footprintOf(loc),
+  })
+  return {
+    target: target.point,
+    distanceM: target.distanceM,
+    points: pointsForDistance(target.distanceM),
+    floorBonus: floorBonus(loc.floor, guessedFloor),
+  }
+}
+
+/**
+ * The revealed answer. `lat`/`lng` is the point the guess was measured to
+ * (nearest wall of the building, or the camera spot), so the reveal line's
+ * length matches the scored distance.
+ */
+function publicAnswer(loc: Doc<'locations'>, target: LngLat) {
+  return {
+    lat: target[1],
+    lng: target[0],
+    footprint: footprintOf(loc),
     floor: loc.floor ?? null,
     buildingName: loc.buildingName ?? null,
     source: loc.source,
@@ -131,6 +161,10 @@ export const getDailyState = query({
         return {
           ...base,
           crowd: await crowdForRound(ctx, args.date, round),
+          answer: publicAnswer(
+            loc,
+            scoreGuess(loc, [guess.lng, guess.lat], guess.floor).target,
+          ),
           guess: {
             lat: guess.lat,
             lng: guess.lng,
@@ -139,7 +173,6 @@ export const getDailyState = query({
             points: guess.points,
             floorBonus: guess.floorBonus,
           },
-          answer: publicAnswer(loc),
         }
       }),
     )
@@ -265,13 +298,17 @@ export const submitGuess = mutation({
           points: existing.points,
           floorBonus: existing.floorBonus,
         },
-        answer: publicAnswer(loc),
+        answer: publicAnswer(
+          loc,
+          scoreGuess(loc, [existing.lng, existing.lat], existing.floor).target,
+        ),
       }
     }
 
-    const dist = distanceM([args.lng, args.lat], [loc.lng, loc.lat])
-    const pts = pointsForDistance(dist)
-    const bonus = floorBonus(loc.floor, args.floor)
+    const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
+    const dist = scored.distanceM
+    const pts = scored.points
+    const bonus = scored.floorBonus
 
     await ctx.db.insert('guesses', {
       playerId: args.playerId,
@@ -294,7 +331,7 @@ export const submitGuess = mutation({
         points: pts,
         floorBonus: bonus,
       },
-      answer: publicAnswer(loc),
+      answer: publicAnswer(loc, scored.target),
     }
   },
 })
@@ -357,9 +394,10 @@ export const submitPracticeGuess = mutation({
       throw new Error('Location not found.')
     }
 
-    const dist = distanceM([args.lng, args.lat], [loc.lng, loc.lat])
-    const pts = pointsForDistance(dist)
-    const bonus = floorBonus(loc.floor, args.floor)
+    const scored = scoreGuess(loc, [args.lng, args.lat], args.floor)
+    const dist = scored.distanceM
+    const pts = scored.points
+    const bonus = scored.floorBonus
 
     return {
       guess: {
@@ -370,7 +408,7 @@ export const submitPracticeGuess = mutation({
         points: pts,
         floorBonus: bonus,
       },
-      answer: publicAnswer(loc),
+      answer: publicAnswer(loc, scored.target),
     }
   },
 })

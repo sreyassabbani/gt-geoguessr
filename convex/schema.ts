@@ -18,6 +18,9 @@ export default defineSchema({
     kind: v.union(v.literal('still'), v.literal('pano')),
     buildingOsmId: v.optional(v.string()),
     buildingName: v.optional(v.string()),
+    // Outline of the pictured building (rings of [lng, lat]) from OSM. When
+    // present, guesses are scored to the building rather than the camera.
+    footprint: v.optional(v.array(v.array(v.array(v.number())))),
     floor: v.optional(v.number()),
     floorCount: v.optional(v.number()),
     imageKey: v.string(),

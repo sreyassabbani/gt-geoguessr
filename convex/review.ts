@@ -75,7 +75,17 @@ export const decide = mutation({
   handler: async (ctx, args) => {
     assertAdmin(args.adminKey)
     const { adminKey: _key, id, ...fields } = args
-    await ctx.db.patch('locations', id, { ...fields, reviewedAt: Date.now() })
+    const loc = await ctx.db.get('locations', id)
+    if (!loc) throw new Error('Location not found.')
+    // A renamed building no longer matches the seeded footprint; fall back to
+    // scoring against the pin until the seeder resolves the new name.
+    const renamed =
+      fields.buildingName !== undefined && fields.buildingName !== loc.buildingName
+    await ctx.db.patch('locations', id, {
+      ...fields,
+      ...(renamed ? { footprint: undefined, buildingOsmId: undefined } : {}),
+      reviewedAt: Date.now(),
+    })
     return null
   },
 })

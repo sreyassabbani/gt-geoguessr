@@ -7,11 +7,14 @@ import { sfx } from '~/game/sfx'
 import { GuessMap } from './GuessMap'
 import { PhotoViewer } from './PhotoViewer'
 import { CountUp, Kbd } from './juice'
-import type { LngLat } from '../../../convex/lib/scoring'
+import type { Footprint, LngLat } from '../../../convex/lib/scoring'
 
 export interface RevealAnswer {
+  /** The point the guess was measured to (nearest wall, or the camera spot). */
   lat: number
   lng: number
+  /** The pictured building, highlighted on reveal. */
+  footprint: Footprint | null
   floor: number | null
   buildingName: string | null
   source: string
@@ -217,6 +220,7 @@ export function RoundStage({
                     {
                       guess: [guess.lng, guess.lat],
                       answer: [answer.lng, answer.lat],
+                      footprint: answer.footprint,
                       color: tier!.color,
                       label: formatDistance(guess.distanceM),
                     },

@@ -11,6 +11,7 @@ const locationFields = {
   kind: v.union(v.literal('still'), v.literal('pano')),
   buildingOsmId: v.optional(v.string()),
   buildingName: v.optional(v.string()),
+  footprint: v.optional(v.array(v.array(v.array(v.number())))),
   floor: v.optional(v.number()),
   floorCount: v.optional(v.number()),
   imageKey: v.string(),
@@ -60,10 +61,17 @@ export const upsertLocations = internalMutation({
         title: loc.title,
         capturedYear: loc.capturedYear,
       }
+      // A reviewed row keeps its pin and name; refresh the footprint only
+      // while the reviewer left the building name as seeded.
+      const sameBuilding = existing.buildingName === loc.buildingName
       await ctx.db.patch(
         'locations',
         existing._id,
-        existing.reviewedAt ? credit : loc,
+        existing.reviewedAt
+          ? sameBuilding
+            ? { ...credit, footprint: loc.footprint, buildingOsmId: loc.buildingOsmId }
+            : credit
+          : loc,
       )
       updated += 1
     }

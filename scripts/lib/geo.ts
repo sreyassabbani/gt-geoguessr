@@ -77,10 +77,15 @@ export async function loadCampus() {
     .filter((f) => f.properties.name)
     .map((f) => ({
       name: f.properties.loc_name ?? f.properties.name!,
+      aliases: [f.properties.name, f.properties.loc_name, f.properties.alt_name, f.properties.short_name].filter(
+        (n): n is string => !!n,
+      ),
       osmId: (f as unknown as { id?: string }).id,
       levels: Number(f.properties['building:levels']) || undefined,
       polys: polygonsOf(f),
     }))
+
+  type Building = (typeof named)[number]
 
   /** True when the point is inside the campus outline, or within `bufferM` of it. */
   function onCampus(p: LngLat, bufferM = 0): boolean {
@@ -104,35 +109,45 @@ export async function loadCampus() {
     return best
   }
 
-  const norm = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/&/g, 'and')
-      .replace(/[^a-z0-9 ]/g, ' ')
-      .replace(/\b(the|building|hall|of|for)\b/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-
-  /** Named OSM building whose name best matches `name` (exact, then containment). */
-  function buildingByName(name: string) {
-    const n = norm(name)
-    if (!n) return null
-    const exact = named.find((b) => norm(b.name) === n)
-    if (exact) return exact
-    const contains = named.filter((b) => {
-      const bn = norm(b.name)
-      return bn.length > 2 && (bn.includes(n) || n.includes(bn))
-    })
-    // Prefer the closest length so "Tech Tower" doesn't match "Tech Square".
-    contains.sort(
-      (a, b) =>
-        Math.abs(norm(a.name).length - n.length) -
-        Math.abs(norm(b.name).length - n.length),
+  const STOP = new Set(['the', 'building', 'hall', 'of', 'for', 'and', 'center', 'centre'])
+  const tokens = (s: string) =>
+    new Set(
+      s
+        .toLowerCase()
+        .replace(/&/g, ' and ')
+        .replace(/\([^)]*\)/g, ' ')
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t && !STOP.has(t)),
     )
-    return contains[0] ?? null
+  const subset = (a: Set<string>, b: Set<string>) =>
+    a.size > 0 && [...a].every((t) => b.has(t))
+
+  /**
+   * The OSM building a human-written name refers to. Matches when every
+   * significant word of one name appears in the other ("Guggenheim Aerospace"
+   * ~ "Daniel Guggenheim School of Aerospace Engineering"), preferring the
+   * tightest match. Same-named parts (West Village's two wings) are merged.
+   */
+  function buildingByName(name: string): Building | null {
+    const want = tokens(name)
+    // Parenthesised aliases count too: "Evans Administration Building (Tech Tower)".
+    let best: { b: Building; extra: number } | null = null
+    for (const b of named) {
+      for (const alias of b.aliases) {
+        const variants = [alias, ...(alias.match(/\(([^)]+)\)/g) ?? []).map((m) => m.slice(1, -1))]
+        for (const v of variants) {
+          const have = tokens(v)
+          if (!(subset(want, have) || subset(have, want))) continue
+          const extra = Math.abs(have.size - want.size)
+          if (!best || extra < best.extra) best = { b, extra }
+        }
+      }
+    }
+    if (!best) return null
+    const parts = named.filter((b) => b.name === best.b.name)
+    return { ...best.b, polys: parts.flatMap((p) => p.polys) }
   }
 
-  type Building = (typeof named)[number]
 
   /** 0 inside the footprint, else metres to its outline. */
   function distanceTo(p: LngLat, b: Building): number {

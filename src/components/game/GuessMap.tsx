@@ -10,7 +10,7 @@ import {
   MarkerContent,
   useMap,
 } from '~/components/ui/map'
-import type { LngLat } from '../../../convex/lib/scoring'
+import type { Footprint, LngLat } from '../../../convex/lib/scoring'
 
 // Campus outline extent from data/osm/campus_boundary.geojson.
 export const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
@@ -26,6 +26,8 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [
 export interface RevealPair {
   guess: LngLat
   answer: LngLat
+  /** Outline of the pictured building, lit up when the answer lands. */
+  footprint?: Footprint | null
   color: string
   /** Shown on the line's midpoint, e.g. "42 m". */
   label?: string
@@ -196,6 +198,23 @@ function AnimatedPair({ id, pair }: { id: string; pair: RevealPair }) {
 
   return (
     <>
+      {t >= 1 && pair.footprint && pair.footprint.length > 0 && (
+        <MapGeoJSON
+          id={`footprint-${id}`}
+          data={{
+            type: 'Feature',
+            properties: {},
+            geometry: {
+              type: 'MultiPolygon',
+              coordinates: pair.footprint.map((ring) => [
+                ring.map(([lng, lat]) => [lng, lat]),
+              ]),
+            },
+          }}
+          fillPaint={{ 'fill-color': pair.color, 'fill-opacity': 0.4 }}
+          linePaint={{ 'line-color': pair.color, 'line-width': 2 }}
+        />
+      )}
       {t > 0 && (
         <MapRoute
           id={`route-${id}`}
@@ -305,7 +324,11 @@ function FitView({
         map.fitBounds(CAMPUS_BOUNDS, { padding: 16, duration: 0 })
         return
       }
-      const pts = ps.flatMap((p) => [p.guess, p.answer])
+      const pts = ps.flatMap((p) => [
+        p.guess,
+        p.answer,
+        ...(p.footprint ?? []).flat(),
+      ])
       const lngs = pts.map((p) => p[0])
       const lats = pts.map((p) => p[1])
       map.fitBounds(

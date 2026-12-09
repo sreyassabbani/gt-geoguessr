@@ -8,6 +8,7 @@ import { puzzleNumber } from '~/game/local'
 import { sfx } from '~/game/sfx'
 import { formatDistance, rankTitle, tierFor } from '~/game/tiers'
 import { buildShareText } from '~/lib/share'
+import type { Footprint } from '../../../convex/lib/scoring'
 import { GuessMap } from './GuessMap'
 import { useCountdown } from './HomeScreen'
 import { CountUp, Reveal, RoundBars } from './juice'
@@ -62,6 +63,7 @@ export function DailySummary({
               {
                 guess: [r.guess.lng, r.guess.lat] as const,
                 answer: [r.answer.lng, r.answer.lat] as const,
+                footprint: r.answer.footprint as Footprint | null,
                 color: tierFor(r.guess.points).color,
                 label: `${i + 1}`,
                 delay: 300 + i * 200,

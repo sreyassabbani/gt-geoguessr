@@ -170,8 +170,16 @@ async function describe(ids: Array<number>): Promise<Array<Candidate>> {
       const ii = p.imageinfo?.[0]
       if (!ii) continue
       // Prefer the camera (primary) coordinate over an object coordinate.
-      const coord =
+      let coord =
         (p.coordinates ?? []).find((c: any) => c.primary) ?? p.coordinates?.[0]
+      // Hand-checked photos without a geotag are pinned to their building.
+      if (!coord && VERIFIED[p.pageid]) {
+        const b = campus.buildingByName(VERIFIED[p.pageid].buildingName)
+        if (b) {
+          const [lon, lat] = campus.centreOf(b)
+          coord = { lat, lon }
+        }
+      }
       if (!coord) continue
       const md = ii.extmetadata ?? {}
       const cats = (p.categories ?? []).map((c: any) =>
@@ -216,7 +224,10 @@ const campus = await loadCampus()
 console.log('Searching Commons…')
 const hits = await geosearch()
 console.log(`  ${hits.size} geotagged files in the box`)
-const all = await describe([...hits.keys()])
+// GeoSearch misses verified pages that are untagged or tagged off the box.
+const all = await describe([
+  ...new Set([...hits.keys(), ...Object.keys(VERIFIED).map(Number)]),
+])
 
 const funnel: Record<string, number> = {}
 for (const c of all) {
@@ -305,7 +316,11 @@ for (const c of kept) {
   }
 
   const verified = VERIFIED[c.pageid]
-  const building = campus.nearestBuilding([c.lng, c.lat])
+  // A verified name picks the building; otherwise guess the nearest one.
+  const named = verified ? campus.buildingByName(verified.buildingName) : null
+  const building = named
+    ? { name: verified!.buildingName, osmId: named.osmId }
+    : campus.nearestBuilding([c.lng, c.lat])
   const entry: ManifestEntry = {
     sourceId,
     lat: c.lat,

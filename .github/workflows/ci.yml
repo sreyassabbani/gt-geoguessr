@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call:
+    inputs:
+      checkout_ref:
+        description: 'Exact commit to validate before production deployment'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ inputs.checkout_ref && 'release' || 'event' }}-${{ inputs.checkout_ref || github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ !inputs.checkout_ref }}
+
+env:
+  # Build-time placeholders only; CI never contacts a Convex deployment.
+  VITE_CONVEX_URL: http://127.0.0.1:3210
+  VITE_CONVEX_SITE_URL: http://127.0.0.1:3211
+
+jobs:
+  verify:
+    name: Lint, test, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint and typecheck
+        run: bun run lint
+
+      - name: Run tests
+        run: bun test
+
+      - name: Build
+        run: bun run build

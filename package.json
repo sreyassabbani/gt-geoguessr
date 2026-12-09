@@ -1,5 +1,6 @@
 {
   "name": "gt-geoguessr",
+  "version": "0.1.0",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -11,7 +12,8 @@
     "test": "bun test",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "lint": "bun run typecheck && bun run format:check && eslint . --report-unused-disable-directives --max-warnings 0"
+    "lint": "bun run typecheck && bun run format:check && eslint . --report-unused-disable-directives --max-warnings 0",
+    "release": "bun scripts/release.ts"
   },
   "dependencies": {
     "@convex-dev/auth": "^2.1.0",

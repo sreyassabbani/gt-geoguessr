@@ -1,0 +1,113 @@
+# Deploy an immutable release tag after validating its exact commit.
+# Release commits pushed to main publish tags and call this workflow directly.
+#
+# Required repo secrets:
+#   CONVEX_DEPLOY_KEY — production deploy key for Convex
+#   VERCEL_TOKEN      — Vercel access token
+#
+# Required repo variables:
+#   VERCEL_ORG_ID     — team_GHUf4kXop7vin9pdXDbiK5wq
+#   VERCEL_PROJECT_ID — prj_3V07ueB3kVawVpdCyGaq9U3BFwis
+#
+name: Production Deploy
+
+on:
+  workflow_call:
+    inputs:
+      release_tag:
+        description: 'Existing vMAJOR.MINOR.PATCH tag on a main commit'
+        type: string
+        required: true
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing vMAJOR.MINOR.PATCH tag on a main commit'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.release.outputs.full_sha }}
+      short_sha: ${{ steps.release.outputs.sha }}
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate release tag
+        id: release
+        run: |
+          set -euo pipefail
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tag must use vMAJOR.MINOR.PATCH." >&2
+            exit 1
+          fi
+          release_sha=$(git rev-parse "$RELEASE_TAG^{commit}")
+          if [[ "$(git rev-parse HEAD)" != "$release_sha" ]]; then
+            echo "Checkout does not match the release tag." >&2
+            exit 1
+          fi
+          git merge-base --is-ancestor "$release_sha" origin/main
+          RELEASE_VERSION="${RELEASE_TAG#v}" node -e '
+            const { releases } = JSON.parse(require("node:fs").readFileSync("releases.json", "utf8"));
+            if (releases[0]?.version !== process.env.RELEASE_VERSION) {
+              throw new Error("Release tag does not match the latest version in releases.json.");
+            }
+          '
+          echo "full_sha=$release_sha" >> "$GITHUB_OUTPUT"
+          echo "sha=${release_sha:0:7}" >> "$GITHUB_OUTPUT"
+
+  validate:
+    needs: resolve
+    uses: ./.github/workflows/ci.yml
+    with:
+      checkout_ref: ${{ needs.resolve.outputs.sha }}
+
+  deploy:
+    needs: [resolve, validate]
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Deploy Convex
+        run: bunx convex deploy --yes
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+
+      - name: Deploy to Vercel
+        run: bunx vercel deploy --prod --yes --archive=tgz
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

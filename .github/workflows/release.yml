@@ -1,0 +1,65 @@
+name: Publish Release Tag
+
+on:
+  push:
+    branches: [main]
+    paths: [releases.json]
+  workflow_dispatch:
+    inputs:
+      release_commit:
+        description: 'Full SHA of the release commit already pushed to main'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  tag-release:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    outputs:
+      release_tag: ${{ steps.release.outputs.release_tag }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_commit || github.sha }}
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Validate and tag release commit
+        id: release
+        env:
+          RELEASE_SHA: ${{ inputs.release_commit || github.sha }}
+        run: |
+          set -euo pipefail
+          tag="$(bun scripts/validate-release.ts "$RELEASE_SHA")"
+
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            if [[ "$(git rev-parse "$tag^{commit}")" != "$RELEASE_SHA" ]]; then
+              echo "$tag already exists on a different commit; refusing to move it." >&2
+              exit 1
+            fi
+            echo "$tag already identifies this release; retrying deployment."
+          else
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              tag -a "$tag" -m "Release $tag" "$RELEASE_SHA"
+            git push origin "$tag"
+          fi
+          echo "release_tag=$tag" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy released tag
+    needs: tag-release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/prod.yml
+    with:
+      release_tag: ${{ needs.tag-release.outputs.release_tag }}
+    secrets: inherit

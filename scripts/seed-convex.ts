@@ -28,14 +28,18 @@ const rows = [...(await loadManifest()).values()].map((row) => {
     ...row,
     buildingOsmId: b.osmId,
     footprint: b.polys.map((poly) =>
-      poly[0].map(([lng, lat]) => [round6(lng), round6(lat)]),
+      (poly[0] ?? []).map(([lng, lat]) => [round6(lng), round6(lat)]),
     ),
   }
 })
 
 const chunks: Array<typeof rows> = [[]]
 for (const row of rows) {
-  const cur = chunks[chunks.length - 1]
+  let cur = chunks[chunks.length - 1]
+  if (!cur) {
+    cur = []
+    chunks.push(cur)
+  }
   if (cur.length > 0 && JSON.stringify([...cur, row]).length > MAX_CHARS) {
     chunks.push([row])
   } else cur.push(row)

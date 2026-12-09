@@ -548,12 +548,14 @@ export function useFluidHover<T extends HTMLElement>(
           scroll: { x: container.scrollLeft, y: container.scrollTop },
           border: { x: container.clientLeft, y: container.clientTop },
           layoutSize: { width: container.offsetWidth, height: container.offsetHeight },
-          isDisabled: isItemDisabled
-            ? (index) => {
-                const el = itemsRef.current.get(index);
-                return !!el && isItemDisabled(el);
+          ...(isItemDisabled
+            ? {
+                isDisabled: (index: number) => {
+                  const el = itemsRef.current.get(index);
+                  return !!el && isItemDisabled(el);
+                },
               }
-            : undefined,
+            : {}),
         });
       // The item under the pointer, or none. Items can nest (a sidebar
       // row's sub-rows sit inside it): the innermost one holding the

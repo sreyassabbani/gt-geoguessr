@@ -200,13 +200,15 @@ for (const spec of CURATED) {
     lat: row.lat,
     lng: row.lon,
     kind: 'still',
-    buildingName: spec.buildingName,
+    ...(spec.buildingName !== undefined
+      ? { buildingName: spec.buildingName }
+      : {}),
     imageKey,
     source: 'commons',
     author: row.author ?? 'Wikimedia Commons contributor',
     license: row.license,
     creditUrl: row.url,
-    difficulty: spec.difficulty,
+    ...(spec.difficulty !== undefined ? { difficulty: spec.difficulty } : {}),
     status: 'verified',
     commonsPageId: spec.pageid,
   })

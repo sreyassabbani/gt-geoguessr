@@ -381,7 +381,7 @@ export const submitGuess = mutation({
       round: args.round,
       lat: args.lat,
       lng: args.lng,
-      floor: args.floor,
+      ...(args.floor !== undefined ? { floor: args.floor } : {}),
       distanceM: dist,
       points: pts,
       floorBonus: bonus,
@@ -513,7 +513,10 @@ export const startPracticeRound = mutation({
     if (activePool.length === 0) {
       throw new Error('No practice photos available yet.')
     }
-    const picked = activePool[Math.floor(Math.random() * activePool.length)]
+    const picked = activePool.at(Math.floor(Math.random() * activePool.length))
+    if (!picked) {
+      throw new Error('No practice photos available yet.')
+    }
 
     await ctx.db.insert('practiceRounds', {
       playerId: args.playerId,

@@ -14,9 +14,15 @@ export const createUserGoogle = internalMutation({
   returns: v.id('users'),
   handler: async (ctx, { method }) => {
     return await ctx.db.insert('users', {
-      name: method.profile.name,
-      image: method.profile.picture,
-      email: method.profile.emailVerified ? method.profile.email : undefined,
+      ...(method.profile.name !== undefined
+        ? { name: method.profile.name }
+        : {}),
+      ...(method.profile.picture !== undefined
+        ? { image: method.profile.picture }
+        : {}),
+      ...(method.profile.emailVerified && method.profile.email !== undefined
+        ? { email: method.profile.email }
+        : {}),
     })
   },
 })

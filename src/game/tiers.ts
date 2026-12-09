@@ -51,7 +51,7 @@ const TIERS: Array<Tier & { min: number }> = [
 ]
 
 export function tierFor(points: number): Tier {
-  return TIERS.find((t) => points >= t.min) ?? TIERS[TIERS.length - 1]
+  return TIERS.find((t) => points >= t.min) ?? TIERS.at(-1)!
 }
 
 /** Title for a finished daily, scaled to the number of rounds played. */

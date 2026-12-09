@@ -58,7 +58,7 @@ export function GuessMap({
   fitKey: string
   pin?: LngLat | null
   onPin?: (p: LngLat) => void
-  pairs?: Array<RevealPair>
+  pairs?: Array<RevealPair> | undefined
   interactive?: boolean
   showControls?: boolean
 }) {
@@ -366,7 +366,7 @@ function FitView({
   padding,
 }: {
   fitKey: string
-  pairs?: Array<RevealPair>
+  pairs?: Array<RevealPair> | undefined
   hint?: { lat: number; lng: number; radiusM: number } | null
   padding: { top: number; bottom: number; left: number; right: number }
 }) {

@@ -48,8 +48,11 @@ export type Footprint = Array<Array<LngLat>>
 function insideRing([x, y]: LngLat, ring: ReadonlyArray<LngLat>): boolean {
   let inside = false
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i]
-    const [xj, yj] = ring[j]
+    const pi = ring.at(i)
+    const pj = ring.at(j)
+    if (!pi || !pj) continue
+    const [xi, yi] = pi
+    const [xj, yj] = pj
     if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
       inside = !inside
     }
@@ -59,12 +62,15 @@ function insideRing([x, y]: LngLat, ring: ReadonlyArray<LngLat>): boolean {
 
 /** Closest point on a ring's outline (flat projection; fine at campus scale). */
 function nearestOnRing(p: LngLat, ring: ReadonlyArray<LngLat>): LngLat {
+  const first = ring.at(0)
+  if (!first) return p
   const kx = Math.cos((p[1] * Math.PI) / 180)
-  let best: LngLat = ring[0]
+  let best: LngLat = first
   let bestD = Infinity
   for (let i = 0; i < ring.length - 1; i += 1) {
-    const a = ring[i]
-    const b = ring[i + 1]
+    const a = ring.at(i)
+    const b = ring.at(i + 1)
+    if (!a || !b) continue
     const dx = (b[0] - a[0]) * kx
     const dy = b[1] - a[1]
     const len2 = dx * dx + dy * dy

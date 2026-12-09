@@ -15,10 +15,10 @@ function previousDate(date: string, days = 1): string {
 /** "Ada Lovelace" -> "Ada L." Full names stay off the public board. */
 function publicName(name: string | undefined): string {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return 'Player'
-  return parts.length === 1
-    ? parts[0]
-    : `${parts[0]} ${parts[parts.length - 1][0]}.`
+  const first = parts[0]
+  if (!first) return 'Player'
+  const last = parts[parts.length - 1]
+  return parts.length === 1 || !last ? first : `${first} ${last.charAt(0)}.`
 }
 
 async function displayNameFor(ctx: QueryCtx, playerId: string) {
@@ -170,16 +170,14 @@ export const weekly = query({
     const myIndex = args.playerId
       ? ranked.findIndex((r) => r.playerId === args.playerId)
       : -1
+    const mine = myIndex >= 0 ? ranked[myIndex] : undefined
     return {
       rows: await rowsFor(
         ctx,
         ranked.slice(0, LEADERBOARD_SIZE),
         args.playerId,
       ),
-      mine:
-        myIndex >= 0
-          ? { rank: myIndex + 1, total: ranked[myIndex].total }
-          : null,
+      mine: mine ? { rank: myIndex + 1, total: mine.total } : null,
     }
   },
 })

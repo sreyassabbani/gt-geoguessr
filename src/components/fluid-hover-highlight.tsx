@@ -148,18 +148,19 @@ export function FluidHoverHighlight(props: FluidHoverHighlightProps) {
           animate={{ opacity: 1, ...toTarget(rect) }}
           exit={{ opacity: 0, transition: spring.fast.exit }}
           transition={resolveHighlightTransition(transition, reduceMotion)}
-          onUpdate={
-            onFrame
-              ? (latest) => {
-                  const n = (v: unknown, d: number) => (typeof v === "number" ? v : d);
+          {...(onFrame
+            ? {
+                onUpdate: (latest) => {
+                  const n = (v: unknown, d: number) =>
+                    typeof v === "number" ? v : d;
                   onFrame({
-                    y: n(latest.y, rect.top),
-                    height: n(latest.height, rect.height),
-                    opacity: n(latest.opacity, 1),
+                    y: n(latest["y"], rect.top),
+                    height: n(latest["height"], rect.height),
+                    opacity: n(latest["opacity"], 1),
                   });
-                }
-              : undefined
-          }
+                },
+              }
+            : {})}
         >
           {children}
         </motion.div>

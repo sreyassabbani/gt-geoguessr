@@ -31,7 +31,8 @@ import { loadManifest, randomImageKey, saveManifest } from './lib/manifest'
 import type { LngLat } from './lib/geo'
 import type { ManifestEntry } from './lib/manifest'
 
-const TOKEN = process.env.MAPILLARY_CLIENT_TOKEN ?? process.env.MAPILLARY_TOKEN
+const TOKEN =
+  process.env['MAPILLARY_CLIENT_TOKEN'] ?? process.env['MAPILLARY_TOKEN']
 if (!TOKEN) {
   console.error(
     'Set MAPILLARY_CLIENT_TOKEN in .env.local (free client token from mapillary.com/dashboard/developers).',
@@ -88,7 +89,7 @@ async function fetchTileImages(): Promise<Array<TileImage>> {
       const tile = new VectorTile(
         new Pbf(new Uint8Array(await res.arrayBuffer())),
       )
-      const layer = tile.layers.image
+      const layer = tile.layers['image']
       if (!layer) continue
       for (let i = 0; i < layer.length; i += 1) {
         const f = layer.feature(i)
@@ -97,13 +98,13 @@ async function fetchTileImages(): Promise<Array<TileImage>> {
         const [lng, lat] = geo.geometry.coordinates as [number, number]
         const p = f.properties
         out.push({
-          id: String(p.id),
+          id: String(p['id']),
           lng,
           lat,
-          capturedAt: Number(p.captured_at),
-          compass: Number(p.compass_angle ?? 0),
-          sequence: String(p.sequence_id),
-          isPano: p.is_pano === true || p.is_pano === 'true',
+          capturedAt: Number(p['captured_at']),
+          compass: Number(p['compass_angle'] ?? 0),
+          sequence: String(p['sequence_id']),
+          isPano: p['is_pano'] === true || p['is_pano'] === 'true',
         })
       }
     }
@@ -125,16 +126,17 @@ function walkingSequences(images: Array<TileImage>): Set<string> {
     list.sort((a, b) => a.capturedAt - b.capturedAt)
     const speeds: Array<number> = []
     for (let i = 1; i < list.length; i += 1) {
-      const dt = (list[i].capturedAt - list[i - 1].capturedAt) / 1000
+      const prev = list[i - 1]
+      const cur = list[i]
+      if (!prev || !cur) continue
+      const dt = (cur.capturedAt - prev.capturedAt) / 1000
       if (dt <= 0 || dt > 120) continue
-      speeds.push(
-        metres([list[i - 1].lng, list[i - 1].lat], [list[i].lng, list[i].lat]) /
-          dt,
-      )
+      speeds.push(metres([prev.lng, prev.lat], [cur.lng, cur.lat]) / dt)
     }
     if (speeds.length === 0) continue
     speeds.sort((a, b) => a - b)
-    if (speeds[Math.floor(speeds.length / 2)] < MAX_WALK_MPS) walking.add(seq)
+    const median = speeds[Math.floor(speeds.length / 2)]
+    if (median !== undefined && median < MAX_WALK_MPS) walking.add(seq)
   }
   return walking
 }
@@ -252,8 +254,8 @@ for (const { im, facing } of picked) {
     lng,
     heading: meta.computed_compass_angle ?? im.compass,
     kind: 'still',
-    buildingName: facing?.name,
-    buildingOsmId: facing?.osmId,
+    ...(facing ? { buildingName: facing.name } : {}),
+    ...(facing?.osmId !== undefined ? { buildingOsmId: facing.osmId } : {}),
     imageKey,
     source: 'mapillary',
     author: `${author} (Mapillary)`,

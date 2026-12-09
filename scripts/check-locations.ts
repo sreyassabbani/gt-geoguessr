@@ -35,7 +35,8 @@ for (const row of manifest.values()) {
       `  osm id ${row.buildingOsmId ?? '-'} → ${b.osmId}  ${row.buildingName}`,
     ])
     if (fix) {
-      row.buildingOsmId = b.osmId
+      if (b.osmId !== undefined) row.buildingOsmId = b.osmId
+      else delete row.buildingOsmId
       changed += 1
     }
   }

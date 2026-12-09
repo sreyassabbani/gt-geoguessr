@@ -38,10 +38,10 @@ type Mode = 'home' | 'daily' | 'practice' | 'leaderboard'
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): { mode?: Mode } =>
-    search.mode === 'daily' ||
-    search.mode === 'practice' ||
-    search.mode === 'leaderboard'
-      ? { mode: search.mode }
+    search['mode'] === 'daily' ||
+    search['mode'] === 'practice' ||
+    search['mode'] === 'leaderboard'
+      ? { mode: search['mode'] }
       : {},
   component: CampusGuessPage,
 })
@@ -291,7 +291,7 @@ function DailyMode({
           round: active.round,
           lng: pin[0],
           lat: pin[1],
-          floor,
+          ...(floor !== undefined ? { floor } : {}),
         })
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : String(err))
@@ -506,7 +506,7 @@ function PracticeMode({
           locationId: round.locationId,
           lng: pin[0],
           lat: pin[1],
-          floor,
+          ...(floor !== undefined ? { floor } : {}),
           usedHint: round.hint !== null,
         })
         setRound((prev) =>

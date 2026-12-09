@@ -178,8 +178,9 @@ async function describe(ids: Array<number>): Promise<Array<Candidate>> {
       let coord =
         (p.coordinates ?? []).find((c: any) => c.primary) ?? p.coordinates?.[0]
       // Hand-checked photos without a geotag are pinned to their building.
-      if (!coord && VERIFIED[p.pageid]) {
-        const b = campus.buildingByName(VERIFIED[p.pageid].buildingName)
+      const verifiedCoord = VERIFIED[p.pageid]
+      if (!coord && verifiedCoord) {
+        const b = campus.buildingByName(verifiedCoord.buildingName)
         if (b) {
           const [lon, lat] = campus.centreOf(b)
           coord = { lat, lon }
@@ -244,7 +245,7 @@ for (const c of all) {
     }
   }
   if (c.reject) {
-    const key = c.reject.split(' ')[0]
+    const key = c.reject.split(' ')[0] ?? 'unknown'
     funnel[key] = (funnel[key] ?? 0) + 1
     continue
   }
@@ -264,7 +265,7 @@ for (const c of all
   .sort((a, b) => b.score - a.score)) {
   const near = kept.filter((k) => metres([k.lng, k.lat], [c.lng, c.lat]) < 15)
   if (near.length >= 2 && !VERIFIED[c.pageid]) {
-    funnel.duplicate = (funnel.duplicate ?? 0) + 1
+    funnel['duplicate'] = (funnel['duplicate'] ?? 0) + 1
     continue
   }
   kept.push(c)
@@ -328,24 +329,28 @@ for (const c of kept) {
   const verified = VERIFIED[c.pageid]
   // A verified name picks the building; otherwise guess the nearest one.
   const named = verified ? campus.buildingByName(verified.buildingName) : null
-  const building = named
-    ? { name: verified.buildingName, osmId: named.osmId }
-    : campus.nearestBuilding([c.lng, c.lat])
+  const building =
+    named && verified
+      ? { name: verified.buildingName, osmId: named.osmId }
+      : campus.nearestBuilding([c.lng, c.lat])
+  const buildingName = verified?.buildingName ?? building?.name
   const entry: ManifestEntry = {
     sourceId,
     lat: c.lat,
     lng: c.lng,
     kind: 'still',
-    buildingName: verified?.buildingName ?? building?.name,
-    buildingOsmId: building?.osmId,
+    ...(buildingName !== undefined ? { buildingName } : {}),
+    ...(building?.osmId !== undefined ? { buildingOsmId: building.osmId } : {}),
     imageKey,
     source: 'commons',
     author: c.author.slice(0, 120),
     license: c.license,
     creditUrl: c.pageUrl,
     title: c.title,
-    capturedYear: c.year ?? undefined,
-    difficulty: verified?.difficulty,
+    ...(c.year != null ? { capturedYear: c.year } : {}),
+    ...(verified?.difficulty !== undefined
+      ? { difficulty: verified.difficulty }
+      : {}),
     status: verified ? 'verified' : 'draft',
   }
   manifest.set(sourceId, entry)

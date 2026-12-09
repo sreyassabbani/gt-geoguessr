@@ -29,7 +29,7 @@ const strip = (kind: string) => (f: Feature) =>
     geometry: { ...f.geometry, coordinates: round(f.geometry.coordinates) },
   }
 
-const [boundary, buildings, paths] = await Promise.all(
+const [boundary = [], buildings = [], paths = []] = await Promise.all(
   ['campus_boundary.geojson', 'buildings.geojson', 'paths.geojson'].map(read),
 )
 

@@ -7,7 +7,7 @@ import { api } from '../convex/_generated/api'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
-  const convexUrl: string | undefined = import.meta.env.VITE_CONVEX_URL
+  const convexUrl: string | undefined = import.meta.env['VITE_CONVEX_URL']
   if (!convexUrl) {
     throw new Error(
       'Missing VITE_CONVEX_URL; run `bun run dev` once to configure Convex.',

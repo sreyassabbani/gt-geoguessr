@@ -91,9 +91,11 @@ export function PhotoViewer({
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()]
-      pinchRef.current = {
-        dist: Math.hypot(a.x - b.x, a.y - b.y),
-        scale: view.scale,
+      if (a && b) {
+        pinchRef.current = {
+          dist: Math.hypot(a.x - b.x, a.y - b.y),
+          scale: view.scale,
+        }
       }
     }
   }
@@ -104,6 +106,7 @@ export function PhotoViewer({
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pointers.current.size === 2 && pinchRef.current) {
       const [a, b] = [...pointers.current.values()]
+      if (!a || !b) return
       const dist = Math.hypot(a.x - b.x, a.y - b.y)
       const target = pinchRef.current.scale * (dist / pinchRef.current.dist)
       zoomAt(target / view.scale, (a.x + b.x) / 2, (a.y + b.y) / 2)

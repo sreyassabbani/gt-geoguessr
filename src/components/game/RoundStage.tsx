@@ -7,6 +7,7 @@ import { sfx } from '~/game/sfx'
 import { GuessMap } from './GuessMap'
 import { PhotoViewer } from './PhotoViewer'
 import { CountUp, Kbd } from './juice'
+import type { MotionStyle } from 'motion/react'
 import type { Footprint, LngLat } from '../../../convex/lib/scoring'
 
 export interface RevealAnswer {
@@ -172,7 +173,7 @@ export function RoundStage({
 
   // Sizes switch instantly; `layout` animates the change as a transform
   // (FLIP), so the map canvas resizes once instead of every frame.
-  const dockBox: React.CSSProperties = revealed
+  const dockBox: MotionStyle = revealed
     ? { right: 0, bottom: 0, width: '100%', height: '100%', borderRadius: 0 }
     : desktop
       ? {

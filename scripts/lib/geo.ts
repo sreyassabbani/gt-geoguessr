@@ -23,8 +23,11 @@ function polygonsOf(f: Feature): Array<PolygonCoords> {
 function inRing([x, y]: LngLat, ring: Ring): boolean {
   let inside = false
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i]
-    const [xj, yj] = ring[j]
+    const pi = ring[i]
+    const pj = ring[j]
+    if (!pi || !pj) continue
+    const [xi, yi] = pi
+    const [xj, yj] = pj
     if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
       inside = !inside
     }
@@ -33,7 +36,8 @@ function inRing([x, y]: LngLat, ring: Ring): boolean {
 }
 
 function inPolygon(p: LngLat, poly: PolygonCoords): boolean {
-  if (!inRing(p, poly[0])) return false
+  const outer = poly[0]
+  if (!outer || !inRing(p, outer)) return false
   return !poly.slice(1).some((hole) => inRing(p, hole))
 }
 
@@ -50,6 +54,7 @@ function distToRing(p: LngLat, ring: Ring): number {
   for (let i = 0; i < ring.length - 1; i += 1) {
     const a = ring[i]
     const b = ring[i + 1]
+    if (!a || !b) continue
     const dx = b[0] - a[0]
     const dy = b[1] - a[1]
     const len2 = dx * dx + dy * dy
@@ -74,14 +79,14 @@ export async function loadCampus() {
   }
   const campusPolys = boundary.features.flatMap(polygonsOf)
   const named = buildings.features
-    .filter((f) => f.properties.name)
+    .filter((f) => f.properties['name'])
     .map((f) => ({
-      name: f.properties.loc_name ?? f.properties.name!,
+      name: f.properties['loc_name'] ?? f.properties['name']!,
       aliases: [
-        f.properties.name,
-        f.properties.loc_name,
-        f.properties.alt_name,
-        f.properties.short_name,
+        f.properties['name'],
+        f.properties['loc_name'],
+        f.properties['alt_name'],
+        f.properties['short_name'],
       ].filter((n): n is string => !!n),
       osmId: (f as unknown as { id?: string }).id,
       levels: Number(f.properties['building:levels']) || undefined,
@@ -94,7 +99,9 @@ export async function loadCampus() {
   function onCampus(p: LngLat, bufferM = 0): boolean {
     if (campusPolys.some((poly) => inPolygon(p, poly))) return true
     if (bufferM <= 0) return false
-    return campusPolys.some((poly) => distToRing(p, poly[0]) <= bufferM)
+    return campusPolys.some((poly) =>
+      poly[0] ? distToRing(p, poly[0]) <= bufferM : false,
+    )
   }
 
   /** The building the point is inside, else the closest named one within `maxM`. */
@@ -102,11 +109,21 @@ export async function loadCampus() {
     let best: { name: string; osmId?: string; distM: number } | null = null
     for (const b of named) {
       if (b.polys.some((poly) => inPolygon(p, poly))) {
-        return { name: b.name, osmId: b.osmId, distM: 0 }
+        return {
+          name: b.name,
+          ...(b.osmId !== undefined ? { osmId: b.osmId } : {}),
+          distM: 0,
+        }
       }
-      const d = Math.min(...b.polys.map((poly) => distToRing(p, poly[0])))
+      const d = Math.min(
+        ...b.polys.map((poly) => (poly[0] ? distToRing(p, poly[0]) : Infinity)),
+      )
       if (d <= maxM && (!best || d < best.distM)) {
-        best = { name: b.name, osmId: b.osmId, distM: d }
+        best = {
+          name: b.name,
+          ...(b.osmId !== undefined ? { osmId: b.osmId } : {}),
+          distM: d,
+        }
       }
     }
     return best
@@ -166,12 +183,15 @@ export async function loadCampus() {
   /** 0 inside the footprint, else metres to its outline. */
   function distanceTo(p: LngLat, b: Building): number {
     if (b.polys.some((poly) => inPolygon(p, poly))) return 0
-    return Math.min(...b.polys.map((poly) => distToRing(p, poly[0])))
+    return Math.min(
+      ...b.polys.map((poly) => (poly[0] ? distToRing(p, poly[0]) : Infinity)),
+    )
   }
 
   /** Area-weighted-ish centre of the outer ring (vertex mean; fine for snapping). */
   function centreOf(b: Building): LngLat {
-    const ring = b.polys[0][0]
+    const ring = b.polys[0]?.[0]
+    if (!ring) return [0, 0]
     const pts = ring.slice(0, -1)
     return [
       pts.reduce((s, p) => s + p[0], 0) / pts.length,

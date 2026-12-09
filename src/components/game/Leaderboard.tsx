@@ -33,7 +33,7 @@ export function Leaderboard({
 }) {
   const [tab, setTab] = useState<Tab>('today')
   const { isAuthenticated } = useConvexAuth()
-  const args = { playerId: playerId ?? undefined }
+  const args = playerId ? { playerId } : {}
   const today = useQuery(
     api.account.daily,
     tab === 'today' ? { date, ...args } : 'skip',

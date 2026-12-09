@@ -130,7 +130,7 @@ function Queue({
       status: next,
       lng: pin[0],
       lat: pin[1],
-      buildingName: name || undefined,
+      ...(name ? { buildingName: name } : {}),
       difficulty,
     })
   }

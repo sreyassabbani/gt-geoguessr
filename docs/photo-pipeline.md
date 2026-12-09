@@ -16,14 +16,14 @@ harvest/ingest script ──► data/photos/manifest.json + public/photos/*.webp
 
 | # | Source | Status | Expected playable | Notes |
 |---|---|---|---|---|
-| 1 | **Phone video walks** | to build | 300–600 per 2-hour walk | Walk a route filming at eye level with a GPS logger running. Extract a frame every ~15 m (`ffmpeg` + GPX timestamp interpolation), auto-drop blurry frames (Laplacian variance), dedupe by distance. Exact pins, current campus, any path we choose, consistent quality. Best yield by far. |
-| 2 | **Mapillary** | to build | 300–500 | ~2,700 on-foot images inside campus, ~1,740 from 2022–24, CC BY-SA. Pull IDs from coverage vector tiles (the search API returned nothing), fetch `thumb_2048_url` + `computed_geometry` + `compass_angle`, keep one per ~20 m. Needs `MAPILLARY_CLIENT_TOKEN`. |
-| 3 | **Own phone stills** | to build | 40–80 per walk | Same as (1) but deliberate shots: courtyards, interiors (enables floor-pick rounds), "deep cut" spots. Ingest reads EXIF GPS + heading, strips metadata. |
+| 1 | **Phone video walks** | to build, [#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8) | 300–600 per 2-hour walk | Walk a route filming at eye level with a GPS logger running. Extract a frame every ~15 m (`ffmpeg` + GPX timestamp interpolation), auto-drop blurry frames (Laplacian variance), dedupe by distance. Exact pins, current campus, any path we choose, consistent quality. Best yield by far. |
+| 2 | **Mapillary** | ✅ `scripts/harvest-mapillary.ts` | 300–500 (449 drafts harvested) | ~2,700 on-foot images inside campus, ~1,740 from 2022–24, CC BY-SA. Pull IDs from coverage vector tiles (the search API returned nothing), fetch `thumb_2048_url` + `computed_geometry` + `compass_angle`, keep one per ~20 m. Needs `MAPILLARY_CLIENT_TOKEN`. |
+| 3 | **Own phone stills** | to build, [#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8) | 40–80 per walk | Same as (1) but deliberate shots: courtyards, interiors (enables floor-pick rounds), "deep cut" spots. Ingest reads EXIF GPS + heading, strips metadata. |
 | 4 | **Wikimedia Commons** | ✅ `scripts/harvest-commons.ts` | ~50–70 of 103 candidates | Tiled GeoSearch (703 files in box) → campus outline −465 → keyword/size/license filters −94 → viewpoint dedupe −41 → 103 candidates in the review queue. Older and landmark-heavy, so good for difficulty 1. |
 | 5 | **Player submissions** | v1, [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3) | grows with the audience | Invite-only in-app camera capture first, then open to all with crowd review. Feeds the same review queue. Doubles as an engagement loop (credit on the reveal). |
-| 6 | 360° panoramas | later | 300–500 stops | Per PLAN.md phase 4. Biggest immersion upgrade; viewer swap in `PhotoViewer`. |
+| 6 | 360° panoramas | later, [#10](https://github.com/sreyassabbani/gt-geoguessr/issues/10) | 300–500 stops | After launch. Biggest immersion upgrade; viewer swap in `PhotoViewer`. |
 
-**Recommendation:** build (1) next. One two-person afternoon of video walks across East, West, Tech Square and the Eco-Commons would put the pool past 500 verified rounds, with full rights (our own footage) and none of the licensing or pin-accuracy issues of third-party photos. Mapillary (2) is a good parallel task for whoever holds the token.
+**Recommendation:** build (1) next ([#8](https://github.com/sreyassabbani/gt-geoguessr/issues/8)). One two-person afternoon of video walks across East, West, Tech Square and the Eco-Commons would put the pool past 500 verified rounds, with full rights (our own footage) and none of the licensing or pin-accuracy issues of third-party photos. Interior shots wait on GT's answer about photography ([#4](https://github.com/sreyassabbani/gt-geoguessr/issues/4)).
 
 ## Coverage, not just count
 

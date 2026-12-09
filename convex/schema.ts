@@ -1,7 +1,7 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
 
-// First-cut schema from docs/PLAN.md. Answer coordinates live only here and are
+// Answer coordinates live only here and are
 // read only by server functions; queries sent to players must never return them
 // before that player's guess for the round is recorded.
 export default defineSchema({

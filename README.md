@@ -2,7 +2,7 @@
 
 A daily location-guessing game for the Georgia Tech campus: see a photo, drop a pin on the campus map, score by distance.
 
-Status: planning and scaffold. Start with [docs/PLAN.md](docs/PLAN.md); research is in [docs/research/](docs/research/).
+Status: playable (daily, practice, sign-in, leaderboards) and preparing for launch in January 2027. Open work is in [GitHub issues](https://github.com/sreyassabbani/gt-geoguessr/issues), with launch blockers under the [Launch milestone](https://github.com/sreyassabbani/gt-geoguessr/milestone/1). [docs/PLAN.md](docs/PLAN.md) has the bet, key decisions and risks; research is in [docs/research/](docs/research/).
 
 ## Stack
 
@@ -16,7 +16,7 @@ The toolchain (Bun, Node) comes from devenv: run commands as `devenv shell -- <c
 bun install
 bun run dev        # Convex dev deployment + web app on http://localhost:3000
 bun run dev:web    # web app only
-bun test           # unit tests (scoring)
+bun test           # unit tests (scoring, share card)
 bun run lint       # typecheck + eslint
 bun run build      # production build
 bun scripts/build-map-data.ts   # regenerate public/geo/*.json from data/osm/

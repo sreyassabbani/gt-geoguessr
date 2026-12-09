@@ -4,8 +4,8 @@
 export type LngLat = readonly [lng: number, lat: number]
 
 export const MAX_POINTS = 5000
-export const TOLERANCE_M = 15
-export const DECAY_M = 180
+export const TOLERANCE_M = 25
+export const DECAY_M = 400
 export const FLOOR_BONUS = 500
 
 const EARTH_RADIUS_M = 6_371_008.8
@@ -21,7 +21,11 @@ export function distanceM([lng1, lat1]: LngLat, [lng2, lat2]: LngLat): number {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(a)))
 }
 
-/** 5,000 within 15 m, then exponential decay with a 180 m length scale. */
+/**
+ * 5,000 within 25 m, then exponential decay with a 400 m length scale.
+ * Campus is ~2 km across, so "right area, wrong building" still earns a
+ * solid score (250 m ≈ 2,850) while the top tier stays reserved for near-misses.
+ */
 export function pointsForDistance(d: number): number {
   return Math.round(
     MAX_POINTS * Math.exp(-Math.max(0, d - TOLERANCE_M) / DECAY_M),
@@ -36,4 +40,73 @@ export function floorBonus(
   return answerFloor !== undefined && guessedFloor === answerFloor
     ? FLOOR_BONUS
     : 0
+}
+
+/** A building footprint: one or more closed rings of [lng, lat]. */
+export type Footprint = Array<Array<LngLat>>
+
+function insideRing([x, y]: LngLat, ring: ReadonlyArray<LngLat>): boolean {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside
+    }
+  }
+  return inside
+}
+
+/** Closest point on a ring's outline (flat projection; fine at campus scale). */
+function nearestOnRing(p: LngLat, ring: ReadonlyArray<LngLat>): LngLat {
+  const kx = Math.cos((p[1] * Math.PI) / 180)
+  let best: LngLat = ring[0]
+  let bestD = Infinity
+  for (let i = 0; i < ring.length - 1; i += 1) {
+    const a = ring[i]
+    const b = ring[i + 1]
+    const dx = (b[0] - a[0]) * kx
+    const dy = b[1] - a[1]
+    const len2 = dx * dx + dy * dy
+    const t =
+      len2 === 0
+        ? 0
+        : Math.max(
+            0,
+            Math.min(1, (((p[0] - a[0]) * kx) * dx + (p[1] - a[1]) * dy) / len2),
+          )
+    const q: LngLat = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+    const d = distanceM(p, q)
+    if (d < bestD) {
+      bestD = d
+      best = q
+    }
+  }
+  return best
+}
+
+/**
+ * Where a guess is measured to. Photos of a building are answered by the
+ * building: anywhere on its footprint counts as 0 m, otherwise the distance
+ * is to the nearest wall. Photos without a footprint use the camera point.
+ */
+export function targetFor(
+  guess: LngLat,
+  answer: { lat: number; lng: number; footprint?: Footprint | null },
+): { point: LngLat; distanceM: number } {
+  const rings = answer.footprint
+  if (!rings || rings.length === 0) {
+    const point: LngLat = [answer.lng, answer.lat]
+    return { point, distanceM: distanceM(guess, point) }
+  }
+  if (rings.some((r) => insideRing(guess, r))) {
+    return { point: guess, distanceM: 0 }
+  }
+  let best: { point: LngLat; distanceM: number } | null = null
+  for (const r of rings) {
+    const q = nearestOnRing(guess, r)
+    const d = distanceM(guess, q)
+    if (!best || d < best.distanceM) best = { point: q, distanceM: d }
+  }
+  return best!
 }

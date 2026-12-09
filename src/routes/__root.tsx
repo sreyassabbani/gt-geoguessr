@@ -20,12 +20,17 @@ export const Route = createRootRouteWithContext<{
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
+      { title: 'Campus Guess · How well do you know campus?' },
       {
-        title: 'Campus Guess',
+        name: 'description',
+        content:
+          'A daily photo puzzle for the Georgia Tech campus. Five photos, drop a pin, see how close you get.',
       },
+      { name: 'theme-color', content: '#0a1220' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       {
         rel: 'apple-touch-icon',
         sizes: '180x180',
@@ -59,20 +64,12 @@ function RootComponent() {
   )
 }
 
-const themeScript = `(() => {
-  const q = matchMedia('(prefers-color-scheme: dark)')
-  const apply = () => document.documentElement.classList.toggle('dark', q.matches)
-  apply()
-  q.addEventListener('change', apply)
-})()`
-
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The game is dark-only; mapcn reads the same `dark` class for its theme.
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {/* Follow the system theme before first paint; mapcn reads the same `dark` class. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         {children}

@@ -2,7 +2,8 @@ import { createRouter } from '@tanstack/react-router'
 import { QueryClient } from '@tanstack/react-query'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { ConvexQueryClient } from '@convex-dev/react-query'
-import { ConvexProvider } from 'convex/react'
+import { ConvexAuthProvider } from '@convex-dev/auth/react'
+import { api } from '../convex/_generated/api'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
@@ -34,10 +35,19 @@ export function getRouter() {
       <p>{error instanceof Error ? error.stack : String(error)}</p>
     ),
     defaultNotFoundComponent: () => <p>not found</p>,
+    // Convex Auth: tokens in localStorage, refreshed over HTTP. Signed-out
+    // players keep working exactly as before with their anonymous playerId.
     Wrap: ({ children }) => (
-      <ConvexProvider client={convexQueryClient.convexClient}>
+      <ConvexAuthProvider
+        client={convexQueryClient.convexClient}
+        api={{
+          refreshSession: api.auth.refreshSession,
+          signOut: api.auth.signOut,
+          isAuthenticated: api.auth.isAuthenticated,
+        }}
+      >
         {children}
-      </ConvexProvider>
+      </ConvexAuthProvider>
     ),
   })
   setupRouterSsrQueryIntegration({ router, queryClient })

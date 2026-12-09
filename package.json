@@ -4,8 +4,8 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "dev": "convex dev --start 'bun --bun vite dev'",
-    "dev:web": "bun --bun vite dev",
+    "dev": "convex dev --start 'vite dev'",
+    "dev:web": "vite dev",
     "typecheck": "tsc --noEmit",
     "build": "bun run typecheck && bun --bun vite build",
     "test": "bun test",
@@ -13,8 +13,10 @@
     "lint": "bun run typecheck && eslint . --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "@convex-dev/auth": "^2.1.0",
     "@convex-dev/react-query": "^0.1.0",
     "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
     "@tanstack/react-query": "^5.107.1",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-router-ssr-query": "^1.167.3",
@@ -24,6 +26,7 @@
     "convex": "^1.51.1",
     "lucide-react": "^1.89.0",
     "maplibre-gl": "^6.21.0",
+    "motion": "^15.0.2",
     "nitro": "^3.0.261103-rc",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
@@ -33,6 +36,7 @@
   },
   "devDependencies": {
     "@convex-dev/eslint-plugin": "^5.0.1",
+    "@mapbox/vector-tile": "^2.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/eslint-config": "^0.5.0",
     "@types/bun": "^1.4.5",
@@ -41,7 +45,9 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitejs/plugin-react": "^6.3.0",
+    "pbf": "^4.0.2",
     "prettier": "^3.9.10",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.7",

@@ -1,872 +1,595 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
-import { Check, Copy, ExternalLink, RotateCcw, Sparkles } from 'lucide-react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { ChevronLeft, Flame, SkipForward, Volume2, VolumeX } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '~/components/ui/button'
+import { DailySummary } from '~/components/game/DailySummary'
+import { HomeScreen } from '~/components/game/HomeScreen'
+import { RoundStage } from '~/components/game/RoundStage'
+import { CountUp, RoundBars } from '~/components/game/juice'
+import { Wordmark } from '~/components/game/Logo'
+import { CampusBackdrop } from '~/components/game/CampusBackdrop'
+import { AccountButton, usePlayerLink } from '~/components/game/Account'
+import { Leaderboard } from '~/components/game/Leaderboard'
+import { spring } from '~/lib/springs'
 import {
-  Map,
-  MapControls,
-  MapGeoJSON,
-  MapMarker,
-  MapRoute,
-  MarkerContent,
-  useMap,
-} from '~/components/ui/map'
-import { buildShareText, scoreSquares } from '~/lib/share'
+  atlantaToday,
+  getOrCreatePlayerId,
+  liveStreak,
+  loadPrefs,
+  loadStats,
+  recordDaily,
+  savePrefs,
+} from '~/game/local'
+import { setMuted } from '~/game/sfx'
+import { tierFor } from '~/game/tiers'
 import { api } from '../../convex/_generated/api'
+import type { DailyStatus } from '~/components/game/HomeScreen'
+import type { GuessResult, Hint, RevealAnswer } from '~/components/game/RoundStage'
+import type { PlayerStats } from '~/game/local'
 import type { Id } from '../../convex/_generated/dataModel'
 import type { LngLat } from '../../convex/lib/scoring'
 
+type Mode = 'home' | 'daily' | 'practice' | 'leaderboard'
+
 export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): { mode?: Mode } =>
+    search.mode === 'daily' ||
+    search.mode === 'practice' ||
+    search.mode === 'leaderboard'
+      ? { mode: search.mode }
+      : {},
   component: CampusGuessPage,
 })
 
-// Campus outline extent from data/osm/campus_boundary.geojson; the map opens fitted to it.
-const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
-  [-84.4074, 33.7685],
-  [-84.3858, 33.7836],
-]
-// Padded so the edge of campus can be panned to the middle of the screen.
-const MAX_BOUNDS: [[number, number], [number, number]] = [
-  [-84.4125, 33.7655],
-  [-84.3805, 33.7865],
-]
-
-
-type GameMode = 'daily' | 'practice'
-
-interface RevealAnswer {
-  lat: number
-  lng: number
-  floor: number | null
-  buildingName: string | null
-  source: string
-  author: string
-  license: string
-  creditUrl: string | null
-}
-
-interface GuessResult {
-  lat: number
-  lng: number
-  floor: number | null
-  distanceM: number
-  points: number
-  floorBonus: number
-}
-
-interface PracticeRoundState {
-  locationId: Id<'locations'>
-  imageUrl: string
-  kind: 'still' | 'pano'
-  floorCount: number | null
-  guess: GuessResult | null
-  answer: RevealAnswer | null
-}
-
-function atlantaToday(): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/New_York',
-  }).format(new Date())
-}
-
-function getOrCreatePlayerId(): string {
-  const key = 'campus-guess-player-id'
-  const existing = localStorage.getItem(key)
-  if (existing) return existing
-  const created = crypto.randomUUID()
-  localStorage.setItem(key, created)
-  return created
-}
-
 function CampusGuessPage() {
-  const [mode, setMode] = useState<GameMode>('daily')
+  const { mode = 'home' } = Route.useSearch()
+  const navigate = useNavigate({ from: '/' })
+  const go = useCallback(
+    (next: Mode) =>
+      void navigate({ search: next === 'home' ? {} : { mode: next } }),
+    [navigate],
+  )
+
   const [playerId, setPlayerId] = useState<string | null>(null)
   const [today, setToday] = useState<string | null>(null)
+  const [stats, setStats] = useState<PlayerStats>(() => ({
+    played: 0,
+    streak: 0,
+    maxStreak: 0,
+    best: 0,
+    lastDate: null,
+    history: {},
+  }))
+  const [muted, setMutedState] = useState(false)
 
   useEffect(() => {
     setPlayerId(getOrCreatePlayerId())
     setToday(atlantaToday())
+    setStats(loadStats())
+    const prefs = loadPrefs()
+    setMutedState(prefs.muted)
+    setMuted(prefs.muted)
   }, [])
 
+  const toggleMute = () => {
+    const next = !muted
+    setMutedState(next)
+    setMuted(next)
+    savePrefs({ ...loadPrefs(), muted: next })
+  }
+
+  usePlayerLink(playerId, setPlayerId)
+  const daily = useDaily(playerId, today)
+  // Server stats follow the account across devices; local stats cover play
+  // from before results were recorded server-side. Take the better of each.
+  const serverStats = useQuery(
+    api.account.getStats,
+    playerId && today ? { playerId, today } : 'skip',
+  )
+  const localStreak = today ? liveStreak(stats, today) : 0
+  const streak = Math.max(localStreak, serverStats?.streak ?? 0)
+  const shownStats: PlayerStats = serverStats
+    ? {
+        ...stats,
+        played: Math.max(stats.played, serverStats.played),
+        maxStreak: Math.max(stats.maxStreak, serverStats.bestStreak),
+        best: Math.max(stats.best, serverStats.bestScore),
+      }
+    : stats
+
+  // Lock in the streak the moment the fifth guess lands.
+  useEffect(() => {
+    if (today && daily.complete) setStats(recordDaily(today, daily.total))
+  }, [today, daily.complete, daily.total])
+
+  const muteButton = (
+    <button
+      type="button"
+      onClick={toggleMute}
+      aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+      className="text-muted-foreground hover:text-foreground hover:bg-hover flex size-8 items-center justify-center rounded-lg transition-colors duration-75"
+    >
+      {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+    </button>
+  )
+
   return (
-    <main className="bg-background text-foreground flex h-dvh flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2.5">
-        <div className="flex items-baseline gap-2.5">
-          <h1 className="text-base font-semibold tracking-tight">
-            Campus Guess
-          </h1>
-          <span className="text-muted-foreground hidden text-xs sm:inline">
-            Georgia Tech
-          </span>
-        </div>
-
-        <nav
-          aria-label="Game mode"
-          className="bg-muted flex items-center gap-1 rounded-lg p-0.5"
-        >
-          <button
-            type="button"
-            onClick={() => setMode('daily')}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-              mode === 'daily'
-                ? 'bg-background text-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
+    <MotionConfig reducedMotion="user">
+      <main className="bg-background text-foreground relative h-dvh overflow-hidden">
+        {/* Screens crossfade (product reveal: fade only, no travel). */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={mode}
+            className="absolute inset-0 flex flex-col"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: spring.moderate.exit }}
+            transition={spring.moderate}
           >
-            Daily
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('practice')}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-              mode === 'practice'
-                ? 'bg-background text-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Practice
-          </button>
-        </nav>
-      </header>
+            {mode === 'home' && (
+              <>
+                <CampusBackdrop />
+                <header className="relative flex shrink-0 items-center justify-between px-5 py-4">
+                  <Wordmark />
+                  <div className="flex items-center gap-1">
+                    {streak > 0 && (
+                      <span
+                        title={`${streak} day streak`}
+                        className="text-muted-foreground flex items-center gap-1 px-2 text-[13px] tabular-nums"
+                      >
+                        <Flame className="size-3.5 text-orange-400" />
+                        {streak}
+                      </span>
+                    )}
+                    {muteButton}
+                    <AccountButton />
+                  </div>
+                </header>
+                <HomeScreen
+                  date={today}
+                  status={daily.status}
+                  stats={shownStats}
+                  streak={streak}
+                  onPlayDaily={() => go('daily')}
+                  onPractice={() => go('practice')}
+                  onLeaderboard={() => go('leaderboard')}
+                />
+                <footer className="text-muted-foreground/70 relative shrink-0 px-5 py-4 text-center text-[11px]">
+                  Made by students · Not an official Georgia Tech site · Map © OpenStreetMap
+                </footer>
+              </>
+            )}
 
-      {mode === 'daily' ? (
-        <DailyMode
-          playerId={playerId}
-          date={today}
-          onSwitchPractice={() => setMode('practice')}
-        />
-      ) : (
-        <PracticeMode />
-      )}
-    </main>
+            {mode === 'daily' && playerId && today && (
+              <DailyMode
+                playerId={playerId}
+                date={today}
+                daily={daily}
+                streak={streak}
+                muteButton={muteButton}
+                onHome={() => go('home')}
+                onPractice={() => go('practice')}
+                onLeaderboard={() => go('leaderboard')}
+              />
+            )}
+
+            {mode === 'leaderboard' && today && (
+              <Leaderboard date={today} playerId={playerId} onBack={() => go('home')} />
+            )}
+
+            {mode === 'practice' && playerId && (
+              <PracticeMode
+                playerId={playerId}
+                muteButton={muteButton}
+                onHome={() => go('home')}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+    </MotionConfig>
   )
 }
 
-function DailyMode({
-  playerId,
-  date,
-  onSwitchPractice,
-}: {
-  playerId: string | null
-  date: string | null
-  onSwitchPractice: () => void
-}) {
-  const dailyState = useQuery(
+/* ---------------------------------------------------------------- daily */
+
+function useDaily(playerId: string | null, date: string | null) {
+  const state = useQuery(
     api.game.getDailyState,
     playerId && date ? { playerId, date } : 'skip',
   )
   const ensureDaily = useMutation(api.game.ensureDailyChallenge)
-  const submitGuess = useMutation(api.game.submitGuess)
-  const ensuredDateRef = useRef<string | null>(null)
-
-  const [selectedRound, setSelectedRound] = useState<number | null>(null)
-  const [showSummary, setShowSummary] = useState(false)
-  const [pin, setPin] = useState<LngLat | null>(null)
-  const [floorPick, setFloorPick] = useState<number | undefined>(undefined)
-  const [submitting, setSubmitting] = useState(false)
+  const ensuredRef = useRef<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!date || !dailyState || dailyState.ready) return
-    if (ensuredDateRef.current === date) return
-    ensuredDateRef.current = date
-    void ensureDaily({ date }).catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : String(err))
-    })
-  }, [date, dailyState, ensureDaily])
+    if (!date || !state || state.ready || ensuredRef.current === date) return
+    ensuredRef.current = date
+    ensureDaily({ date }).catch((err: unknown) =>
+      setError(err instanceof Error ? err.message : String(err)),
+    )
+  }, [date, state, ensureDaily])
 
-  const rounds = dailyState?.ready ? dailyState.rounds : []
-  const firstUnanswered = rounds.find((r) => r.guess === null)
-  const allComplete = rounds.length > 0 && rounds.every((r) => r.guess !== null)
-
-  const activeRoundIndex = useMemo(() => {
-    if (rounds.length === 0) return 0
-    if (selectedRound !== null && selectedRound < rounds.length) {
-      return selectedRound
-    }
-    return firstUnanswered ? firstUnanswered.round : rounds.length - 1
-  }, [rounds, selectedRound, firstUnanswered])
-
-  const activeRound = rounds.at(activeRoundIndex) ?? null
-
-  useEffect(() => {
-    setPin(null)
-    setFloorPick(undefined)
-    setError(null)
-  }, [activeRoundIndex])
-
-  const totalScore = rounds.reduce(
-    (sum, r) => sum + (r.guess ? r.guess.points + r.guess.floorBonus : 0),
+  const rounds = useMemo(() => (state?.ready ? state.rounds : []), [state])
+  const done = rounds.filter((r) => r.guess !== null).length
+  const total = rounds.reduce(
+    (s, r) => s + (r.guess ? r.guess.points + r.guess.floorBonus : 0),
     0,
   )
+  const complete = rounds.length > 0 && done === rounds.length
 
-  const handleGuess = useCallback(async () => {
-    if (!playerId || !date || !activeRound || !pin || submitting) return
-    // Stay on the guessed round to show the reveal instead of jumping to the next unanswered round.
-    setSelectedRound(activeRound.round)
-    setSubmitting(true)
-    setError(null)
-    try {
-      await submitGuess({
-        playerId,
-        date,
-        round: activeRound.round,
-        lng: pin[0],
-        lat: pin[1],
-        floor: floorPick,
-      })
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSubmitting(false)
-    }
-  }, [playerId, date, activeRound, pin, floorPick, submitting, submitGuess])
+  const status: DailyStatus = !state?.ready
+    ? { kind: 'loading' }
+    : complete
+      ? {
+          kind: 'done',
+          score: total,
+          max: rounds.length * 5000,
+          points: rounds.map((r) => r.guess?.points ?? 0),
+        }
+      : done > 0
+        ? { kind: 'partial', done, total: rounds.length, score: total }
+        : { kind: 'fresh' }
+
+  return { rounds, done, total, complete, status, error }
+}
+
+type Daily = ReturnType<typeof useDaily>
+
+function DailyMode({
+  playerId,
+  date,
+  daily,
+  streak,
+  muteButton,
+  onHome,
+  onPractice,
+  onLeaderboard,
+}: {
+  playerId: string
+  date: string
+  daily: Daily
+  streak: number
+  muteButton: React.ReactNode
+  onHome: () => void
+  onPractice: () => void
+  onLeaderboard: () => void
+}) {
+  const submitGuess = useMutation(api.game.submitGuess)
+  const requestHint = useMutation(api.game.requestDailyHint)
+  const { rounds, complete, total } = daily
+  const [selected, setSelected] = useState<number | null>(null)
+  const [showSummary, setShowSummary] = useState(complete)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const firstOpen = rounds.find((r) => r.guess === null)
+  const activeIndex =
+    selected ?? (firstOpen ? firstOpen.round : Math.max(0, rounds.length - 1))
+  const active = rounds.at(activeIndex) ?? null
+
+  const handleSubmit = useCallback(
+    async (pin: LngLat, floor: number | undefined) => {
+      if (!active || submitting) return
+      setSelected(active.round) // stay on this round for the reveal
+      setSubmitting(true)
+      setError(null)
+      try {
+        await submitGuess({
+          playerId,
+          date,
+          round: active.round,
+          lng: pin[0],
+          lat: pin[1],
+          floor,
+        })
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : String(err))
+      } finally {
+        setSubmitting(false)
+      }
+    },
+    [active, submitting, submitGuess, playerId, date],
+  )
 
   const handleNext = useCallback(() => {
-    const nextUnanswered = rounds.find(
-      (r) => r.round > activeRoundIndex && r.guess === null,
-    )
-    if (nextUnanswered) {
-      setSelectedRound(nextUnanswered.round)
-      return
-    }
-    const anyUnanswered = rounds.find((r) => r.guess === null)
-    if (anyUnanswered) {
-      setSelectedRound(anyUnanswered.round)
-      return
-    }
-    if (activeRoundIndex + 1 < rounds.length) {
-      setSelectedRound(activeRoundIndex + 1)
-    } else {
-      setShowSummary(true)
-    }
-  }, [rounds, activeRoundIndex])
+    const open = rounds.find((r) => r.guess === null)
+    if (open) setSelected(open.round)
+    else setShowSummary(true)
+  }, [rounds])
 
-  if (!playerId || !date || !dailyState || !dailyState.ready) {
+  if (!active) {
     return (
       <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        {error ? `Failed to load today's puzzle: ${error}` : 'Loading puzzle…'}
+        {daily.error ? `Couldn't load today's puzzle: ${daily.error}` : 'Loading puzzle…'}
       </div>
     )
   }
 
-  if (showSummary && allComplete) {
+  if (showSummary && complete) {
     return (
       <DailySummary
         date={date}
+        playerId={playerId}
         rounds={rounds}
-        totalScore={totalScore}
-        onReviewRound={(round) => {
-          setSelectedRound(round)
+        totalScore={total}
+        streak={streak}
+        onReviewRound={(r) => {
+          setSelected(r)
           setShowSummary(false)
         }}
-        onSwitchPractice={onSwitchPractice}
+        onPractice={onPractice}
+        onLeaderboard={onLeaderboard}
+        onHome={onHome}
       />
     )
   }
 
-  if (!activeRound) {
-    return (
-      <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        No rounds available yet.
-      </div>
-    )
-  }
-
-  const maxPossible = rounds.length * 5000
+  const remaining = rounds.filter((r) => r.guess === null).length
 
   return (
-    <RoundWorkspace
-      roundKey={`daily-${date}-${activeRound.round}`}
-      headerStrip={
-        <div className="flex items-center justify-between gap-2 border-b px-4 py-1.5 text-xs">
-          <div className="flex items-center gap-1.5">
-            {rounds.map((r) => {
-              const isCurrent = r.round === activeRound.round
-              const isDone = r.guess !== null
-              return (
-                <button
-                  key={r.round}
-                  type="button"
-                  onClick={() => setSelectedRound(r.round)}
-                  className={`flex size-6 items-center justify-center rounded-md font-medium tabular-nums transition-colors ${
-                    isCurrent
-                      ? 'bg-primary text-primary-foreground'
-                      : isDone
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-muted text-muted-foreground hover:text-foreground'
-                  }`}
-                  aria-label={`Round ${r.round + 1}`}
-                >
-                  {r.round + 1}
-                </button>
-              )
-            })}
+    <RoundStage
+      key={`daily-${date}-${active.round}`}
+      roundKey={`daily-${date}-${active.round}`}
+      imageUrl={active.imageUrl}
+      floorCount={active.floorCount}
+      guess={active.guess}
+      answer={active.answer}
+      crowd={active.crowd}
+      submitting={submitting}
+      error={error}
+      onSubmit={(pin, floor) => void handleSubmit(pin, floor)}
+      nextLabel={remaining === 0 ? 'See results' : 'Next photo'}
+      onNext={handleNext}
+      hint={active.hint}
+      onHint={() => {
+        setError(null)
+        requestHint({ playerId, date, round: active.round }).catch(
+          (err: unknown) =>
+            setError(err instanceof Error ? err.message : String(err)),
+        )
+      }}
+      hud={
+        <div className="flex items-center justify-between gap-3">
+          <HudButton onClick={onHome} label="Home">
+            <ChevronLeft className="size-5" />
+          </HudButton>
+          <div className="flex w-40 flex-col items-center gap-1.5">
+            <p className="text-[13px] font-medium text-white/85 tabular-nums">
+              Round {active.round + 1} of {rounds.length}
+            </p>
+            <RoundBars
+              className="w-full"
+              active={active.round}
+              colors={rounds.map((r) => (r.guess ? tierFor(r.guess.points).color : null))}
+            />
           </div>
-          <div className="flex items-center gap-3 tabular-nums">
-            <span className="font-medium">
-              {totalScore.toLocaleString()}
-              <span className="text-muted-foreground">
-                {' '}
-                / {maxPossible.toLocaleString()}
-              </span>
-            </span>
-            {allComplete && (
-              <Button
-                size="xs"
-                variant="outline"
-                onClick={() => setShowSummary(true)}
-              >
-                Summary
-              </Button>
-            )}
+          <div className="flex items-center gap-1">
+            <CountUp
+              value={total}
+              delay={700}
+              className="min-w-12 text-right text-[15px] font-semibold text-white tabular-nums"
+            />
+            {muteButton}
           </div>
         </div>
       }
-      imageUrl={activeRound.imageUrl}
-      floorCount={activeRound.floorCount}
-      floorPick={floorPick}
-      onFloorPick={setFloorPick}
-      pin={pin}
-      onPinChange={setPin}
-      guess={activeRound.guess}
-      answer={activeRound.answer}
-      submitting={submitting}
-      error={error}
-      onSubmit={() => void handleGuess()}
-      nextLabel={
-        allComplete && activeRoundIndex === rounds.length - 1
-          ? 'View summary'
-          : 'Next round'
-      }
-      onNext={handleNext}
     />
   )
 }
 
-function PracticeMode() {
+function HudButton({
+  onClick,
+  label,
+  children,
+}: {
+  onClick: () => void
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="flex size-8 items-center justify-center rounded-lg bg-black/40 text-white/80 transition-colors duration-75 hover:text-white"
+    >
+      {children}
+    </button>
+  )
+}
+
+/* ------------------------------------------------------------- practice */
+
+interface PracticeRound {
+  locationId: Id<'locations'>
+  imageUrl: string
+  floorCount: number | null
+  difficulty: number
+  guess: GuessResult | null
+  answer: RevealAnswer | null
+  hint: Hint | null
+}
+
+function PracticeMode({
+  playerId,
+  muteButton,
+  onHome,
+}: {
+  playerId: string
+  muteButton: React.ReactNode
+  onHome: () => void
+}) {
   const startPractice = useMutation(api.game.startPracticeRound)
   const submitPractice = useMutation(api.game.submitPracticeGuess)
+  const requestPracticeHint = useMutation(api.game.requestPracticeHint)
 
-  const [round, setRound] = useState<PracticeRoundState | null>(null)
-  const [seenIds, setSeenIds] = useState<Array<Id<'locations'>>>([])
-  const [roundCounter, setRoundCounter] = useState(0)
-  const [pin, setPin] = useState<LngLat | null>(null)
-  const [floorPick, setFloorPick] = useState<number | undefined>(undefined)
+  const [round, setRound] = useState<PracticeRound | null>(null)
+  const [count, setCount] = useState(0)
+  const [allowance, setAllowance] = useState<{ used: number; limit: number } | null>(null)
+  const [capped, setCapped] = useState(false)
+  const [seen, setSeen] = useState<Array<Id<'locations'>>>([])
+  const [session, setSession] = useState({ total: 0, played: 0, combo: 0, bestCombo: 0 })
   const [submitting, setSubmitting] = useState(false)
-  const [loadingNext, setLoadingNext] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const initializedRef = useRef(false)
+  const startedRef = useRef(false)
 
   const loadNext = useCallback(
     async (exclude: Array<Id<'locations'>>) => {
-      setLoadingNext(true)
       setError(null)
       try {
-        const next = await startPractice({ excludeLocationIds: exclude })
+        const next = await startPractice({ playerId, excludeLocationIds: exclude })
+        if (next.limitReached) {
+          setCapped(true)
+          return
+        }
+        setAllowance({ used: next.used, limit: next.limit })
+        // Keep the "don't repeat" window just under the pool size.
+        const window = Math.max(1, Math.min(60, next.poolSize - 3))
+        setSeen((prev) => [...prev, next.locationId].slice(-window))
         setRound({
           locationId: next.locationId,
           imageUrl: next.imageUrl,
-          kind: next.kind,
           floorCount: next.floorCount,
+          difficulty: next.difficulty,
           guess: null,
           answer: null,
+          hint: null,
         })
-        setSeenIds((prev) => [...prev.slice(-15), next.locationId])
-        setRoundCounter((c) => c + 1)
-        setPin(null)
-        setFloorPick(undefined)
+        setCount((c) => c + 1)
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : String(err))
-      } finally {
-        setLoadingNext(false)
       }
     },
-    [startPractice],
+    [startPractice, playerId],
   )
 
   useEffect(() => {
-    if (initializedRef.current) return
-    initializedRef.current = true
+    if (startedRef.current) return
+    startedRef.current = true
     void loadNext([])
   }, [loadNext])
 
-  const handleGuess = useCallback(async () => {
-    if (!round || !pin || submitting) return
-    setSubmitting(true)
-    setError(null)
-    try {
-      const result = await submitPractice({
-        locationId: round.locationId,
-        lng: pin[0],
-        lat: pin[1],
-        floor: floorPick,
-      })
-      setRound((prev) =>
-        prev
-          ? {
-              ...prev,
-              guess: result.guess,
-              answer: result.answer,
-            }
-          : null,
-      )
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setSubmitting(false)
-    }
-  }, [round, pin, floorPick, submitting, submitPractice])
+  const handleSubmit = useCallback(
+    async (pin: LngLat, floor: number | undefined) => {
+      if (!round || submitting) return
+      setSubmitting(true)
+      try {
+        const result = await submitPractice({
+          playerId,
+          locationId: round.locationId,
+          lng: pin[0],
+          lat: pin[1],
+          floor,
+          usedHint: round.hint !== null,
+        })
+        setRound((prev) =>
+          prev ? { ...prev, guess: result.guess, answer: result.answer } : prev,
+        )
+        const pts = result.guess.points + result.guess.floorBonus
+        setSession((s) => {
+          const combo = result.guess.points >= 4000 ? s.combo + 1 : 0
+          return {
+            total: s.total + pts,
+            played: s.played + 1,
+            combo,
+            bestCombo: Math.max(s.bestCombo, combo),
+          }
+        })
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : String(err))
+      } finally {
+        setSubmitting(false)
+      }
+    },
+    [round, submitting, submitPractice, playerId],
+  )
+
+  const lastRound = allowance !== null && allowance.used >= allowance.limit
+
+  if (capped) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-[20px] font-semibold">That's today's practice</p>
+        <p className="text-muted-foreground max-w-xs text-[15px] text-balance">
+          {session.played > 0
+            ? `${session.played} photos, avg ${Math.round(session.total / session.played).toLocaleString()}. `
+            : ''}
+          New practice photos unlock tomorrow with the next daily.
+        </p>
+        <button
+          type="button"
+          onClick={onHome}
+          className="bg-primary text-primary-foreground h-11 rounded-xl px-6 text-[15px] font-semibold"
+        >
+          Back home
+        </button>
+      </div>
+    )
+  }
 
   if (!round) {
     return (
       <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
-        {error ? `Could not start practice: ${error}` : 'Loading location…'}
+        {error ? `Couldn't start practice: ${error}` : 'Finding a spot on campus…'}
       </div>
     )
   }
 
+  const avg = session.played ? Math.round(session.total / session.played) : 0
+
   return (
-    <RoundWorkspace
-      roundKey={`practice-${roundCounter}-${round.locationId}`}
-      headerStrip={
-        <div className="flex items-center justify-between gap-2 border-b px-4 py-1.5 text-xs">
-          <span className="text-muted-foreground flex items-center gap-1.5">
-            <Sparkles className="size-3.5" />
-            Practice round #{roundCounter}
-          </span>
-          <Button
-            size="xs"
-            variant="ghost"
-            disabled={loadingNext}
-            onClick={() => void loadNext(seenIds)}
-          >
-            <RotateCcw className="size-3" />
-            Skip
-          </Button>
-        </div>
-      }
+    <RoundStage
+      key={`practice-${count}`}
+      roundKey={`practice-${count}`}
       imageUrl={round.imageUrl}
       floorCount={round.floorCount}
-      floorPick={floorPick}
-      onFloorPick={setFloorPick}
-      pin={pin}
-      onPinChange={setPin}
       guess={round.guess}
       answer={round.answer}
-      submitting={submitting || loadingNext}
+      submitting={submitting}
       error={error}
-      onSubmit={() => void handleGuess()}
-      nextLabel="Next photo"
-      onNext={() => void loadNext(seenIds)}
+      onSubmit={(pin, floor) => void handleSubmit(pin, floor)}
+      nextLabel={lastRound ? 'Finish' : 'Next photo'}
+      onNext={() => (lastRound ? setCapped(true) : void loadNext(seen))}
+      hint={round.hint}
+      onHint={() => {
+        const id = round.locationId
+        requestPracticeHint({ playerId, locationId: id })
+          .then((h) =>
+            setRound((prev) =>
+              prev && prev.locationId === id ? { ...prev, hint: h } : prev,
+            ),
+          )
+          .catch((err: unknown) =>
+            setError(err instanceof Error ? err.message : String(err)),
+          )
+      }}
+      hud={
+        <div className="flex items-center justify-between gap-3">
+          <HudButton onClick={onHome} label="Home">
+            <ChevronLeft className="size-5" />
+          </HudButton>
+          <p className="text-[13px] font-medium text-white/85 tabular-nums">
+            Practice · {allowance ? `${allowance.used} of ${allowance.limit}` : count}
+            {session.played > 0 && (
+              <span className="text-white/60"> · avg {avg.toLocaleString()}</span>
+            )}
+            {session.combo >= 2 && (
+              <span className="text-orange-300"> · {session.combo} in a row</span>
+            )}
+          </p>
+          <div className="flex items-center gap-1">
+            {!round.guess && !lastRound && (
+              <HudButton onClick={() => void loadNext(seen)} label="Skip photo (uses one of today's photos)">
+                <SkipForward className="size-4" />
+              </HudButton>
+            )}
+            {muteButton}
+          </div>
+        </div>
+      }
     />
   )
-}
-
-function RoundWorkspace({
-  roundKey,
-  headerStrip,
-  imageUrl,
-  floorCount,
-  floorPick,
-  onFloorPick,
-  pin,
-  onPinChange,
-  guess,
-  answer,
-  submitting,
-  error,
-  onSubmit,
-  nextLabel,
-  onNext,
-}: {
-  roundKey: string
-  headerStrip: React.ReactNode
-  imageUrl: string
-  floorCount: number | null
-  floorPick: number | undefined
-  onFloorPick: (floor: number) => void
-  pin: LngLat | null
-  onPinChange: (pin: LngLat) => void
-  guess: GuessResult | null
-  answer: RevealAnswer | null
-  submitting: boolean
-  error: string | null
-  onSubmit: () => void
-  nextLabel: string
-  onNext: () => void
-}) {
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const isRevealed = guess !== null && answer !== null
-  const displayPin: LngLat | null = isRevealed ? [guess.lng, guess.lat] : pin
-
-  useEffect(() => {
-    setImageLoaded(false)
-  }, [imageUrl])
-
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      {headerStrip}
-
-      <div className="grid min-h-0 flex-1 grid-rows-[42%_1fr] md:grid-cols-[1.25fr_1fr] md:grid-rows-1">
-        {/* Campus round photo */}
-        <div className="relative flex min-h-0 items-center justify-center overflow-hidden bg-neutral-950">
-          {!imageLoaded && (
-            <div className="absolute inset-0 animate-pulse bg-neutral-900" />
-          )}
-          <img
-            src={imageUrl}
-            alt="Campus viewpoint to locate"
-            onLoad={() => setImageLoaded(true)}
-            className={`h-full w-full object-contain transition-opacity duration-200 ${
-              imageLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-            draggable={false}
-          />
-        </div>
-
-        {/* Label-free mapcn guess map */}
-        <div className="relative min-h-0 border-t md:border-t-0 md:border-l">
-          <Map
-            blank
-            bounds={CAMPUS_BOUNDS}
-            fitBoundsOptions={{ padding: 16 }}
-            minZoom={14}
-            maxZoom={19}
-            maxBounds={MAX_BOUNDS}
-            dragRotate={false}
-            pitchWithRotate={false}
-            touchPitch={false}
-            attributionControl={{
-              compact: true,
-              customAttribution:
-                '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>',
-            }}
-            className="bg-muted"
-          >
-            <MapGeoJSON
-              id="campus-boundary"
-              data="/geo/boundary.json"
-              fillPaint={{ 'fill-color': '#22c55e', 'fill-opacity': 0.06 }}
-              linePaint={{
-                'line-color': '#16a34a',
-                'line-width': 1.5,
-                'line-opacity': 0.6,
-              }}
-            />
-            <MapGeoJSON
-              id="campus-paths"
-              data="/geo/paths.json"
-              fillPaint={false}
-              linePaint={{ 'line-color': '#a3a3a3', 'line-width': 1 }}
-            />
-            <MapGeoJSON id="campus-buildings" data="/geo/buildings.json" />
-
-            <ClickToGuess enabled={!isRevealed} onGuess={onPinChange} />
-            <FitRoundBounds
-              roundKey={roundKey}
-              guess={isRevealed ? [guess.lng, guess.lat] : null}
-              answer={isRevealed ? [answer.lng, answer.lat] : null}
-            />
-            <MapControls position="top-right" showZoom />
-
-            {displayPin && (
-              <MapMarker
-                longitude={displayPin[0]}
-                latitude={displayPin[1]}
-                draggable={!isRevealed}
-                onDragEnd={({ lng, lat }) => onPinChange([lng, lat])}
-              >
-                <MarkerContent />
-              </MapMarker>
-            )}
-
-            {isRevealed && (
-              <>
-                <MapRoute
-                  coordinates={[
-                    [guess.lng, guess.lat],
-                    [answer.lng, answer.lat],
-                  ]}
-                  color="#ef4444"
-                  width={2.5}
-                  dashArray={[2, 2]}
-                  interactive={false}
-                />
-                <MapMarker longitude={answer.lng} latitude={answer.lat}>
-                  <MarkerContent>
-                    <div className="size-4 rounded-full border-2 border-white bg-red-500 shadow" />
-                  </MarkerContent>
-                </MapMarker>
-              </>
-            )}
-          </Map>
-        </div>
-      </div>
-
-      <footer className="shrink-0 border-t px-4 py-2.5">
-        {error && (
-          <p className="text-destructive mb-1.5 text-center text-xs">{error}</p>
-        )}
-
-        {!isRevealed ? (
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm">
-                {pin
-                  ? 'Drag the pin to refine, then submit.'
-                  : 'Tap the campus map to drop your pin.'}
-              </p>
-
-              {floorCount !== null && floorCount > 1 && (
-                <div className="flex items-center gap-1">
-                  <span className="text-muted-foreground mr-1 text-xs">
-                    Floor:
-                  </span>
-                  {Array.from({ length: floorCount }, (_, i) => i + 1).map(
-                    (f) => (
-                      <button
-                        key={f}
-                        type="button"
-                        onClick={() => onFloorPick(f)}
-                        className={`size-7 rounded-md border text-xs font-medium tabular-nums transition-colors ${
-                          floorPick === f
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'bg-background hover:bg-muted'
-                        }`}
-                      >
-                        {f}
-                      </button>
-                    ),
-                  )}
-                </div>
-              )}
-            </div>
-
-            <Button
-              disabled={
-                !pin ||
-                submitting ||
-                (floorCount !== null && floorCount > 1 && !floorPick)
-              }
-              onClick={onSubmit}
-            >
-              {submitting ? 'Scoring…' : 'Guess'}
-            </Button>
-          </div>
-        ) : (
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm tabular-nums">
-                <span className="font-semibold">
-                  {(guess.points + guess.floorBonus).toLocaleString()} pts
-                </span>
-                {guess.floorBonus > 0 && (
-                  <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                    (+{guess.floorBonus} floor)
-                  </span>
-                )}
-                <span className="text-muted-foreground">
-                  · {formatDistance(guess.distanceM)} away
-                </span>
-                {answer.buildingName && (
-                  <span className="font-medium">· {answer.buildingName}</span>
-                )}
-              </div>
-              <p className="text-muted-foreground truncate text-xs">
-                Photo: {answer.author} · {answer.license}
-                {answer.creditUrl && (
-                  <>
-                    {' · '}
-                    <a
-                      href={answer.creditUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-0.5 underline underline-offset-2"
-                    >
-                      Source
-                      <ExternalLink className="size-2.5" />
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
-
-            <Button variant="outline" onClick={onNext}>
-              {nextLabel}
-            </Button>
-          </div>
-        )}
-      </footer>
-    </div>
-  )
-}
-
-function DailySummary({
-  date,
-  rounds,
-  totalScore,
-  onReviewRound,
-  onSwitchPractice,
-}: {
-  date: string
-  rounds: Array<{
-    round: number
-    guess: GuessResult | null
-    answer: RevealAnswer | null
-  }>
-  totalScore: number
-  onReviewRound: (round: number) => void
-  onSwitchPractice: () => void
-}) {
-  const [copied, setCopied] = useState(false)
-
-  const squares = scoreSquares(
-    rounds.map((r) => (r.guess ? r.guess.points : 0)),
-  )
-
-  const handleCopy = () => {
-    const shareText = buildShareText({
-      date,
-      totalScore,
-      roundPoints: rounds.map((r) => (r.guess ? r.guess.points : 0)),
-    })
-    void navigator.clipboard.writeText(shareText).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
-  }
-
-  return (
-    <div className="flex flex-1 items-center justify-center overflow-y-auto p-4">
-      <div className="bg-card w-full max-w-md space-y-5 rounded-xl border p-6 shadow-xs">
-        <div className="space-y-1 text-center">
-          <p className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-            Daily · {date}
-          </p>
-          <p className="text-3xl font-bold tracking-tight tabular-nums">
-            {totalScore.toLocaleString()}
-            <span className="text-muted-foreground text-lg font-normal">
-              {' '}
-              / {(rounds.length * 5000).toLocaleString()}
-            </span>
-          </p>
-          <p className="text-xl tracking-widest">{squares}</p>
-        </div>
-
-        <div className="divide-y rounded-lg border">
-          {rounds.map((r) => {
-            const pts = r.guess ? r.guess.points + r.guess.floorBonus : 0
-            return (
-              <button
-                key={r.round}
-                type="button"
-                onClick={() => onReviewRound(r.round)}
-                className="hover:bg-muted/60 flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-medium">
-                    {r.round + 1}.{' '}
-                    {r.answer?.buildingName ?? `Round ${r.round + 1}`}
-                  </p>
-                  <p className="text-muted-foreground text-xs tabular-nums">
-                    {r.guess ? `${formatDistance(r.guess.distanceM)} away` : ''}
-                  </p>
-                </div>
-                <span className="shrink-0 font-semibold tabular-nums">
-                  {pts.toLocaleString()}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="flex gap-2">
-          <Button className="flex-1" onClick={handleCopy}>
-            {copied ? (
-              <Check className="size-4" />
-            ) : (
-              <Copy className="size-4" />
-            )}
-            {copied ? 'Copied' : 'Share result'}
-          </Button>
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={onSwitchPractice}
-          >
-            Play Practice
-          </Button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ClickToGuess({
-  enabled,
-  onGuess,
-}: {
-  enabled: boolean
-  onGuess: (p: LngLat) => void
-}) {
-  const { map, isLoaded } = useMap()
-  useEffect(() => {
-    if (!map || !isLoaded) return
-    const canvas = map.getCanvas()
-    canvas.style.cursor = enabled ? 'crosshair' : ''
-    if (!enabled) return
-    const handle = (e: { lngLat: { lng: number; lat: number } }) =>
-      onGuess([e.lngLat.lng, e.lngLat.lat])
-    map.on('click', handle)
-    return () => {
-      map.off('click', handle)
-    }
-  }, [map, isLoaded, enabled, onGuess])
-  return null
-}
-
-function FitRoundBounds({
-  roundKey,
-  guess,
-  answer,
-}: {
-  roundKey: string
-  guess: LngLat | null
-  answer: LngLat | null
-}) {
-  const { map, isLoaded } = useMap()
-  const lastModeRef = useRef<string>('')
-
-  useEffect(() => {
-    if (!map || !isLoaded) return
-    if (guess && answer) {
-      const modeKey = `${roundKey}:revealed`
-      if (lastModeRef.current === modeKey) return
-      lastModeRef.current = modeKey
-      const minLng = Math.min(guess[0], answer[0])
-      const maxLng = Math.max(guess[0], answer[0])
-      const minLat = Math.min(guess[1], answer[1])
-      const maxLat = Math.max(guess[1], answer[1])
-      map.fitBounds(
-        [
-          [minLng, minLat],
-          [maxLng, maxLat],
-        ],
-        { padding: 64, maxZoom: 17.5, duration: 400 },
-      )
-    } else {
-      const modeKey = `${roundKey}:guessing`
-      if (lastModeRef.current === modeKey) return
-      lastModeRef.current = modeKey
-      map.fitBounds(CAMPUS_BOUNDS, { padding: 16, duration: 0 })
-    }
-  }, [map, isLoaded, roundKey, guess, answer])
-
-  return null
-}
-
-function formatDistance(m: number) {
-  return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(2)} km`
 }

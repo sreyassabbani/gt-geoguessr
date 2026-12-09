@@ -25,7 +25,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
    - **Our own photos.** Phone stills for the MVP, then 360° panoramas (Insta360 X5, about $550, or a borrowed camera) for v1. This is the only source that covers walkways, courtyards and interiors with exact pins.
    - **Mapillary**, as a second source of still photos. Its coverage tiles show 7,692 images inside the campus boundary. 2,726 of them were taken on foot (63 sequences over 71 blocks of about 100 m), and about 1,740 of those are from 2022–2024. Only 33 are 360° (5 sequences), so it's useful for stills, not panoramas. Images are CC BY-SA: credit each one, and any edited copy (crops, blurs) must also be CC BY-SA. Note that the image search API returned 0 results everywhere today, so the counts come from the coverage tiles.
    - **Wikimedia Commons** as a seed pool. 575 geotagged files in the campus box, 96% CC BY/BY-SA, about 23% look playable (7 of 30 sampled). Expect about 100 candidates, each needing its pin checked by hand.
-   - **Player submissions** after launch: invite-only contributors first, then open to all with crowd review (see Phase 4). CC BY 4.0 grant.
+   - **Player submissions** after launch: invite-only contributors first, then open to all with crowd review ([#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3)). CC BY 4.0 grant.
    - **Not worth it:** KartaView (174 of its 191 campus images are dashcam frames along the Connector / Williams St), Panoramax (0 images), Flickr (API now needs paid Pro).
 2. **Guess map uses [mapcn](https://mapcn.dev)** (MIT, shadcn-style components on MapLibre GL). Its `Map` component, used with `blank`, has no labels at all. We draw our own exported OSM layers on it with `MapGeoJSON`: the campus outline, 289 building footprints and 1,669 walkway segments in [`data/osm/`](../data/osm/). `MapMarker` shows the pins and `MapRoute` draws the guess-to-answer line on the reveal. mapcn's default CARTO basemap has labels, so it's kept out of guess mode; an optional backdrop can come later from `campus.pmtiles` via the `styles` prop. Building names appear only on the reveal. Credit: "© OpenStreetMap contributors".
 3. **Scoring:** `points = round(5000 × exp(−max(0, d − 25) / 400))`, with `d` in metres, computed on the server. For a photo of a building, `d` is the distance to that building's OSM footprint (0 anywhere on it), so clicking the right building is always full marks.
@@ -80,13 +80,7 @@ What we do differently: it's free and stays up (no metered Google imagery), it w
 ### Phase 4: v1 (spring semester)
 - [ ] 360° panoramas: time a 30-stop trial first, then 300–500 stops (estimated 29–83 person-hours) viewed in Pannellum or Photo Sphere Viewer. Blur faces and plates, then review each panorama by hand.
 - [ ] Accounts (Convex Auth) and a daily/weekly leaderboard. Maybe dorm-vs-dorm, if launch data shows people care about leaderboards.
-- [ ] Player submissions, in two stages. Build them only if launch passes the success bar *and* the photo pool (about 490 harvested drafts plus our own shots) is actually running low. The upload pipeline (CC BY 4.0 checkbox, metadata strip, duplicate check) is in [photos.md](research/photos.md#contributor-flow-and-hosting).
-  - **Stage A: invite-only.** 5–10 trusted contributors (photo club, Technique photographers, friends). Photos are taken in the app's own camera, so each one arrives with a live GPS fix, its accuracy radius and a compass heading. A coverage map shows campus gaps as bounties to go shoot. Photo-library uploads are only a fallback with a manual pin, since iOS Safari can strip GPS from them depending on the iOS version and the picker's Location option.
-  - **Pin trust.** Auto-accept outdoor camera pins with accuracy ≤ 10 m. Check indoor, weak-fix and manual pins by hand.
-  - **Allowed places.** Outdoors and public interiors only. Block pins inside residence halls and research labs (GTRI and other export-controlled spaces). Suggest face and plate blurs. Nothing is public until a person approves it.
-  - **Stage B: open to any signed-in player.** New photos play first, unranked, in a "Fresh" practice queue, and the guesses do the reviewing. Starting rule after 20 guesses: median guess within 100 m of the pin → promote to the daily pool; guesses bunched together but far from the pin → an admin rechecks the pin; guesses scattered → retire as too vague. Tune the numbers on the first batch. Players get a Report button with reasons (wrong pin, too vague, person in shot, inappropriate) instead of up/downvotes. Each contributor gets one appeal to an admin per rejected photo.
-  - **Before Stage B.** Register a DMCA agent with the Copyright Office and add a takedown contact to the footer. Google sign-in doesn't prove someone is at GT, so if Stage B should be GT-only, verify a gatech.edu address first.
-  - **Credit.** Show "📸 by <name>" on the reveal, and tell contributors when their photo is in a daily.
+- [ ] Player submissions: invite-only camera capture first, then open with crowd review. Tracked in [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3).
 
 ### Later, only if the daily sticks
 - Orientation landmark pack pitched to FASET / Week of Welcome.
@@ -123,7 +117,7 @@ Swap halfway so both know the whole system.
 | Content treadmill (150 locations/mo) | Repeat locations after 60+ days, practice mode, Mapillary stills as filler, submissions in v1. |
 | Answers shared on Reddit/Discord | Accept it for the daily; leaderboards count only each player's first submission. |
 | Pin accuracy (Commons/Mapillary) | Every location verified by hand on the admin map before `status=verified`. |
-| Bad or unsafe player photos | Invite-only first. In-app capture, banned places (residence halls, research labs), human approval before anything is public, then the Fresh queue and Report button once it's open to all. |
+| Bad or unsafe player photos | Invite-only first, banned places (residence halls, research labs), human approval before anything is public. See [#3](https://github.com/sreyassabbani/gt-geoguessr/issues/3). |
 | Convex free-plan caps | Writes fail at the cap instead of billing. Watch the dashboard; Starter is pay-as-you-go if we outgrow it. |
 | mapcn/MapLibre under SSR | Render the map client-only. |
 
@@ -133,4 +127,3 @@ Swap halfway so both know the whole system.
 - [imagery.md](research/imagery.md): Street View pricing and terms, Mapillary/KartaView/Panoramax, 360° capture
 - [photos.md](research/photos.md): Commons inventory, Flickr/Openverse/Archives, submission pipeline, image hosting
 - [geodata.md](research/geodata.md): OSM exports, GT Facilities GIS, guess-map options, scoring, stack (written before the switch to mapcn, TanStack Start and Convex)
-- [accounts.md](research/accounts.md): sign-up status and steps, Google Maps cost safety

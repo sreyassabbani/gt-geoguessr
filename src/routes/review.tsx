@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
 import { Check, ExternalLink, SkipForward, Undo2, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Map, MapGeoJSON, MapMarker, MarkerContent } from '~/components/ui/map'
-import { GuessPin } from '~/components/game/GuessMap'
+import { Map, MapMarker, MarkerContent } from '~/components/ui/map'
+import { CampusLayers, GuessPin } from '~/components/game/GuessMap'
 import { Kbd } from '~/components/game/juice'
 import { api } from '../../convex/_generated/api'
 import type { Id } from '../../convex/_generated/dataModel'
@@ -19,6 +19,8 @@ const KEY_STORAGE = 'campus-guess-admin-key'
 /**
  * Triage harvested photos into playable rounds. Approve (A), retire (R),
  * skip (S); drag the pin to where the camera stood; 1-3 sets difficulty.
+ * Drafts are pre-graded (good / ok / junk) and listed best first; the header
+ * can approve every Good or retire every Junk in one click.
  */
 function ReviewPage() {
   const [adminKey, setAdminKey] = useState<string | null>(null)
@@ -97,6 +99,8 @@ function Queue({
   const counts = useQuery(api.review.counts, { adminKey })
   const rows = useQuery(api.review.list, { adminKey, status })
   const decide = useMutation(api.review.decide)
+  const bulkDecide = useMutation(api.review.bulkDecide)
+  const [bulkBusy, setBulkBusy] = useState(false)
 
   const [index, setIndex] = useState(0)
   const [skipped, setSkipped] = useState<Set<string>>(new Set())
@@ -130,9 +134,29 @@ function Queue({
       status: next,
       lng: pin[0],
       lat: pin[1],
-      ...(name ? { buildingName: name } : {}),
+      // An emptied field clears the name, so the photo scores against its pin.
+      buildingName: name.trim(),
       difficulty,
     })
+  }
+
+  const triageCounts = useMemo(() => {
+    const c = { good: 0, ok: 0, junk: 0 }
+    for (const r of rows ?? []) if (r.triage) c[r.triage] += 1
+    return c
+  }, [rows])
+
+  const bulk = async (triage: 'good' | 'junk', next: Status) => {
+    const n = triageCounts[triage]
+    const verb = next === 'verified' ? 'Approve' : 'Retire'
+    if (!window.confirm(`${verb} all ${n} “${triage}” drafts?`)) return
+    setBulkBusy(true)
+    try {
+      await bulkDecide({ adminKey, triage, status: next })
+      setIndex(0)
+    } finally {
+      setBulkBusy(false)
+    }
   }
 
   const undo = async () => {
@@ -191,6 +215,27 @@ function Queue({
             </button>
           ))}
         </div>
+        {status === 'draft' &&
+          (triageCounts.good > 0 || triageCounts.junk > 0) && (
+            <div className="flex items-center gap-2">
+              <button
+                disabled={bulkBusy || triageCounts.good === 0}
+                onClick={() => void bulk('good', 'verified')}
+                className="rounded-lg bg-emerald-500/90 px-3 py-1.5 text-xs font-bold text-black disabled:opacity-40"
+              >
+                Approve all Good{' '}
+                <span className="tabular-nums">{triageCounts.good}</span>
+              </button>
+              <button
+                disabled={bulkBusy || triageCounts.junk === 0}
+                onClick={() => void bulk('junk', 'retired')}
+                className="bg-destructive/80 rounded-lg px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+              >
+                Retire all Junk{' '}
+                <span className="tabular-nums">{triageCounts.junk}</span>
+              </button>
+            </div>
+          )}
         <div className="text-muted-foreground hidden items-center gap-3 text-xs md:flex">
           <span>
             <Kbd>A</Kbd> approve
@@ -223,6 +268,19 @@ function Queue({
       ) : (
         <div className="grid min-h-0 flex-1 md:grid-cols-[1.4fr_1fr]">
           <div className="bg-stage relative min-h-0">
+            {item.triage && (
+              <span
+                className={`absolute top-3 left-3 rounded-md px-2 py-0.5 text-xs font-bold uppercase ${
+                  {
+                    good: 'bg-emerald-500 text-black',
+                    ok: 'bg-amber-400 text-black',
+                    junk: 'bg-destructive text-white',
+                  }[item.triage]
+                }`}
+              >
+                {item.triage}
+              </span>
+            )}
             <img
               src={item.imageUrl}
               alt=""
@@ -239,28 +297,7 @@ function Queue({
                 zoom={17}
                 className="bg-[var(--map-bg)]"
               >
-                <MapGeoJSON
-                  id="b"
-                  data="/geo/buildings.json"
-                  fillPaint={{ 'fill-color': '#39445a', 'fill-opacity': 0.95 }}
-                  linePaint={{ 'line-color': '#55627c', 'line-width': 0.8 }}
-                />
-                <MapGeoJSON
-                  id="p"
-                  data="/geo/paths.json"
-                  fillPaint={false}
-                  linePaint={{ 'line-color': '#5b6678', 'line-width': 1.2 }}
-                />
-                <MapGeoJSON
-                  id="c"
-                  data="/geo/boundary.json"
-                  fillPaint={false}
-                  linePaint={{
-                    'line-color': '#e3b955',
-                    'line-width': 1.2,
-                    'line-opacity': 0.5,
-                  }}
-                />
+                <CampusLayers />
                 {pin && (
                   <MapMarker
                     longitude={pin[0]}

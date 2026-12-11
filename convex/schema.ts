@@ -61,6 +61,11 @@ export default defineSchema({
     author: v.string(),
     license: v.string(),
     creditUrl: v.optional(v.string()),
+    // Pre-review grade from a pass over the drafts; orders the /review
+    // queue and drives its bulk actions.
+    triage: v.optional(
+      v.union(v.literal('good'), v.literal('ok'), v.literal('junk')),
+    ),
     difficulty: v.optional(v.number()),
     status: v.union(
       v.literal('draft'),

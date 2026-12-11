@@ -13,7 +13,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Pi_mile_running_trail_(3569064674).jpg",
     "title": "Pi mile running trail (3569064674).jpg",
     "capturedYear": 2009,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:108719449",
@@ -46,7 +47,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Victory_(oozeball_game).jpg",
     "title": "Victory (oozeball game).jpg",
     "capturedYear": 2009,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:113810586",
@@ -62,14 +64,15 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Splash_(oozeball_game).jpg",
     "title": "Splash (oozeball game).jpg",
     "capturedYear": 2009,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:114791675",
     "lat": 33.771647,
     "lng": -84.394133,
     "kind": "still",
-    "buildingName": "Burge Parking Deck",
+    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706715",
     "imageKey": "57b4b03401b21862.webp",
     "source": "commons",
@@ -78,7 +81,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Tech_Tower_in_Atlanta.jpg",
     "title": "Tech Tower in Atlanta.jpg",
     "capturedYear": 2022,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:149208752",
@@ -111,7 +115,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_Archives_%26_Special_Collections.jpg",
     "title": "Georgia Institute of Technology Archives & Special Collections.jpg",
     "capturedYear": 2024,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:157906556",
@@ -144,7 +149,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_Stinger_buses_2024-09-10.jpg",
     "title": "Georgia Tech Stinger buses 2024-09-10.jpg",
     "capturedYear": 2024,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:164785179",
@@ -160,7 +166,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:John_Heisman_Statue.jpg",
     "title": "John Heisman Statue.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:164785230",
@@ -176,14 +183,15 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Homer_Rice_Statue.jpg",
     "title": "Homer Rice Statue.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:173761852",
     "lat": 33.779492,
     "lng": -84.406061,
     "kind": "still",
-    "buildingName": "Curran Street Parking Deck",
+    "buildingName": "Bud and Val Peterson Residence Hall",
     "buildingOsmId": "way/42825663",
     "imageKey": "812c073d0ddbceec.webp",
     "source": "commons",
@@ -192,7 +200,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Peterson_Hall,_Georgia_Tech,_construction_2025-03.jpg",
     "title": "Peterson Hall, Georgia Tech, construction 2025-03.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:17554494",
@@ -208,7 +217,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Dendrites_Modelling.jpg",
     "title": "Dendrites Modelling.jpg",
     "capturedYear": 2011,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177027970",
@@ -224,7 +234,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:BCM_at_Georgia_Tech_demolition_1.jpg",
     "title": "BCM at Georgia Tech demolition 1.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177027971",
@@ -240,7 +251,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:BCM_at_Georgia_Tech_demolition_2.jpg",
     "title": "BCM at Georgia Tech demolition 2.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177027972",
@@ -256,7 +268,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:BCM_at_Georgia_Tech_demolition_3.jpg",
     "title": "BCM at Georgia Tech demolition 3.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842505",
@@ -272,7 +285,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Dec_2024_2.jpg",
     "title": "Fanning Center construction, Dec 2024 2.jpg",
     "capturedYear": 2024,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842508",
@@ -288,7 +302,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Dec_2024_1.jpg",
     "title": "Fanning Center construction, Dec 2024 1.jpg",
     "capturedYear": 2024,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842509",
@@ -304,7 +319,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Aug_2024.jpg",
     "title": "Fanning Center construction, Aug 2024.jpg",
     "capturedYear": 2024,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842511",
@@ -320,7 +336,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Peterson_Hall,_Georgia_Tech,_construction_2025-02.jpg",
     "title": "Peterson Hall, Georgia Tech, construction 2025-02.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842512",
@@ -336,7 +353,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Aug_2025_1.jpg",
     "title": "Fanning Center construction, Aug 2025 1.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842513",
@@ -352,7 +370,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Feb_2025.jpg",
     "title": "Fanning Center construction, Feb 2025.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:177842516",
@@ -366,14 +385,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction,_Aug_2025_2.jpg",
     "title": "Fanning Center construction, Aug 2025 2.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:178468248",
     "lat": 33.781542,
     "lng": -84.394911,
     "kind": "still",
-    "buildingName": "Tenth and Home",
     "buildingOsmId": "way/42726877",
     "imageKey": "4bec191de5e6dd59.webp",
     "source": "commons",
@@ -382,7 +401,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_Police_Ford_SUV_1265.jpg",
     "title": "Georgia Tech Police Ford SUV 1265.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:178597976",
@@ -398,14 +418,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_Police_John_Deere_1592.jpg",
     "title": "Georgia Tech Police John Deere 1592.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:178597977",
     "lat": 33.773131,
     "lng": -84.395392,
     "kind": "still",
-    "buildingName": "OMED (Chapin Building)",
     "buildingOsmId": "way/42830641",
     "imageKey": "28b9aa519511e044.webp",
     "source": "commons",
@@ -414,14 +434,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_tractor_street_vacuum.jpg",
     "title": "Georgia Tech tractor street vacuum.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:178597979",
     "lat": 33.771056,
     "lng": -84.391161,
     "kind": "still",
-    "buildingName": "North Avenue Apartments North",
     "buildingOsmId": "relation/4041025",
     "imageKey": "3e68340d2ec80cd8.webp",
     "source": "commons",
@@ -430,7 +450,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_OIT_Club_Car.jpg",
     "title": "Georgia Tech OIT Club Car.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:178914759",
@@ -446,7 +467,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Woodruff_Hall_bike_racks,_Georgia_Tech_2025.jpg",
     "title": "Woodruff Hall bike racks, Georgia Tech 2025.jpg",
     "capturedYear": 2025,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:179663047",
@@ -479,7 +501,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_01.jpg",
     "title": "GT Flock Raven 01.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:185823645",
@@ -495,7 +518,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_02.jpg",
     "title": "GT Flock Raven 02.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:185823646",
@@ -511,7 +535,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_03.jpg",
     "title": "GT Flock Raven 03.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:185823651",
@@ -527,7 +552,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_05.jpg",
     "title": "GT Flock Raven 05.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:185823653",
@@ -543,7 +569,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_04.jpg",
     "title": "GT Flock Raven 04.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:185823654",
@@ -559,7 +586,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_06.jpg",
     "title": "GT Flock Raven 06.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:185823657",
@@ -575,7 +603,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_07.jpg",
     "title": "GT Flock Raven 07.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:185823658",
@@ -591,7 +620,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:GT_Flock_Raven_08.jpg",
     "title": "GT Flock Raven 08.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:18704923",
@@ -607,14 +637,15 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Caldwell_Cat.JPEG",
     "title": "Caldwell Cat.JPEG",
     "capturedYear": 2011,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:196752106",
     "lat": 33.7796472,
     "lng": -84.4061861,
     "kind": "still",
-    "buildingName": "Woodruff Residence Hall North",
+    "buildingName": "Bud and Val Peterson Residence Hall",
     "buildingOsmId": "way/178717766",
     "imageKey": "830daf47b1bf290c.webp",
     "source": "commons",
@@ -623,7 +654,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Peterson_Hall,_Georgia_Tech,_construction_2026-05.jpg",
     "title": "Peterson Hall, Georgia Tech, construction 2026-05.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:203483272",
@@ -647,7 +679,7 @@
     "lat": 33.780067,
     "lng": -84.406478,
     "kind": "still",
-    "buildingName": "Eighth Street Apartments",
+    "buildingName": "Bud and Val Peterson Residence Hall",
     "buildingOsmId": "way/42822023",
     "imageKey": "4092c26c5dbbcb36.webp",
     "source": "commons",
@@ -656,7 +688,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Peterson_Hall,_Georgia_Tech,_2026-11-22_courtyard.jpg",
     "title": "Peterson Hall, Georgia Tech, 2026-11-22 courtyard.jpg",
     "capturedYear": 2026,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:203483275",
@@ -714,7 +747,6 @@
     "lat": 33.7725,
     "lng": -84.394444,
     "kind": "still",
-    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706709",
     "imageKey": "20a98ebcd43f2836.webp",
     "source": "commons",
@@ -723,14 +755,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Diverge.jpg",
     "title": "Diverge.jpg",
     "capturedYear": 2011,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:21636933",
     "lat": 33.7725,
     "lng": -84.394444,
     "kind": "still",
-    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706709",
     "imageKey": "c3c46417cd26f631.webp",
     "source": "commons",
@@ -739,14 +771,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fountain_@_Tech.JPG",
     "title": "Fountain @ Tech.JPG",
     "capturedYear": 2011,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:21636937",
     "lat": 33.7725,
     "lng": -84.394444,
     "kind": "still",
-    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706709",
     "imageKey": "d4e062f35260edb3.webp",
     "source": "commons",
@@ -755,7 +787,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fountain_@_Kessler.JPG",
     "title": "Fountain @ Kessler.JPG",
     "capturedYear": 2012,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:23182823",
@@ -771,7 +804,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Wikipedians_in_Atlanta,_December_2012.JPG",
     "title": "Wikipedians in Atlanta, December 2012.JPG",
     "capturedYear": 2012,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:2797958",
@@ -804,7 +838,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:APP_cleavage_mechanism.jpg",
     "title": "APP cleavage mechanism.jpg",
     "capturedYear": 2013,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:3265980",
@@ -820,14 +855,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Binary_Bridge.jpg",
     "title": "Binary Bridge.jpg",
     "capturedYear": 2007,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:34985086",
     "lat": 33.78130556,
     "lng": -84.4035,
     "kind": "still",
-    "buildingName": "Georgia Tech Police",
     "buildingOsmId": "way/751387123",
     "imageKey": "4cd0cd2cd0aa9f97.webp",
     "source": "commons",
@@ -836,7 +871,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:CATEA_front_hemphill_tenth.png",
     "title": "CATEA front hemphill tenth.png",
     "capturedYear": 2008,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:44510391",
@@ -852,7 +888,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Atlanta_Panorama_(5173878861).jpg",
     "title": "Atlanta Panorama (5173878861).jpg",
     "capturedYear": 2010,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:50258193",
@@ -876,7 +913,7 @@
     "lat": 33.77174981,
     "lng": -84.39540762,
     "kind": "still",
-    "buildingName": "Swann Building",
+    "buildingName": "Guggenheim Aeronautics Building",
     "buildingOsmId": "way/42830610",
     "imageKey": "8487e4bc30fdcc69.webp",
     "source": "commons",
@@ -885,7 +922,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Guggenheim_Building,_Georgia_Tech,_Atlanta,_Southeast_view_20160717_1.jpg",
     "title": "Guggenheim Building, Georgia Tech, Atlanta, Southeast view 20160717 1.jpg",
     "capturedYear": 2016,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:50258358",
@@ -909,7 +947,7 @@
     "lat": 33.77188431,
     "lng": -84.39550482,
     "kind": "still",
-    "buildingName": "Swann Building",
+    "buildingName": "Guggenheim Aeronautics Building",
     "buildingOsmId": "way/42830610",
     "imageKey": "81dda4218571f20e.webp",
     "source": "commons",
@@ -918,7 +956,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Coca-Cola_Tower_and_Guggenheim_Building,_Atlanta,_Northeast_view_20160717_1.jpg",
     "title": "Coca-Cola Tower and Guggenheim Building, Atlanta, Northeast view 20160717 1.jpg",
     "capturedYear": 2016,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:50259548",
@@ -951,7 +990,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Coon_Building,_Georgia_Tech,_Atlanta_20160717_1.jpg",
     "title": "Coon Building, Georgia Tech, Atlanta 20160717 1.jpg",
     "capturedYear": 2016,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:51351",
@@ -966,14 +1006,14 @@
     "license": "Public domain",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:2005_29_Jan_-_Atlanta_Ice_Storm_-_75-85_North_From_North_Ave_Bridge.jpg",
     "title": "2005 29 Jan - Atlanta Ice Storm - 75-85 North From North Ave Bridge.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:52900673",
     "lat": 33.774714,
     "lng": -84.392076,
     "kind": "still",
-    "buildingName": "Westminster Christian Fellowship (WCF)",
     "buildingOsmId": "way/42706800",
     "imageKey": "a91f1acec27cd3ee.webp",
     "source": "commons",
@@ -981,14 +1021,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Baptist_Collegiate_Ministries_at_Georgia_Tech_-_panoramio.jpg",
     "title": "Baptist Collegiate Ministries at Georgia Tech - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900676",
     "lat": 33.774992,
     "lng": -84.392066,
     "kind": "still",
-    "buildingName": "Hayes and Gray Houses",
     "buildingOsmId": "way/42706775",
     "imageKey": "68713e3e4f8622fe.webp",
     "source": "commons",
@@ -996,14 +1036,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio.jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900679",
     "lat": 33.773913,
     "lng": -84.391772,
     "kind": "still",
-    "buildingName": "Field Residence Hall",
     "buildingOsmId": "way/42706769",
     "imageKey": "3d9115c19ca268af.webp",
     "source": "commons",
@@ -1011,7 +1051,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter.jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900683",
@@ -1026,7 +1067,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Westminster_Christian_Fellowship_-_panoramio.jpg",
     "title": "Westminster Christian Fellowship - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900689",
@@ -1041,14 +1083,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Tunnel_under_the_freeway_-_panoramio.jpg",
     "title": "Tunnel under the freeway - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900692",
     "lat": 33.774784,
     "lng": -84.392062,
     "kind": "still",
-    "buildingName": "Hayes and Gray Houses",
     "buildingOsmId": "way/42706775",
     "imageKey": "cfff2f4408b66f51.webp",
     "source": "commons",
@@ -1056,14 +1098,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Baptist_Collegiate_Ministries_at_Georgia_Tech_-_panoramio_-_Idawriter.jpg",
     "title": "Baptist Collegiate Ministries at Georgia Tech - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900695",
     "lat": 33.77506,
     "lng": -84.392037,
     "kind": "still",
-    "buildingName": "Hayes and Gray Houses",
+    "buildingName": "Fourth Street Apartments",
     "buildingOsmId": "way/42706775",
     "imageKey": "a87a7b8e340372c8.webp",
     "source": "commons",
@@ -1071,14 +1114,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Fourth_Street_Apartments_-_panoramio.jpg",
     "title": "Fourth Street Apartments - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900698",
     "lat": 33.773964,
     "lng": -84.391643,
     "kind": "still",
-    "buildingName": "Field Residence Hall",
     "buildingOsmId": "way/42706769",
     "imageKey": "9d2a1bc91f1d95a2.webp",
     "source": "commons",
@@ -1086,14 +1129,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(1).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (1).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900702",
     "lat": 33.774372,
     "lng": -84.392003,
     "kind": "still",
-    "buildingName": "Westminster Christian Fellowship (WCF)",
+    "buildingName": "Matheson Residence Hall",
     "buildingOsmId": "way/42706800",
     "imageKey": "eeea99e5f6a245ab.webp",
     "source": "commons",
@@ -1101,7 +1145,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Matheson_Hall_-_panoramio.jpg",
     "title": "Matheson Hall - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900726",
@@ -1116,14 +1161,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Chi_Psi_house_(on_Rivalry_weekend)_-_panoramio.jpg",
     "title": "Chi Psi house (on Rivalry weekend) - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900735",
     "lat": 33.775268,
     "lng": -84.39207,
     "kind": "still",
-    "buildingName": "Fourth Street Apartments",
+    "buildingName": "Sigma Chi",
     "buildingOsmId": "relation/3249305",
     "imageKey": "b7923f083a202fb5.webp",
     "source": "commons",
@@ -1131,14 +1177,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Sigma_Chi_-_panoramio.jpg",
     "title": "Sigma Chi - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900739",
     "lat": 33.775455,
     "lng": -84.392467,
     "kind": "still",
-    "buildingName": "Alpha Delta Chi",
+    "buildingName": "Sigma Chi",
     "buildingOsmId": "way/42706814",
     "imageKey": "6ac273a389c735bb.webp",
     "source": "commons",
@@ -1146,7 +1193,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Sigma_Chi_House_-_panoramio.jpg",
     "title": "Sigma Chi House - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900745",
@@ -1177,14 +1225,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Chi_Psi_(on_Rivalry_weekend)_-_panoramio.jpg",
     "title": "Chi Psi (on Rivalry weekend) - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900757",
     "lat": 33.775569,
     "lng": -84.392574,
     "kind": "still",
-    "buildingName": "Alpha Delta Chi",
+    "buildingName": "Delta Sigma Phi",
     "buildingOsmId": "way/42706814",
     "imageKey": "53885015ac4e79d9.webp",
     "source": "commons",
@@ -1192,14 +1241,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Delta_Sigma_Phi_-_panoramio_-_Idawriter.jpg",
     "title": "Delta Sigma Phi - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900760",
     "lat": 33.775774,
     "lng": -84.392952,
     "kind": "still",
-    "buildingName": "Catholic Center",
+    "buildingName": "Phi Kappa Tau",
     "buildingOsmId": "way/42706813",
     "imageKey": "2ef49d662a9da89d.webp",
     "source": "commons",
@@ -1207,7 +1257,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Phi_Kappa_Tau_-_panoramio.jpg",
     "title": "Phi Kappa Tau - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900764",
@@ -1222,7 +1273,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Catholic_Center_at_Georgia_Tech_-_panoramio.jpg",
     "title": "Catholic Center at Georgia Tech - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900780",
@@ -1237,14 +1289,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Wesley_Foundation_at_Georgia_Tech_-_panoramio.jpg",
     "title": "Wesley Foundation at Georgia Tech - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900810",
     "lat": 33.775941,
     "lng": -84.393872,
     "kind": "still",
-    "buildingName": "Peters Parking Deck",
+    "buildingName": "Alpha Tau Omega",
     "buildingOsmId": "way/42706659",
     "imageKey": "4f57389f0adf4d88.webp",
     "source": "commons",
@@ -1252,14 +1305,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Alpha_Tau_Omega_-_panoramio.jpg",
     "title": "Alpha Tau Omega - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900815",
     "lat": 33.775812,
     "lng": -84.394301,
     "kind": "still",
-    "buildingName": "Beta Theta Pi",
     "buildingOsmId": "way/42706636",
     "imageKey": "f98674776eb1dfd7.webp",
     "source": "commons",
@@ -1267,14 +1320,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(2).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (2).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900819",
     "lat": 33.77575,
     "lng": -84.393309,
     "kind": "still",
-    "buildingName": "Peters Parking Deck",
     "buildingOsmId": "way/42706659",
     "imageKey": "5e21230404a9872c.webp",
     "source": "commons",
@@ -1282,14 +1335,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_-_panoramio.jpg",
     "title": "Georgia Institute of Technology - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900824",
     "lat": 33.775513,
     "lng": -84.395181,
     "kind": "still",
-    "buildingName": "Rich Computer Center",
+    "buildingName": "Architecture East",
     "buildingOsmId": "relation/4578449",
     "imageKey": "71a968634c59ca09.webp",
     "source": "commons",
@@ -1297,14 +1351,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Architecture_Building_-_panoramio.jpg",
     "title": "Architecture Building - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900827",
     "lat": 33.775763,
     "lng": -84.396045,
     "kind": "still",
-    "buildingName": "Architecture West",
     "buildingOsmId": "way/179220688",
     "imageKey": "8fdc107755b5b7d4.webp",
     "source": "commons",
@@ -1312,7 +1366,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_-_panoramio_-_Idawriter.jpg",
     "title": "Georgia Institute of Technology - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900831",
@@ -1327,7 +1382,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Architecture_Building_-_panoramio_-_Idawriter.jpg",
     "title": "Architecture Building - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900835",
@@ -1342,7 +1398,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Beta_Theta_Phi_-_panoramio.jpg",
     "title": "Beta Theta Phi - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900840",
@@ -1357,14 +1414,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Sigma_Alpha_Epsilon_-_panoramio.jpg",
     "title": "Sigma Alpha Epsilon - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900853",
     "lat": 33.775794,
     "lng": -84.396147,
     "kind": "still",
-    "buildingName": "Architecture Building",
+    "buildingName": "Architecture West",
     "buildingOsmId": "way/42725962",
     "imageKey": "1df4f33d7478e7d9.webp",
     "source": "commons",
@@ -1380,7 +1438,7 @@
     "lat": 33.775351,
     "lng": -84.395514,
     "kind": "still",
-    "buildingName": "Rich Computer Center",
+    "buildingName": "Architecture East",
     "buildingOsmId": "relation/4578449",
     "imageKey": "dfab0583deb7aefb.webp",
     "source": "commons",
@@ -1388,14 +1446,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Architecture_Building_-_panoramio_-_Idawriter_(2).jpg",
     "title": "Architecture Building - panoramio - Idawriter (2).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900863",
     "lat": 33.775701,
     "lng": -84.396533,
     "kind": "still",
-    "buildingName": "Van Leer Building (Electrical and Computer Engineering)",
     "buildingOsmId": "way/42706132",
     "imageKey": "29df3185efb66368.webp",
     "source": "commons",
@@ -1403,7 +1461,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_-_panoramio_-_Idawriter_(1).jpg",
     "title": "Georgia Institute of Technology - panoramio - Idawriter (1).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900867",
@@ -1426,7 +1485,6 @@
     "lat": 33.775134,
     "lng": -84.397649,
     "kind": "still",
-    "buildingName": "Van Leer Building (Electrical and Computer Engineering)",
     "buildingOsmId": "way/42706132",
     "imageKey": "24eebf4def30ac5a.webp",
     "source": "commons",
@@ -1434,7 +1492,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(3).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (3).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900882",
@@ -1457,7 +1516,6 @@
     "lat": 33.775018,
     "lng": -84.398158,
     "kind": "still",
-    "buildingName": "Bunger-Henry Building",
     "buildingOsmId": "way/43332735",
     "imageKey": "6144fe518b9254b9.webp",
     "source": "commons",
@@ -1465,14 +1523,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Campus_under_Construction_-_panoramio.jpg",
     "title": "Campus under Construction - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900892",
     "lat": 33.775273,
     "lng": -84.397337,
     "kind": "still",
-    "buildingName": "Van Leer Building (Electrical and Computer Engineering)",
+    "buildingName": "Bunger-Henry Building",
     "buildingOsmId": "way/42706132",
     "imageKey": "5d2e19b79957055b.webp",
     "source": "commons",
@@ -1480,14 +1539,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Bunger-Henry_Building_-_panoramio.jpg",
     "title": "Bunger-Henry Building - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900918",
     "lat": 33.774238,
     "lng": -84.398067,
     "kind": "still",
-    "buildingName": "Wenn Student Center",
     "buildingOsmId": "relation/3178621",
     "imageKey": "735eeaf1f866e83b.webp",
     "source": "commons",
@@ -1495,14 +1554,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_-_panoramio_-_Idawriter_(2).jpg",
     "title": "Georgia Institute of Technology - panoramio - Idawriter (2).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900926",
     "lat": 33.774077,
     "lng": -84.398078,
     "kind": "still",
-    "buildingName": "Wenn Student Center",
     "buildingOsmId": "relation/3178621",
     "imageKey": "d606d6511d3a0295.webp",
     "source": "commons",
@@ -1510,7 +1569,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(4).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (4).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900931",
@@ -1525,7 +1585,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(5).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (5).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900936",
@@ -1540,7 +1601,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Penny_and_Roe_Stamps_Student_Center_Commons_-_panoramio.jpg",
     "title": "Penny and Roe Stamps Student Center Commons - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900941",
@@ -1555,14 +1617,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_Centennial_Time_Capsule_-_panoramio.jpg",
     "title": "Georgia Tech Centennial Time Capsule - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900952",
     "lat": 33.773261,
     "lng": -84.395473,
     "kind": "still",
-    "buildingName": "OMED (Chapin Building)",
     "buildingOsmId": "way/42830641",
     "imageKey": "2a6107f3b7b778fd.webp",
     "source": "commons",
@@ -1570,7 +1632,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(6).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (6).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900957",
@@ -1585,7 +1648,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech_Student_Center_and_Post_office_-_panoramio.jpg",
     "title": "Georgia Tech Student Center and Post office - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900964",
@@ -1608,7 +1672,6 @@
     "lat": 33.773083,
     "lng": -84.39613,
     "kind": "still",
-    "buildingName": "Coon Building (Psychology)",
     "buildingOsmId": "way/42831047",
     "imageKey": "57269e0a027c8f0f.webp",
     "source": "commons",
@@ -1616,14 +1679,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(7).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (7).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52900974",
     "lat": 33.773217,
     "lng": -84.396989,
     "kind": "still",
-    "buildingName": "Weber Space Science & Technology Building",
     "buildingOsmId": "relation/3178627",
     "imageKey": "879fb17bfab7c4a6.webp",
     "source": "commons",
@@ -1631,14 +1694,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(8).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (8).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52900978",
     "lat": 33.773984,
     "lng": -84.396855,
     "kind": "still",
-    "buildingName": "Skiles Classroom Building",
     "buildingOsmId": "relation/302115",
     "imageKey": "848b732e355bc2ff.webp",
     "source": "commons",
@@ -1646,7 +1709,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_-_panoramio_-_Idawriter_(3).jpg",
     "title": "Georgia Institute of Technology - panoramio - Idawriter (3).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902170",
@@ -1677,14 +1741,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_Historical_District_-_panoramio.jpg",
     "title": "Georgia Institute of Technology Historical District - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902337",
     "lat": 33.772753,
     "lng": -84.394816,
     "kind": "still",
-    "buildingName": "French Building",
     "buildingOsmId": "way/42706702",
     "imageKey": "a0e6e6c66cf51bc1.webp",
     "source": "commons",
@@ -1692,14 +1756,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(10).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (10).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902341",
     "lat": 33.772758,
     "lng": -84.394607,
     "kind": "still",
-    "buildingName": "French Building",
     "buildingOsmId": "way/42706702",
     "imageKey": "42062d935c551be1.webp",
     "source": "commons",
@@ -1707,14 +1771,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(11).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (11).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52902346",
     "lat": 33.772715,
     "lng": -84.394113,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "c7e6751767b53e53.webp",
     "source": "commons",
@@ -1722,7 +1786,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(12).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (12).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902358",
@@ -1737,14 +1802,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Institute_of_Technology_Historical_District_-_panoramio_-_Idawriter.jpg",
     "title": "Georgia Institute of Technology Historical District - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902361",
     "lat": 33.772744,
     "lng": -84.394677,
     "kind": "still",
-    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706709",
     "imageKey": "645b2edc1a61e996.webp",
     "source": "commons",
@@ -1752,14 +1817,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Junior%27s_Grill_-_panoramio.jpg",
     "title": "Junior's Grill - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902363",
     "lat": 33.772753,
     "lng": -84.394277,
     "kind": "still",
-    "buildingName": "French Building",
     "buildingOsmId": "way/42706702",
     "imageKey": "8b8e7d8849d1b20d.webp",
     "source": "commons",
@@ -1767,14 +1832,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(13).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (13).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902366",
     "lat": 33.772486,
     "lng": -84.393663,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "63b6dfe4d6d810e7.webp",
     "source": "commons",
@@ -1782,14 +1847,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Grant_Field_Panorama_-_panoramio.jpg",
     "title": "Grant Field Panorama - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902377",
     "lat": 33.772338,
     "lng": -84.393293,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "d606b7315a78c5ab.webp",
     "source": "commons",
@@ -1797,14 +1862,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium_-_panoramio.jpg",
     "title": "Bobby Dodd Stadium - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902380",
     "lat": 33.772664,
     "lng": -84.393405,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "0a7b9f80608d68d9.webp",
     "source": "commons",
@@ -1812,14 +1877,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium_-_panoramio_-_Idawriter.jpg",
     "title": "Bobby Dodd Stadium - panoramio - Idawriter.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902383",
     "lat": 33.772374,
     "lng": -84.393486,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "7353d03e25988a2b.webp",
     "source": "commons",
@@ -1827,14 +1892,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium_-_panoramio_-_Idawriter_(1).jpg",
     "title": "Bobby Dodd Stadium - panoramio - Idawriter (1).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902387",
     "lat": 33.773297,
     "lng": -84.393754,
     "kind": "still",
-    "buildingName": "Emerson Building",
     "buildingOsmId": "way/42706121",
     "imageKey": "406e209382c5c953.webp",
     "source": "commons",
@@ -1842,14 +1907,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium_-_panoramio_-_Idawriter_(2).jpg",
     "title": "Bobby Dodd Stadium - panoramio - Idawriter (2).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52902401",
     "lat": 33.773959,
     "lng": -84.390855,
     "kind": "still",
-    "buildingName": "Hanson Residence Hall",
     "buildingOsmId": "way/42706772",
     "imageKey": "3ea585433e0a10c2.webp",
     "source": "commons",
@@ -1857,14 +1922,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(14).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (14).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902408",
     "lat": 33.773583,
     "lng": -84.39362,
     "kind": "still",
-    "buildingName": "Daniel Laboratory",
     "buildingOsmId": "way/179212361",
     "imageKey": "0b073c1c6c62c317.webp",
     "source": "commons",
@@ -1872,14 +1937,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(15).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (15).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902414",
     "lat": 33.773449,
     "lng": -84.393711,
     "kind": "still",
-    "buildingName": "Daniel Laboratory",
     "buildingOsmId": "way/179212361",
     "imageKey": "121687d8c8680634.webp",
     "source": "commons",
@@ -1887,14 +1952,14 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_-_Idawriter_(16).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio - Idawriter (16).jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52902445",
     "lat": 33.773779,
     "lng": -84.390779,
     "kind": "still",
-    "buildingName": "Towers Residence Hall",
     "buildingOsmId": "way/42706762",
     "imageKey": "f1f95aab1d232600.webp",
     "source": "commons",
@@ -1902,14 +1967,15 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Varsity_across_I-75_-_panoramio.jpg",
     "title": "The Varsity across I-75 - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:52902516",
     "lat": 33.773877,
     "lng": -84.390932,
     "kind": "still",
-    "buildingName": "Towers Residence Hall",
+    "buildingName": "Hanson Residence Hall",
     "buildingOsmId": "way/42706762",
     "imageKey": "87826d754ee9c065.webp",
     "source": "commons",
@@ -1917,7 +1983,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Hanson_Hall_and_Hopkins_Hall_-_panoramio.jpg",
     "title": "Hanson Hall and Hopkins Hall - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:52902525",
@@ -1932,7 +1999,8 @@
     "license": "CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Pedestrian_Tunnel_under_I-75_-_panoramio.jpg",
     "title": "Pedestrian Tunnel under I-75 - panoramio.jpg",
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:55055796",
@@ -1948,7 +2016,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Internship_-_panoramio.jpg",
     "title": "The Internship - panoramio.jpg",
     "capturedYear": 2012,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:56924097",
@@ -1964,14 +2033,15 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Crum_%26_Forster_Building_in_2017_3.jpg",
     "title": "Crum & Forster Building in 2017 3.jpg",
     "capturedYear": 2017,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:56924098",
     "lat": 33.775555,
     "lng": -84.388998,
     "kind": "still",
-    "buildingName": "Economic Development Building",
+    "buildingName": "Crum and Forster Building",
     "buildingOsmId": "way/42706863",
     "imageKey": "4533317be5b58cfa.webp",
     "source": "commons",
@@ -1980,14 +2050,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Crum_%26_Forster_Building_in_2017_2.jpg",
     "title": "Crum & Forster Building in 2017 2.jpg",
     "capturedYear": 2017,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:59073079",
     "lat": 33.77477264,
     "lng": -84.3989563,
     "kind": "still",
-    "buildingName": "Ferst Center for the Arts",
     "buildingOsmId": "way/43332730",
     "imageKey": "d42b9cbf097f1d62.webp",
     "source": "commons",
@@ -1996,7 +2066,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Georgia_Tech,_Atlanta,_GA,_USA_-_panoramio_(1).jpg",
     "title": "Georgia Tech, Atlanta, GA, USA - panoramio (1).jpg",
     "capturedYear": 2015,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "commons:5935420",
@@ -2012,7 +2083,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:AT%26T_Midtown_1.jpg",
     "title": "AT&T Midtown 1.jpg",
     "capturedYear": 2007,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:5935434",
@@ -2028,14 +2100,14 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:AT%26T_Midtown_2.jpg",
     "title": "AT&T Midtown 2.jpg",
     "capturedYear": 2008,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:64760752",
     "lat": 33.776541,
     "lng": -84.398716,
     "kind": "still",
-    "buildingName": "Mason Building (Civil and Environmental Engineering)",
     "buildingOsmId": "way/179223077",
     "imageKey": "7a14157d9bc51ccc.webp",
     "source": "commons",
@@ -2044,7 +2116,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Kessler_Campanile,_Georgia_Tech.jpg",
     "title": "Kessler Campanile, Georgia Tech.jpg",
     "capturedYear": 2017,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "commons:67817665",
@@ -2060,7 +2133,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Ramblingphoto.jpg",
     "title": "Ramblingphoto.jpg",
     "capturedYear": 2018,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:68250293",
@@ -2076,7 +2150,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:When_I_Was_Alive_Book_Cover.jpg",
     "title": "When I Was Alive Book Cover.jpg",
     "capturedYear": 2018,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:71355426",
@@ -2092,7 +2167,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Jelly_Glow_(46345668).jpeg",
     "title": "Jelly Glow (46345668).jpeg",
     "capturedYear": 2012,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:74073677",
@@ -2108,7 +2184,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Agrocybe_sororia.jpg",
     "title": "Agrocybe sororia.jpg",
     "capturedYear": 2018,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "commons:82901714",
@@ -2158,7 +2235,8 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Flexcar_(1339185344).jpg",
     "title": "Flexcar (1339185344).jpg",
     "capturedYear": 2007,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1017617136308861",
@@ -2175,7 +2253,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1017617136308861",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1035677363630042",
@@ -2190,7 +2269,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1035677363630042",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1038839070132508",
@@ -2205,7 +2285,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1038839070132508",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1041481177686022",
@@ -2220,7 +2301,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1041481177686022",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1041986144211711",
@@ -2235,7 +2317,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1041986144211711",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1043525140660189",
@@ -2252,7 +2335,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1043525140660189",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1044771864321916",
@@ -2267,7 +2351,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1044771864321916",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1047559338984938",
@@ -2282,7 +2367,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1047559338984938",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1071357023894367",
@@ -2297,7 +2383,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1071357023894367",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1100788067100103",
@@ -2312,7 +2399,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1100788067100103",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1106484743189298",
@@ -2327,7 +2415,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1106484743189298",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1108212313022982",
@@ -2342,7 +2431,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1108212313022982",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1109372836217817",
@@ -2357,7 +2447,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1109372836217817",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1111824189294048",
@@ -2372,7 +2463,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1111824189294048",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1117965528804943",
@@ -2387,7 +2479,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1117965528804943",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1120185102136114",
@@ -2402,7 +2495,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1120185102136114",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1125296905052724",
@@ -2419,7 +2513,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1125296905052724",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:112716184912477",
@@ -2436,7 +2531,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=112716184912477",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:113016788095741",
@@ -2453,7 +2549,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=113016788095741",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1134037977108487",
@@ -2468,7 +2565,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1134037977108487",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1144037649357483",
@@ -2483,7 +2581,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1144037649357483",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1145860052549656",
@@ -2498,7 +2597,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1145860052549656",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1145934016499859",
@@ -2515,7 +2615,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1145934016499859",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:114768438038016",
@@ -2530,7 +2631,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=114768438038016",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1148423632340195",
@@ -2545,7 +2647,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1148423632340195",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1149049999531095",
@@ -2560,7 +2663,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1149049999531095",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1154157378330141",
@@ -2575,7 +2679,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1154157378330141",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1154231398371241",
@@ -2592,7 +2697,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1154231398371241",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1159052644566886",
@@ -2607,7 +2713,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1159052644566886",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1165163024213364",
@@ -2624,7 +2731,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1165163024213364",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:116863181151822",
@@ -2639,7 +2747,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=116863181151822",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1171572266624037",
@@ -2656,7 +2765,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1171572266624037",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1173436356425121",
@@ -2673,7 +2783,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1173436356425121",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1174922876266814",
@@ -2688,7 +2799,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1174922876266814",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1179311369286833",
@@ -2705,7 +2817,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1179311369286833",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1182263455535421",
@@ -2720,7 +2833,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1182263455535421",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1183860658876679",
@@ -2737,7 +2851,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1183860658876679",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1205345019916512",
@@ -2754,7 +2869,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1205345019916512",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1215914439548453",
@@ -2771,7 +2887,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1215914439548453",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1221535172035253",
@@ -2786,7 +2903,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1221535172035253",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1226384351140733",
@@ -2801,7 +2919,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1226384351140733",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1228004680988905",
@@ -2816,7 +2935,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1228004680988905",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1229875074531123",
@@ -2833,7 +2953,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1229875074531123",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1236578263574958",
@@ -2848,7 +2969,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1236578263574958",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1239844410135642",
@@ -2856,7 +2978,6 @@
     "lng": -84.394256252787,
     "heading": 83.999078898339,
     "kind": "still",
-    "buildingName": "Hall Building",
     "buildingOsmId": "way/42706679",
     "imageKey": "70329ab39963bb8b.webp",
     "source": "mapillary",
@@ -2865,7 +2986,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1239844410135642",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:124124437065457",
@@ -2880,7 +3002,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=124124437065457",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:124517817030042",
@@ -2895,7 +3018,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=124517817030042",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:124843236286675",
@@ -2903,7 +3027,6 @@
     "lng": -84.394243445966,
     "heading": 357.36768049156,
     "kind": "still",
-    "buildingName": "Hall Building",
     "buildingOsmId": "way/42706679",
     "imageKey": "4debfda16c50aaf6.webp",
     "source": "mapillary",
@@ -2912,7 +3035,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=124843236286675",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1252036479501050",
@@ -2927,7 +3051,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1252036479501050",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1255248405274026",
@@ -2944,7 +3069,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1255248405274026",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1266027970867799",
@@ -2961,7 +3087,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1266027970867799",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1269014824542589",
@@ -2976,7 +3103,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1269014824542589",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1270379713364476",
@@ -2991,7 +3119,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1270379713364476",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1272597333507775",
@@ -3006,7 +3135,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1272597333507775",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1277704209641010",
@@ -3021,7 +3151,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1277704209641010",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:128585409233246",
@@ -3036,7 +3167,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=128585409233246",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1295869887909114",
@@ -3053,7 +3185,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1295869887909114",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:130967189683105",
@@ -3070,7 +3203,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=130967189683105",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:132281445522219",
@@ -3085,7 +3219,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=132281445522219",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1329293520786957",
@@ -3100,7 +3235,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1329293520786957",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:134330538680442",
@@ -3115,7 +3251,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=134330538680442",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:134343102731929",
@@ -3132,7 +3269,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=134343102731929",
     "capturedYear": 2021,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:137020341746304",
@@ -3147,7 +3285,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=137020341746304",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1372355653143582",
@@ -3162,7 +3301,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1372355653143582",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:137580482084982",
@@ -3177,7 +3317,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=137580482084982",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1380062972352891",
@@ -3192,7 +3333,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1380062972352891",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:139522218158735",
@@ -3207,7 +3349,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=139522218158735",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:140057238736463",
@@ -3224,7 +3367,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=140057238736463",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1401795326855592",
@@ -3241,7 +3385,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1401795326855592",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:141033168006831",
@@ -3256,7 +3401,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=141033168006831",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1421725641538704",
@@ -3271,7 +3417,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1421725641538704",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:142875717846104",
@@ -3286,7 +3433,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=142875717846104",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1436397126722004",
@@ -3301,7 +3449,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1436397126722004",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:144016311072718",
@@ -3318,7 +3467,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=144016311072718",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1447932755697039",
@@ -3333,7 +3483,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1447932755697039",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:145620110857927",
@@ -3348,7 +3499,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=145620110857927",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:146003167483262",
@@ -3365,7 +3517,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=146003167483262",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1463610710768711",
@@ -3373,7 +3526,6 @@
     "lng": -84.394450939667,
     "heading": 92.213086191068,
     "kind": "still",
-    "buildingName": "Hall Building",
     "buildingOsmId": "way/42706679",
     "imageKey": "4e4210b1ae6be8b6.webp",
     "source": "mapillary",
@@ -3382,7 +3534,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1463610710768711",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:146827074070295",
@@ -3399,7 +3552,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=146827074070295",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:147616357627037",
@@ -3414,7 +3568,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=147616357627037",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1476955346215132",
@@ -3431,7 +3586,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1476955346215132",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1487276171733870",
@@ -3448,7 +3604,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1487276171733870",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:149992427091954",
@@ -3465,7 +3622,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=149992427091954",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1513127989136860",
@@ -3482,7 +3640,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1513127989136860",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1527464331531385",
@@ -3497,7 +3656,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1527464331531385",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1528181024600879",
@@ -3512,7 +3672,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1528181024600879",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:153197630095961",
@@ -3527,7 +3688,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=153197630095961",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:153462623965662",
@@ -3544,7 +3706,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=153462623965662",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1546269028901574",
@@ -3559,7 +3722,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1546269028901574",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:154635870533219",
@@ -3574,7 +3738,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=154635870533219",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:154865820558319",
@@ -3591,7 +3756,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=154865820558319",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:156087637100548",
@@ -3606,7 +3772,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=156087637100548",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1561672804868374",
@@ -3621,7 +3788,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1561672804868374",
     "capturedYear": 2025,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1570284513526912",
@@ -3636,7 +3804,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1570284513526912",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:157972936262986",
@@ -3651,7 +3820,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=157972936262986",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1589914137877539",
@@ -3668,7 +3838,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1589914137877539",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:159131949475354",
@@ -3683,7 +3854,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=159131949475354",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:160588443234923",
@@ -3700,7 +3872,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=160588443234923",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:160627425997532",
@@ -3715,7 +3888,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=160627425997532",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:161412666546201",
@@ -3732,7 +3906,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=161412666546201",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:161720829108430",
@@ -3747,7 +3922,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=161720829108430",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:164567805598090",
@@ -3762,7 +3938,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=164567805598090",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1651959292221884",
@@ -3777,7 +3954,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1651959292221884",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1662774587870539",
@@ -3794,7 +3972,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1662774587870539",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:166545295392881",
@@ -3809,7 +3988,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=166545295392881",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:166915572017533",
@@ -3826,7 +4006,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=166915572017533",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:167527181940149",
@@ -3841,7 +4022,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=167527181940149",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:167749571930349",
@@ -3856,7 +4038,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=167749571930349",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:167850005223117",
@@ -3871,7 +4054,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=167850005223117",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:168743955176718",
@@ -3888,7 +4072,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=168743955176718",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:168985258440939",
@@ -3903,7 +4088,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=168985258440939",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1702219623318866",
@@ -3918,7 +4104,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1702219623318866",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:1704148536462062",
@@ -3933,7 +4120,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1704148536462062",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:171517715449722",
@@ -3950,7 +4138,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=171517715449722",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:172181501462516",
@@ -3965,7 +4154,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=172181501462516",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:172657191445844",
@@ -3982,7 +4172,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=172657191445844",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1726940494327979",
@@ -3997,7 +4188,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1726940494327979",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:173050511362398",
@@ -4012,7 +4204,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=173050511362398",
     "capturedYear": 2018,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1733822473642139",
@@ -4027,7 +4220,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1733822473642139",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:173575704565462",
@@ -4042,7 +4236,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=173575704565462",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1748423085537369",
@@ -4057,7 +4252,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1748423085537369",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:175298491156444",
@@ -4072,7 +4268,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=175298491156444",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:176378131585670",
@@ -4087,7 +4284,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=176378131585670",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:178037491401290",
@@ -4102,7 +4300,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=178037491401290",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:178431690838477",
@@ -4117,7 +4316,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=178431690838477",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:178739061361007",
@@ -4132,7 +4332,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=178739061361007",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1796467160721601",
@@ -4147,7 +4348,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1796467160721601",
     "capturedYear": 2021,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:183619480859561",
@@ -4164,7 +4366,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=183619480859561",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:185421996753139",
@@ -4179,7 +4382,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=185421996753139",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1866114913858793",
@@ -4194,7 +4398,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1866114913858793",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:187508790345732",
@@ -4211,7 +4416,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=187508790345732",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:187765893074059",
@@ -4228,7 +4434,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=187765893074059",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:191705582780016",
@@ -4243,7 +4450,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=191705582780016",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:192045712771972",
@@ -4260,7 +4468,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=192045712771972",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:192666272702384",
@@ -4277,7 +4486,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=192666272702384",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1930075334102281",
@@ -4292,7 +4502,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1930075334102281",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:1936942796473516",
@@ -4307,7 +4518,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1936942796473516",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:194791776279433",
@@ -4322,7 +4534,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=194791776279433",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:196849678944220",
@@ -4337,7 +4550,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=196849678944220",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:196987802758075",
@@ -4352,7 +4566,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=196987802758075",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:1978300112346616",
@@ -4367,7 +4582,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=1978300112346616",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:198719191891985",
@@ -4384,7 +4600,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=198719191891985",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:201042051635101",
@@ -4399,7 +4616,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=201042051635101",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:201379322234575",
@@ -4407,7 +4625,6 @@
     "lng": -84.394394240557,
     "heading": 72.523685248637,
     "kind": "still",
-    "buildingName": "Moore Student Success Center (Admissions)",
     "buildingOsmId": "way/42706711",
     "imageKey": "400193e4363adfd0.webp",
     "source": "mapillary",
@@ -4416,7 +4633,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=201379322234575",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:203614198085990",
@@ -4431,7 +4649,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=203614198085990",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:206415741039493",
@@ -4448,7 +4667,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=206415741039493",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2064599440408449",
@@ -4465,7 +4685,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2064599440408449",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2075726735947114",
@@ -4480,7 +4701,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2075726735947114",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2076753286018251",
@@ -4497,7 +4719,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2076753286018251",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:208997634369804",
@@ -4512,7 +4735,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=208997634369804",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2136583940058158",
@@ -4529,7 +4753,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2136583940058158",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:214524383444268",
@@ -4546,7 +4771,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=214524383444268",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:215383096649291",
@@ -4561,7 +4787,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=215383096649291",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:218037436360665",
@@ -4576,7 +4803,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=218037436360665",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:218670099610075",
@@ -4591,7 +4819,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=218670099610075",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:219827629954166",
@@ -4606,7 +4835,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=219827629954166",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:220142789532281",
@@ -4621,7 +4851,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=220142789532281",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:220184929541138",
@@ -4636,7 +4867,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=220184929541138",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2214576922012003",
@@ -4653,7 +4885,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2214576922012003",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:222406922977367",
@@ -4670,7 +4903,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=222406922977367",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2234147023743469",
@@ -4685,7 +4919,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2234147023743469",
     "capturedYear": 2025,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:225352129392152",
@@ -4700,7 +4935,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=225352129392152",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2285661671774413",
@@ -4715,7 +4951,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2285661671774413",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:229537915515162",
@@ -4732,7 +4969,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=229537915515162",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2311016685697612",
@@ -4749,7 +4987,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2311016685697612",
     "capturedYear": 2018,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:235670971654545",
@@ -4766,7 +5005,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=235670971654545",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2357480417737116",
@@ -4783,7 +5023,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2357480417737116",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2448264172037703",
@@ -4798,7 +5039,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2448264172037703",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2452242574919576",
@@ -4815,7 +5057,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2452242574919576",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:249336160311297",
@@ -4830,7 +5073,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=249336160311297",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:250982866776119",
@@ -4845,7 +5089,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=250982866776119",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:258857829307649",
@@ -4862,7 +5107,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=258857829307649",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:261440932348485",
@@ -4877,7 +5123,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=261440932348485",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2642763929354196",
@@ -4892,7 +5139,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2642763929354196",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:266286935234102",
@@ -4907,7 +5155,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=266286935234102",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:267048741821824",
@@ -4922,7 +5171,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=267048741821824",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:267151405138261",
@@ -4937,7 +5187,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=267151405138261",
     "capturedYear": 2018,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:268467864922056",
@@ -4954,7 +5205,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=268467864922056",
     "capturedYear": 2018,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:269445544883270",
@@ -4971,7 +5223,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=269445544883270",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:269949101507002",
@@ -4988,7 +5241,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=269949101507002",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2765059237090644",
@@ -5005,7 +5259,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2765059237090644",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:278844927220265",
@@ -5020,7 +5275,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=278844927220265",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:283601090081025",
@@ -5035,7 +5291,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=283601090081025",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2860939384147613",
@@ -5052,7 +5309,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2860939384147613",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2882887202007275",
@@ -5069,7 +5327,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2882887202007275",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2889534627977834",
@@ -5084,7 +5343,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2889534627977834",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2901013236852885",
@@ -5099,7 +5359,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2901013236852885",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2907143136236442",
@@ -5114,7 +5375,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2907143136236442",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:293561612249988",
@@ -5131,7 +5393,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=293561612249988",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:293628188880113",
@@ -5146,7 +5409,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=293628188880113",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:2944355129174136",
@@ -5161,7 +5425,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2944355129174136",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2947632202122308",
@@ -5176,7 +5441,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2947632202122308",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2962001100791957",
@@ -5191,7 +5457,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2962001100791957",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2964825693793213",
@@ -5208,7 +5475,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2964825693793213",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:2981537268796402",
@@ -5223,7 +5491,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2981537268796402",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:298392185105401",
@@ -5240,7 +5509,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=298392185105401",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:2988801038063281",
@@ -5257,7 +5527,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=2988801038063281",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:301011808275369",
@@ -5272,7 +5543,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=301011808275369",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:301315884937617",
@@ -5287,7 +5559,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=301315884937617",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:302104528025644",
@@ -5302,7 +5575,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=302104528025644",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:304397387882088",
@@ -5317,7 +5591,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=304397387882088",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:304876207796367",
@@ -5334,7 +5609,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=304876207796367",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:305064634411493",
@@ -5349,7 +5625,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=305064634411493",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:306001320973403",
@@ -5364,7 +5641,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=306001320973403",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:307024534333240",
@@ -5381,7 +5659,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=307024534333240",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:307814084136112",
@@ -5398,7 +5677,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=307814084136112",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:307943537619460",
@@ -5415,7 +5695,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=307943537619460",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:308775354137830",
@@ -5432,7 +5713,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=308775354137830",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:309364023903022",
@@ -5447,7 +5729,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=309364023903022",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:309477863890950",
@@ -5462,7 +5745,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=309477863890950",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:310278334013079",
@@ -5479,7 +5763,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=310278334013079",
     "capturedYear": 2020,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:311448940364810",
@@ -5494,7 +5779,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=311448940364810",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:311766617015364",
@@ -5509,7 +5795,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=311766617015364",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:312761573547619",
@@ -5524,7 +5811,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=312761573547619",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:314193956769462",
@@ -5541,7 +5829,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=314193956769462",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:316959019820652",
@@ -5556,7 +5845,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=316959019820652",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:317789173186096",
@@ -5571,7 +5861,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=317789173186096",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:320112266459447",
@@ -5588,7 +5879,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=320112266459447",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:321656526237478",
@@ -5605,7 +5897,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=321656526237478",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:3279942218953549",
@@ -5622,7 +5915,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3279942218953549",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3284822515138902",
@@ -5639,7 +5933,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3284822515138902",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:330496288427417",
@@ -5654,7 +5949,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=330496288427417",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:3339974819656480",
@@ -5669,7 +5965,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3339974819656480",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:334392515999231",
@@ -5684,7 +5981,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=334392515999231",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:334579658009778",
@@ -5699,7 +5997,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=334579658009778",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:334627688079919",
@@ -5714,7 +6013,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=334627688079919",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:335926809188038",
@@ -5729,7 +6029,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=335926809188038",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:336023967865020",
@@ -5744,7 +6045,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=336023967865020",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:336816185764011",
@@ -5759,7 +6061,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=336816185764011",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:340967284062699",
@@ -5776,7 +6079,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=340967284062699",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:343114682228482",
@@ -5791,7 +6095,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=343114682228482",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3528601504031014",
@@ -5806,7 +6111,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3528601504031014",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:354079442797121",
@@ -5814,7 +6120,6 @@
     "lng": -84.394228692097,
     "heading": 358.46000236946,
     "kind": "still",
-    "buildingName": "Hall Building",
     "buildingOsmId": "way/42706679",
     "imageKey": "c5ae1a272b73d291.webp",
     "source": "mapillary",
@@ -5823,7 +6128,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=354079442797121",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:3544017939156177",
@@ -5838,7 +6144,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3544017939156177",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3597244827161255",
@@ -5855,7 +6162,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3597244827161255",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:3631433023814148",
@@ -5870,7 +6178,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3631433023814148",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:365518874860263",
@@ -5887,7 +6196,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=365518874860263",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:365694389968031",
@@ -5902,7 +6212,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=365694389968031",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:366473062240092",
@@ -5919,7 +6230,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=366473062240092",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:366614951395104",
@@ -5934,7 +6246,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=366614951395104",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3698502677076321",
@@ -5949,7 +6262,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3698502677076321",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:370481824370985",
@@ -5964,7 +6278,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=370481824370985",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:371352427507855",
@@ -5979,7 +6294,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=371352427507855",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:373542781705562",
@@ -5994,7 +6310,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=373542781705562",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:375066340509766",
@@ -6009,7 +6326,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=375066340509766",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3768014079987022",
@@ -6024,7 +6342,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3768014079987022",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:380036189861141",
@@ -6039,7 +6358,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=380036189861141",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:3862194774017575",
@@ -6054,7 +6374,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3862194774017575",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:3892474610881736",
@@ -6071,7 +6392,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3892474610881736",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:389567287168745",
@@ -6088,7 +6410,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=389567287168745",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:392022645191523",
@@ -6103,7 +6426,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=392022645191523",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:393130849722763",
@@ -6118,7 +6442,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=393130849722763",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:3961456680617109",
@@ -6133,7 +6458,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=3961456680617109",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:398959669065946",
@@ -6150,7 +6476,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=398959669065946",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:401280152080574",
@@ -6165,7 +6492,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=401280152080574",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:403655928589220",
@@ -6180,7 +6508,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=403655928589220",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:407371481511273",
@@ -6195,7 +6524,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=407371481511273",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:411667044769475",
@@ -6210,7 +6540,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=411667044769475",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:417742186938013",
@@ -6225,7 +6556,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=417742186938013",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:418071683729134",
@@ -6242,7 +6574,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=418071683729134",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:4189788351090019",
@@ -6257,7 +6590,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=4189788351090019",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:425221560547410",
@@ -6274,7 +6608,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=425221560547410",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:426918719321496",
@@ -6291,7 +6626,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=426918719321496",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:4289481091115247",
@@ -6306,7 +6642,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=4289481091115247",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:4300133716703883",
@@ -6321,7 +6658,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=4300133716703883",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:4316610075036231",
@@ -6336,7 +6674,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=4316610075036231",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:434292132970224",
@@ -6351,7 +6690,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=434292132970224",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:445726017361085",
@@ -6359,7 +6699,6 @@
     "lng": -84.395016269126,
     "heading": 193.5107475489,
     "kind": "still",
-    "buildingName": "Evans Administration Building (Tech Tower)",
     "buildingOsmId": "way/42706709",
     "imageKey": "661d14214659be85.webp",
     "source": "mapillary",
@@ -6368,7 +6707,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=445726017361085",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:452425436838624",
@@ -6383,7 +6723,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=452425436838624",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:453422106735897",
@@ -6398,7 +6739,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=453422106735897",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:458006872157606",
@@ -6413,7 +6755,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=458006872157606",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:458247028592779",
@@ -6428,7 +6771,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=458247028592779",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:459678428444034",
@@ -6443,7 +6787,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=459678428444034",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:460824171675238",
@@ -6458,7 +6803,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=460824171675238",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:461986755028914",
@@ -6473,7 +6819,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=461986755028914",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:462353688377628",
@@ -6488,7 +6835,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=462353688377628",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:462802844973588",
@@ -6503,7 +6851,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=462802844973588",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:464516741275530",
@@ -6520,7 +6869,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=464516741275530",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:469315207686105",
@@ -6535,7 +6885,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=469315207686105",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:469943405922857",
@@ -6550,7 +6901,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=469943405922857",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:470366380680802",
@@ -6567,7 +6919,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=470366380680802",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:470998387560892",
@@ -6584,7 +6937,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=470998387560892",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:471872147410296",
@@ -6601,7 +6955,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=471872147410296",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:473166300556245",
@@ -6618,7 +6973,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=473166300556245",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:473303794668828",
@@ -6633,7 +6989,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=473303794668828",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:473456031302499",
@@ -6648,7 +7005,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=473456031302499",
     "capturedYear": 2021,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:476166061865485",
@@ -6665,7 +7023,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=476166061865485",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:476750420265449",
@@ -6680,7 +7039,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=476750420265449",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:479244783329057",
@@ -6695,7 +7055,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=479244783329057",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:481646683128499",
@@ -6710,7 +7071,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=481646683128499",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:483395249448704",
@@ -6727,7 +7089,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=483395249448704",
     "capturedYear": 2018,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:486373182787911",
@@ -6742,7 +7105,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=486373182787911",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:487264482581128",
@@ -6757,7 +7121,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=487264482581128",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:487790905989853",
@@ -6772,7 +7137,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=487790905989853",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:487846897436952",
@@ -6787,7 +7153,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=487846897436952",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:487874882876999",
@@ -6804,7 +7171,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=487874882876999",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:489979605753801",
@@ -6819,7 +7187,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=489979605753801",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:491669105364890",
@@ -6834,7 +7203,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=491669105364890",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:493718442204094",
@@ -6851,7 +7221,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=493718442204094",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:494289275244895",
@@ -6866,7 +7237,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=494289275244895",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:494407371706694",
@@ -6881,7 +7253,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=494407371706694",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:494465285321007",
@@ -6889,7 +7262,6 @@
     "lng": -84.393969760527,
     "heading": 80.818551476403,
     "kind": "still",
-    "buildingName": "Peters Parking Deck",
     "buildingOsmId": "way/42706659",
     "imageKey": "d819d918ea00a983.webp",
     "source": "mapillary",
@@ -6898,7 +7270,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=494465285321007",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:495086823249538",
@@ -6913,7 +7286,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=495086823249538",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:496950274772882",
@@ -6928,7 +7302,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=496950274772882",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:497999498114123",
@@ -6943,7 +7318,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=497999498114123",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:498979921540857",
@@ -6958,7 +7334,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=498979921540857",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:503249477694333",
@@ -6973,7 +7350,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=503249477694333",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:503369464951994",
@@ -6990,7 +7368,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=503369464951994",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:506259887378502",
@@ -7005,7 +7384,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=506259887378502",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:509097783551799",
@@ -7022,7 +7402,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=509097783551799",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:512445200724981",
@@ -7037,7 +7418,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=512445200724981",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:512550876452775",
@@ -7052,7 +7434,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=512550876452775",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:5169994673111276",
@@ -7069,7 +7452,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5169994673111276",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:517395096300490",
@@ -7084,7 +7468,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=517395096300490",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:518169939564583",
@@ -7099,7 +7484,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=518169939564583",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:519393952553830",
@@ -7114,7 +7500,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=519393952553830",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:520158650693444",
@@ -7129,7 +7516,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=520158650693444",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:520453915760903",
@@ -7144,7 +7532,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=520453915760903",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:524562891943202",
@@ -7159,7 +7548,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=524562891943202",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:527962928641045",
@@ -7174,7 +7564,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=527962928641045",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:528108019593295",
@@ -7189,7 +7580,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=528108019593295",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:529856382727998",
@@ -7204,7 +7596,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=529856382727998",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:534764472258233",
@@ -7221,7 +7614,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=534764472258233",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:5349049478502237",
@@ -7238,7 +7632,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5349049478502237",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:536226440878635",
@@ -7253,7 +7648,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=536226440878635",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:5412726065521901",
@@ -7268,7 +7664,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5412726065521901",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:5425207847598948",
@@ -7285,7 +7682,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5425207847598948",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:542721937611424",
@@ -7302,7 +7700,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=542721937611424",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:5447041815378143",
@@ -7319,7 +7718,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5447041815378143",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:551715906060571",
@@ -7336,7 +7736,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=551715906060571",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:552355736169645",
@@ -7353,7 +7754,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=552355736169645",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:5527426357314965",
@@ -7368,7 +7770,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5527426357314965",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:5532646356777051",
@@ -7383,7 +7786,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=5532646356777051",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:563173707983412",
@@ -7398,7 +7802,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=563173707983412",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:563191271334741",
@@ -7413,7 +7818,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=563191271334741",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:570790691499309",
@@ -7430,7 +7836,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=570790691499309",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:578381123088226",
@@ -7445,7 +7852,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=578381123088226",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:582014399438364",
@@ -7460,7 +7868,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=582014399438364",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:593631558705495",
@@ -7475,7 +7884,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=593631558705495",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:608021120774692",
@@ -7492,7 +7902,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=608021120774692",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:611330843964293",
@@ -7509,7 +7920,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=611330843964293",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:613262430069873",
@@ -7524,7 +7936,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=613262430069873",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:613888217011232",
@@ -7539,7 +7952,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=613888217011232",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:614955153668919",
@@ -7556,7 +7970,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=614955153668919",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:618509043065801",
@@ -7573,7 +7988,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=618509043065801",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:618770273179287",
@@ -7588,7 +8004,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=618770273179287",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:618813152407843",
@@ -7605,7 +8022,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=618813152407843",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:621404216241993",
@@ -7620,7 +8038,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=621404216241993",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:628874635621826",
@@ -7635,7 +8054,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=628874635621826",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:6316919018334692",
@@ -7650,7 +8070,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=6316919018334692",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:637494141135077",
@@ -7667,7 +8088,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=637494141135077",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:641140447621181",
@@ -7684,7 +8106,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=641140447621181",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:6416323615060876",
@@ -7699,7 +8122,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=6416323615060876",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:645439733552863",
@@ -7714,7 +8138,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=645439733552863",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:669600720740213",
@@ -7729,7 +8154,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=669600720740213",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:671546133641870",
@@ -7744,7 +8170,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=671546133641870",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:675918283396938",
@@ -7759,7 +8186,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=675918283396938",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:6989677504409428",
@@ -7776,7 +8204,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=6989677504409428",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:704209055207271",
@@ -7791,7 +8220,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=704209055207271",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:7084140331653341",
@@ -7808,7 +8238,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=7084140331653341",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:723410370822858",
@@ -7823,7 +8254,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=723410370822858",
     "capturedYear": 2025,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:7352537431475916",
@@ -7838,7 +8270,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=7352537431475916",
     "capturedYear": 2023,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:737733733574124",
@@ -7853,7 +8286,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=737733733574124",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:744973016601308",
@@ -7868,7 +8302,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=744973016601308",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:747084926381484",
@@ -7883,7 +8318,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=747084926381484",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:747868772587729",
@@ -7898,7 +8334,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=747868772587729",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:751657935519301",
@@ -7913,7 +8350,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=751657935519301",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:756603641690962",
@@ -7928,7 +8366,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=756603641690962",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:756879165016028",
@@ -7943,7 +8382,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=756879165016028",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:758078545485410",
@@ -7960,7 +8400,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=758078545485410",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:760546731489932",
@@ -7975,7 +8416,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=760546731489932",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:762159727833579",
@@ -7990,7 +8432,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=762159727833579",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:763929991559070",
@@ -8007,7 +8450,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=763929991559070",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:770176930339450",
@@ -8022,7 +8466,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=770176930339450",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:771636267052051",
@@ -8037,7 +8482,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=771636267052051",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:772365180314286",
@@ -8052,7 +8498,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=772365180314286",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:780831276132878",
@@ -8067,7 +8514,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=780831276132878",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:786755115560169",
@@ -8084,7 +8532,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=786755115560169",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:787540791878646",
@@ -8099,7 +8548,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=787540791878646",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:788018351851503",
@@ -8114,7 +8564,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=788018351851503",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:791121605439830",
@@ -8131,7 +8582,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=791121605439830",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:792057688183108",
@@ -8146,7 +8598,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=792057688183108",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:7963904810346996",
@@ -8163,7 +8616,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=7963904810346996",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:7964051356995853",
@@ -8178,7 +8632,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=7964051356995853",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:799245711021967",
@@ -8195,7 +8650,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=799245711021967",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:799563328139521",
@@ -8212,7 +8668,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=799563328139521",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:801965900449035",
@@ -8229,7 +8686,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=801965900449035",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:802069184026865",
@@ -8244,7 +8702,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=802069184026865",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:804110084071679",
@@ -8259,7 +8718,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=804110084071679",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:809979430353591",
@@ -8274,7 +8734,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=809979430353591",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:810200939982863",
@@ -8289,7 +8750,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=810200939982863",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:811152563348438",
@@ -8306,7 +8768,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=811152563348438",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:811358556146867",
@@ -8323,7 +8786,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=811358556146867",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:811647529840223",
@@ -8340,7 +8804,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=811647529840223",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:811818119540460",
@@ -8355,7 +8820,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=811818119540460",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:812841892974266",
@@ -8370,7 +8836,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=812841892974266",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:813587925925017",
@@ -8387,7 +8854,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=813587925925017",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:813694266486819",
@@ -8404,7 +8872,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=813694266486819",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:815860662760363",
@@ -8419,7 +8888,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=815860662760363",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:816006259047473",
@@ -8436,7 +8906,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=816006259047473",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:816251496237446",
@@ -8453,7 +8924,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=816251496237446",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:816414089376146",
@@ -8468,7 +8940,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=816414089376146",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:830453171650946",
@@ -8483,7 +8956,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=830453171650946",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:830945458805922",
@@ -8500,7 +8974,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=830945458805922",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:830976310870490",
@@ -8517,7 +8992,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=830976310870490",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:832223530718241",
@@ -8532,7 +9008,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=832223530718241",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:847123458297431",
@@ -8547,7 +9024,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=847123458297431",
     "capturedYear": 2025,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:850832842444263",
@@ -8562,7 +9040,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=850832842444263",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:857761145098370",
@@ -8577,7 +9056,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=857761145098370",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:868211414150366",
@@ -8592,7 +9072,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=868211414150366",
     "capturedYear": 2022,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:870293234466815",
@@ -8609,7 +9090,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=870293234466815",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:876697809855862",
@@ -8624,7 +9106,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=876697809855862",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:883337163286995",
@@ -8641,7 +9124,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=883337163286995",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:883753912202811",
@@ -8656,7 +9140,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=883753912202811",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:884666832391635",
@@ -8671,7 +9156,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=884666832391635",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:886768588956572",
@@ -8688,7 +9174,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=886768588956572",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:891382931717107",
@@ -8705,7 +9192,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=891382931717107",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:894095831164397",
@@ -8720,7 +9208,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=894095831164397",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:894174104493931",
@@ -8737,7 +9226,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=894174104493931",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:894510221094653",
@@ -8752,7 +9242,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=894510221094653",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:897626035572507",
@@ -8767,7 +9258,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=897626035572507",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:8981181901898306",
@@ -8784,7 +9276,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=8981181901898306",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:898583645650284",
@@ -8799,7 +9292,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=898583645650284",
     "capturedYear": 2024,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:900835287556167",
@@ -8816,7 +9310,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=900835287556167",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:903868640162636",
@@ -8833,7 +9328,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=903868640162636",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:904674300388752",
@@ -8848,7 +9344,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=904674300388752",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:905098444491352",
@@ -8865,7 +9362,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=905098444491352",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:906678569895309",
@@ -8882,7 +9380,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=906678569895309",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:911301816105596",
@@ -8899,7 +9398,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=911301816105596",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:912512096197262",
@@ -8914,7 +9414,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=912512096197262",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:922958999848429",
@@ -8931,7 +9432,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=922958999848429",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:928281618035366",
@@ -8946,7 +9448,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=928281618035366",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:929352801190281",
@@ -8961,7 +9464,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=929352801190281",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:932045534315590",
@@ -8976,7 +9480,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=932045534315590",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:932542251037931",
@@ -8993,7 +9498,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=932542251037931",
     "capturedYear": 2022,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:933078110802879",
@@ -9008,7 +9514,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=933078110802879",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:936487528107192",
@@ -9025,7 +9532,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=936487528107192",
     "capturedYear": 2023,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:937900303452651",
@@ -9040,7 +9548,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=937900303452651",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:940302880093905",
@@ -9057,7 +9566,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=940302880093905",
     "capturedYear": 2015,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:948851975850821",
@@ -9072,7 +9582,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=948851975850821",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:949164949219631",
@@ -9089,7 +9600,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=949164949219631",
     "capturedYear": 2019,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   },
   {
     "sourceId": "mapillary:949258465888558",
@@ -9104,7 +9616,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=949258465888558",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:961383377953310",
@@ -9119,7 +9632,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=961383377953310",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:973953973347713",
@@ -9134,7 +9648,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=973953973347713",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:975713443258012",
@@ -9149,7 +9664,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=975713443258012",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:979054396237397",
@@ -9164,7 +9680,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=979054396237397",
     "capturedYear": 2015,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:989462109647417",
@@ -9181,7 +9698,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=989462109647417",
     "capturedYear": 2024,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "junk"
   },
   {
     "sourceId": "mapillary:994558661080584",
@@ -9198,7 +9716,8 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=994558661080584",
     "capturedYear": 2018,
     "difficulty": 2,
-    "status": "draft"
+    "status": "draft",
+    "triage": "good"
   },
   {
     "sourceId": "mapillary:998249147375901",
@@ -9213,6 +9732,7 @@
     "creditUrl": "https://www.mapillary.com/app/?pKey=998249147375901",
     "capturedYear": 2019,
     "difficulty": 3,
-    "status": "draft"
+    "status": "draft",
+    "triage": "ok"
   }
 ]

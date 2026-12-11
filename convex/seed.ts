@@ -25,6 +25,9 @@ const locationFields = {
   license: v.string(),
   creditUrl: v.optional(v.string()),
   difficulty: v.optional(v.number()),
+  triage: v.optional(
+    v.union(v.literal('good'), v.literal('ok'), v.literal('junk')),
+  ),
   status: v.union(
     v.literal('draft'),
     v.literal('verified'),

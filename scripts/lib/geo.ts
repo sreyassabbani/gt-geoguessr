@@ -74,9 +74,14 @@ export async function loadCampus() {
   const boundary = (await Bun.file(
     'data/osm/campus_boundary.geojson',
   ).json()) as { features: Array<Feature> }
-  const buildings = (await Bun.file('data/osm/buildings.geojson').json()) as {
+  const osm = (await Bun.file('data/osm/buildings.geojson').json()) as {
     features: Array<Feature>
   }
+  // Hand-traced buildings OSM doesn't have yet (see the file's note).
+  const overrides = (await Bun.file('data/osm/overrides.geojson').json()) as {
+    features: Array<Feature>
+  }
+  const buildings = { features: [...osm.features, ...overrides.features] }
   const campusPolys = boundary.features.flatMap(polygonsOf)
   const named = buildings.features
     .filter((f) => f.properties['name'])

@@ -23,6 +23,67 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [
   [-84.3765, 33.7885],
 ]
 
+/**
+ * The campus base map, bottom to top: outline tint, green space, parking,
+ * streets, footpaths, buildings. Geometry only (public/geo/, built by
+ * scripts/build-map-data.ts), so nothing on it names a place.
+ */
+export function CampusLayers() {
+  return (
+    <>
+      <MapGeoJSON
+        id="campus-boundary"
+        data="/geo/boundary.json"
+        fillPaint={{ 'fill-color': '#e3b955', 'fill-opacity': 0.045 }}
+        linePaint={{
+          'line-color': '#e3b955',
+          'line-width': 1.5,
+          'line-opacity': 0.45,
+          'line-dasharray': [3, 2],
+        }}
+      />
+      <MapGeoJSON
+        id="campus-green"
+        data="/geo/green.json"
+        fillPaint={{ 'fill-color': '#2c4a3a', 'fill-opacity': 0.55 }}
+        linePaint={false}
+      />
+      <MapGeoJSON
+        id="campus-parking"
+        data="/geo/parking.json"
+        fillPaint={{ 'fill-color': '#2a3242', 'fill-opacity': 0.7 }}
+        linePaint={false}
+      />
+      <MapGeoJSON
+        id="campus-roads"
+        data="/geo/roads.json"
+        fillPaint={false}
+        linePaint={{
+          'line-color': '#3d475a',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 16, 2.5, 18, 8],
+          // Faint when zoomed out so campus, not the street grid, reads first.
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.45, 16, 1],
+        }}
+      />
+      <MapGeoJSON
+        id="campus-paths"
+        data="/geo/paths.json"
+        fillPaint={false}
+        linePaint={{
+          'line-color': '#5b6678',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 18, 2.4],
+        }}
+      />
+      <MapGeoJSON
+        id="campus-buildings"
+        data="/geo/buildings.json"
+        fillPaint={{ 'fill-color': '#39445a', 'fill-opacity': 0.95 }}
+        linePaint={{ 'line-color': '#55627c', 'line-width': 0.8 }}
+      />
+    </>
+  )
+}
+
 export interface RevealPair {
   guess: LngLat
   answer: LngLat
@@ -92,32 +153,7 @@ export function GuessMap({
       }}
       className="bg-[var(--map-bg)]"
     >
-      <MapGeoJSON
-        id="campus-boundary"
-        data="/geo/boundary.json"
-        fillPaint={{ 'fill-color': '#e3b955', 'fill-opacity': 0.045 }}
-        linePaint={{
-          'line-color': '#e3b955',
-          'line-width': 1.5,
-          'line-opacity': 0.45,
-          'line-dasharray': [3, 2],
-        }}
-      />
-      <MapGeoJSON
-        id="campus-paths"
-        data="/geo/paths.json"
-        fillPaint={false}
-        linePaint={{
-          'line-color': '#5b6678',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 18, 2.4],
-        }}
-      />
-      <MapGeoJSON
-        id="campus-buildings"
-        data="/geo/buildings.json"
-        fillPaint={{ 'fill-color': '#39445a', 'fill-opacity': 0.95 }}
-        linePaint={{ 'line-color': '#55627c', 'line-width': 0.8 }}
-      />
+      <CampusLayers />
 
       {hintData && (
         <MapGeoJSON

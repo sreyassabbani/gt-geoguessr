@@ -24,6 +24,9 @@ export interface ManifestEntry {
   capturedYear?: number
   difficulty?: number
   status: 'draft' | 'verified' | 'retired'
+  // Pre-review grade: good = clear with a recognizable building, ok = clear
+  // but generic, junk = night/blur/glare/through glass/off-topic.
+  triage?: 'good' | 'ok' | 'junk'
 }
 
 export const MANIFEST_PATH = 'data/photos/manifest.json'
